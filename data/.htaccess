@@ -1,0 +1,7 @@
+<FilesMatch "\.(php|bak|json\.tmp)$">
+Require all denied
+</FilesMatch>
+# content.json stays readable (the website needs it)
+<Files "content.json">
+Require all granted
+</Files>

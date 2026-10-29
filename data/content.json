@@ -1,0 +1,888 @@
+{
+ "settings": {
+  "theme": "ivory",
+  "email": "sikandar.info5@gmail.com",
+  "wa": "923299865814",
+  "waText": "0329-9865814",
+  "website": "https://www.novarox.site/",
+  "linkedin": "https://www.linkedin.com/in/sikandarabbas1/",
+  "instagram": "",
+  "facebook": "",
+  "behance": "",
+  "dribbble": "",
+  "showEmpty": "yes",
+  "font": "modern"
+ },
+ "text": {
+  "home_1": "Hi, I’m",
+  "home_2": "Sikandar",
+  "home_3": "Abbas",
+  "home_4": "CEO of NovaroX",
+  "home_5": "Digital Marketer | AI Solutions Specialist | IT Engineer",
+  "home_6": "Turning Ideas into Impactful Digital Experiences.",
+  "home_7": "Over 150 projects delivered for 100+ customers, rated 4.8+ on average.",
+  "home_8": "View My Work",
+  "home_9": "Contact Me",
+  "home_10": "What I do for brands",
+  "home_11": "Digital Marketing",
+  "home_12": "Campaigns that find your audience and turn attention into customers.",
+  "home_13": "Meta Ads",
+  "home_14": "Targeted Facebook and Instagram campaigns that reach the right audience.",
+  "home_15": "UI/UX Designing",
+  "home_16": "Clean, user-friendly interfaces that look great and are easy to use.",
+  "home_17": "Web Development",
+  "home_18": "Fast, responsive websites built to convert visitors.",
+  "home_19": "Featured work",
+  "home_20": "View All Work",
+  "home_28": "Brands I’ve worked with",
+  "footer_1": "Turning Ideas into Impactful Digital Experiences.",
+  "about_1": "From Learning to Leading",
+  "about_3": "I'm a Digital Marketer and AI Solutions Engineer based in Lahore, Pakistan, currently pursuing a BS in Computer Science at Green International University. My journey began in 2023, when I decided to go beyond the classroom and start building practical skills, exploring new technologies, and turning my ideas into real-world projects.",
+  "about_4": "I started with Graphic Design, which introduced me to the creative side of digital communication. As I explored Digital Marketing, I discovered how creativity, strategy, and technology could help businesses build their identity and grow online. Each new skill opened doors to new opportunities and strengthened my ambition to build something of my own.",
+  "about_5": "In 2025, I took a major step in my entrepreneurial journey by founding NovaroX, my own digital agency. What started as a personal vision gradually grew into a team working with national and international brands. Today, we offer services ranging from Digital Marketing and Graphic Design to Web Development, AI Automation, and innovative digital solutions.",
+  "about_6": "Building an agency while pursuing my degree has taught me valuable lessons in entrepreneurship, leadership, teamwork, and problem-solving. It has also shaped my approach to business: staying curious, adapting to change, and using technology to create meaningful value for clients.",
+  "about_7": "My mission",
+  "about_8": "To help businesses and brands grow through creative design, effective digital marketing strategies, and practical technology-driven solutions that create meaningful value.",
+  "about_9": "The journey so far",
+  "about_10": "2023",
+  "about_11": "Started my skill-development journey",
+  "about_12": "Began building practical skills alongside my BS in Computer Science degree.",
+  "about_13": "Along the way",
+  "about_14": "Moved from Graphic Design into Digital Marketing",
+  "about_15": "Found my passion for helping brands build their identity and grow online.",
+  "about_16": "2025",
+  "about_17": "Launched NovaroX",
+  "about_18": "Started my own digital marketing agency and began working with brands nationally and internationally.",
+  "about_19": "2025 onward",
+  "about_20": "Working with multiple top Pakistani brands",
+  "about_21": "Working with different brands at both national and international levels.",
+  "about_22": "Today",
+  "about_23": "Built a team and expanded the agency’s services",
+  "about_24": "Now offering Digital Marketing, Graphic Design, Web Development, AI Automation and more.",
+  "about_25": "Core skills",
+  "about_26": "Digital Marketing",
+  "about_27": "Social Media Marketing",
+  "about_28": "Graphic Design",
+  "about_29": "AI Automation",
+  "about_30": "Web Development",
+  "about_31": "Let’s grow your brand together",
+  "about_32": "See what I’ve built, or tell me about your next idea.",
+  "about_33": "View My Work",
+  "about_34": "Contact Me",
+  "services_1": "Services",
+  "services_2": "Creative design, marketing and technology to help your brand grow online. Every project is planned around your goals, and pricing is customized to your requirements.",
+  "services_3": "Not sure which service fits?",
+  "services_4": "Tell me about your project and we’ll shape the right plan together.",
+  "services_5": "Contact Me",
+  "home_rv1": "Reviews that say more",
+  "home_rv2": "See how working together helped brands build a stronger online presence and better results.",
+  "home_faq1": "Frequently asked questions",
+  "home_faq2": "Quick answers to the things clients ask most.",
+  "home_cl1": "Your brand deserves more",
+  "home_cl2": "Let’s create together",
+  "home_cl3": "Tell me about your project and let’s see how I can help your brand grow.",
+  "home_cl4": "Get in touch",
+  "home_cl5": "Explore services",
+  "about_ey": "About Me",
+  "about_cert1": "Education and [[Certificates]]",
+  "ctc_1": "Available for new projects",
+  "ctc_2": "Let’s work together",
+  "ctc_3": "Got a project? [[Let’s talk.]]",
+  "ctc_4": "Reach out for digital marketing, graphic design, AI automation, web development, or any other digital project.",
+  "ctc_5": "Email",
+  "ctc_6": "WhatsApp",
+  "ctc_7": "LinkedIn",
+  "ctc_8": "NovaroX website",
+  "ctc_9": "Name *",
+  "ctc_10": "Email *",
+  "ctc_11": "Company / brand name (optional)",
+  "ctc_12": "Service needed *",
+  "ctc_13": "Estimated budget",
+  "ctc_14": "Subject",
+  "ctc_15": "Message *",
+  "ctc_16": "Send Message",
+  "ctc_17": "I’ll get back to you as soon as possible.",
+  "work_1": "My Work",
+  "work_2": "Selected projects across digital marketing, graphic design and web development. Open any project to read the full case study.",
+  "work_3": "Digital Marketing",
+  "work_4": "Graphic Design",
+  "work_5": "Web Development",
+  "work_6": "Have a project in mind?",
+  "work_7": "Tell me about your idea and let’s build something people notice.",
+  "work_8": "Contact Me",
+  "about_p5": "Today, I continue to grow as an entrepreneur and AI Solutions Engineer, exploring emerging technologies and developing smarter ways to solve real-world challenges. My journey is still unfolding, and my focus remains on building impactful solutions, growing NovaroX, and turning ambitious ideas into reality.",
+  "about_badge": "Entrepreneurship"
+ },
+ "meta": {
+  "home_1": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_2": {
+   "p": "home",
+   "l": "Label"
+  },
+  "home_3": {
+   "p": "home",
+   "l": "Label"
+  },
+  "home_4": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_5": {
+   "p": "home",
+   "l": "Sub heading"
+  },
+  "home_6": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_7": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_8": {
+   "p": "home",
+   "l": "Button text"
+  },
+  "home_9": {
+   "p": "home",
+   "l": "Button text"
+  },
+  "home_10": {
+   "p": "home",
+   "l": "Section heading"
+  },
+  "home_11": {
+   "p": "home",
+   "l": "Title"
+  },
+  "home_12": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_13": {
+   "p": "home",
+   "l": "Title"
+  },
+  "home_14": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_15": {
+   "p": "home",
+   "l": "Title"
+  },
+  "home_16": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_17": {
+   "p": "home",
+   "l": "Title"
+  },
+  "home_18": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_19": {
+   "p": "home",
+   "l": "Section heading"
+  },
+  "home_20": {
+   "p": "home",
+   "l": "Button text"
+  },
+  "home_28": {
+   "p": "home",
+   "l": "Section heading"
+  },
+  "footer_1": {
+   "p": "footer",
+   "l": "Footer text"
+  },
+  "about_1": {
+   "p": "about",
+   "l": "Main heading"
+  },
+  "about_3": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_4": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_5": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_6": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_7": {
+   "p": "about",
+   "l": "Small label"
+  },
+  "about_8": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_9": {
+   "p": "about",
+   "l": "Section heading"
+  },
+  "about_10": {
+   "p": "about",
+   "l": "Date label"
+  },
+  "about_11": {
+   "p": "about",
+   "l": "Title"
+  },
+  "about_12": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_13": {
+   "p": "about",
+   "l": "Date label"
+  },
+  "about_14": {
+   "p": "about",
+   "l": "Title"
+  },
+  "about_15": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_16": {
+   "p": "about",
+   "l": "Date label"
+  },
+  "about_17": {
+   "p": "about",
+   "l": "Title"
+  },
+  "about_18": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_19": {
+   "p": "about",
+   "l": "Date label"
+  },
+  "about_20": {
+   "p": "about",
+   "l": "Title"
+  },
+  "about_21": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_22": {
+   "p": "about",
+   "l": "Date label"
+  },
+  "about_23": {
+   "p": "about",
+   "l": "Title"
+  },
+  "about_24": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_25": {
+   "p": "about",
+   "l": "Section heading"
+  },
+  "about_26": {
+   "p": "about",
+   "l": "Heading"
+  },
+  "about_27": {
+   "p": "about",
+   "l": "Heading"
+  },
+  "about_28": {
+   "p": "about",
+   "l": "Heading"
+  },
+  "about_29": {
+   "p": "about",
+   "l": "Heading"
+  },
+  "about_30": {
+   "p": "about",
+   "l": "Heading"
+  },
+  "about_31": {
+   "p": "about",
+   "l": "Section heading"
+  },
+  "about_32": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_33": {
+   "p": "about",
+   "l": "Button text"
+  },
+  "about_34": {
+   "p": "about",
+   "l": "Button text"
+  },
+  "services_1": {
+   "p": "services",
+   "l": "Main heading"
+  },
+  "services_2": {
+   "p": "services",
+   "l": "Paragraph"
+  },
+  "services_3": {
+   "p": "services",
+   "l": "Section heading"
+  },
+  "services_4": {
+   "p": "services",
+   "l": "Paragraph"
+  },
+  "services_5": {
+   "p": "services",
+   "l": "Button text"
+  },
+  "home_rv1": {
+   "p": "home",
+   "l": "Section heading"
+  },
+  "home_rv2": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_faq1": {
+   "p": "home",
+   "l": "Section heading"
+  },
+  "home_faq2": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_cl1": {
+   "p": "home",
+   "l": "Small label"
+  },
+  "home_cl2": {
+   "p": "home",
+   "l": "Main heading"
+  },
+  "home_cl3": {
+   "p": "home",
+   "l": "Paragraph"
+  },
+  "home_cl4": {
+   "p": "home",
+   "l": "Button text"
+  },
+  "home_cl5": {
+   "p": "home",
+   "l": "Button text"
+  },
+  "about_ey": {
+   "p": "about",
+   "l": "Small label"
+  },
+  "about_cert1": {
+   "p": "about",
+   "l": "Section heading"
+  },
+  "ctc_1": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_2": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_3": {
+   "p": "contact",
+   "l": "Main heading"
+  },
+  "ctc_4": {
+   "p": "contact",
+   "l": "Paragraph"
+  },
+  "ctc_5": {
+   "p": "contact",
+   "l": "Contact card label"
+  },
+  "ctc_6": {
+   "p": "contact",
+   "l": "Contact card label"
+  },
+  "ctc_7": {
+   "p": "contact",
+   "l": "Contact card label"
+  },
+  "ctc_8": {
+   "p": "contact",
+   "l": "Contact card label"
+  },
+  "ctc_9": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_10": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_11": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_12": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_13": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_14": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_15": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_16": {
+   "p": "contact",
+   "l": "Label"
+  },
+  "ctc_17": {
+   "p": "contact",
+   "l": "Paragraph"
+  },
+  "work_1": {
+   "p": "work",
+   "l": "Main heading"
+  },
+  "work_2": {
+   "p": "work",
+   "l": "Paragraph"
+  },
+  "work_3": {
+   "p": "work",
+   "l": "Section heading"
+  },
+  "work_4": {
+   "p": "work",
+   "l": "Section heading"
+  },
+  "work_5": {
+   "p": "work",
+   "l": "Section heading"
+  },
+  "work_6": {
+   "p": "work",
+   "l": "Section heading"
+  },
+  "work_7": {
+   "p": "work",
+   "l": "Paragraph"
+  },
+  "work_8": {
+   "p": "work",
+   "l": "Button text"
+  },
+  "about_p5": {
+   "p": "about",
+   "l": "Paragraph"
+  },
+  "about_badge": {
+   "p": "about",
+   "l": "Badge under the photo"
+  }
+ },
+ "images": {
+  "profile": "",
+  "ctabg": "",
+  "about": "",
+  "footerbg": ""
+ },
+ "stats": [
+  {
+   "to": 150,
+   "d": 0,
+   "label": "Projects completed"
+  },
+  {
+   "to": 100,
+   "d": 0,
+   "label": "Customers"
+  },
+  {
+   "to": 3,
+   "d": 0,
+   "label": "Years experience"
+  },
+  {
+   "to": 4.8,
+   "d": 1,
+   "label": "Average rating"
+  }
+ ],
+ "featured": [
+  {
+   "t": "Marketing",
+   "img": ""
+  },
+  {
+   "t": "Meta Ads",
+   "img": ""
+  },
+  {
+   "t": "Branding",
+   "img": ""
+  },
+  {
+   "t": "Web Development",
+   "img": ""
+  },
+  {
+   "t": "Graphic Designing",
+   "img": ""
+  },
+  {
+   "t": "E-Commerce",
+   "img": ""
+  }
+ ],
+ "brands": [
+  "AlphaSolutions",
+  "Almas",
+  "Instaretail",
+  "NovaroX"
+ ],
+ "services": [
+  {
+   "t": "Digital Marketing",
+   "d": "Helping businesses strengthen their online presence through strategic, data-driven digital marketing.",
+   "icon": "chart",
+   "price": ""
+  },
+  {
+   "t": "Meta Ads",
+   "d": "Creating and managing targeted ad campaigns across Facebook and Instagram to reach relevant audiences and meet your marketing objectives.",
+   "icon": "megaphone",
+   "price": ""
+  },
+  {
+   "t": "Social Media Marketing",
+   "d": "Helping brands build their social media presence and connect with their target audiences.",
+   "icon": "share",
+   "price": ""
+  },
+  {
+   "t": "Graphic Design",
+   "d": "Creating visual content and designs that support your brand identity and marketing communication.",
+   "icon": "pen",
+   "price": ""
+  },
+  {
+   "t": "AI Automation",
+   "d": "Providing AI-powered automation solutions that streamline your business workflows.",
+   "icon": "bot",
+   "price": ""
+  },
+  {
+   "t": "Web Development",
+   "d": "Building websites that support your business and strengthen your digital presence.",
+   "icon": "code",
+   "price": ""
+  }
+ ],
+ "reviews": [
+  {
+   "t": "Sikandar understood our brand from the very first call. The social media designs gave our page a clean, professional look that our customers noticed.",
+   "n": "Ahmed Raza",
+   "r": "Business Owner, Lahore",
+   "img": "assets/avatars/a1.svg"
+  },
+  {
+   "t": "Our Meta Ads were handled with real care. Clear reports, honest advice and a team that is always easy to reach.",
+   "n": "Ayesha Khan",
+   "r": "Marketing Manager, Karachi",
+   "img": "assets/avatars/a2.svg"
+  },
+  {
+   "t": "Our new website looks premium and loads fast. Everything was delivered exactly the way we imagined it.",
+   "n": "Hamza Malik",
+   "r": "Founder, Islamabad",
+   "img": "assets/avatars/a3.svg"
+  },
+  {
+   "t": "Professional, creative and patient. Our branding finally feels like us, and customers keep complimenting it.",
+   "n": "Fatima Noor",
+   "r": "Boutique Owner, Lahore",
+   "img": "assets/avatars/a4.svg"
+  },
+  {
+   "t": "The automation setup saved us so much manual work. Customer replies are quicker and our team is far less stressed.",
+   "n": "Bilal Ahmed",
+   "r": "Store Owner, Faisalabad",
+   "img": "assets/avatars/a5.svg"
+  },
+  {
+   "t": "A pleasure to work with. Ideas came quickly, feedback was welcomed, and the final designs were beautiful.",
+   "n": "Sana Iqbal",
+   "r": "Marketing Lead, Lahore",
+   "img": "assets/avatars/a6.svg"
+  },
+  {
+   "t": "From strategy to execution, everything was well organized. I would happily recommend NovaroX to any business.",
+   "n": "Usman Tariq",
+   "r": "Director, Rawalpindi",
+   "img": "assets/avatars/a7.svg"
+  },
+  {
+   "t": "Great communication and attention to detail. Our campaigns look consistent and professional across every platform.",
+   "n": "Maryam Siddiqui",
+   "r": "Brand Manager, Karachi",
+   "img": "assets/avatars/a8.svg"
+  },
+  {
+   "t": "Reliable, quick and creative. Sikandar turned our rough idea into a brand and a website we are proud of.",
+   "n": "Hassan Ali",
+   "r": "Entrepreneur, Multan",
+   "img": "assets/avatars/a9.svg"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Which services do you offer?",
+   "a": "Digital Marketing, Meta Ads, Social Media Marketing, Graphic Design, UI/UX Designing, AI Automation and Web Development, along with other digital solutions."
+  },
+  {
+   "q": "What is NovaroX?",
+   "a": "NovaroX is my digital marketing agency, which I founded in 2025. I built a team and expanded its services to include Digital Marketing, Graphic Design, Web Development, AI Automation and other digital solutions."
+  },
+  {
+   "q": "Do you run Meta Ads?",
+   "a": "Yes. I create and manage targeted advertising campaigns across Facebook and Instagram to help businesses reach relevant audiences and achieve their marketing objectives."
+  },
+  {
+   "q": "How much does a project cost?",
+   "a": "Pricing is customized according to each project’s requirements. Share your project details and we will discuss the right plan."
+  },
+  {
+   "q": "Which brands have you worked with?",
+   "a": "I have collaborated with brands including AlphaSolutions, Almas, Instaretail and NovaroX, at both national and international levels."
+  },
+  {
+   "q": "How many projects have you completed?",
+   "a": "I have completed over 150 projects for 100+ customers, with an average client rating of 4.8+."
+  },
+  {
+   "q": "Do you work with international clients?",
+   "a": "Yes. I work with brands at both national and international levels."
+  },
+  {
+   "q": "Can you build a website or automate my business workflow?",
+   "a": "Yes. I build websites that support your business and digital presence, and AI-powered automation solutions such as chatbots and workflow automation."
+  },
+  {
+   "q": "How do I start a project with you?",
+   "a": "Use the contact form, email or WhatsApp to share your idea and goals. I will get back to you to discuss the next steps."
+  },
+  {
+   "q": "Can I see examples of your work?",
+   "a": "Yes. Visit the Portfolio page to browse projects by category: Digital Marketing & Paid Ads, Graphic Design & Branding, and AI Automation & Web Development."
+  }
+ ],
+ "acards": [
+  {
+   "icon": "shield",
+   "t": "BS in Computer Science",
+   "o": "Green International University, Lahore",
+   "y": "In progress"
+  },
+  {
+   "icon": "award",
+   "t": "Recognition for serving as a jury member",
+   "o": "University of Lahore",
+   "y": "2026"
+  },
+  {
+   "icon": "award",
+   "t": "Recognition for attending a digital marketing conference",
+   "o": "Digital Minds Pakistan",
+   "y": "2026"
+  },
+  {
+   "icon": "award",
+   "t": "Recognition for participation and group leadership",
+   "o": "See Pakistan",
+   "y": "2025"
+  },
+  {
+   "icon": "award",
+   "t": "Founded NovaroX",
+   "o": "NovaroX",
+   "y": "2025"
+  },
+  {
+   "icon": "award",
+   "t": "150+ projects completed",
+   "o": "Professional experience",
+   "y": "Milestone"
+  },
+  {
+   "icon": "award",
+   "t": "2,000+ LinkedIn followers",
+   "o": "LinkedIn",
+   "y": "Milestone"
+  },
+  {
+   "icon": "bulb",
+   "t": "Data Science: Building Machine Learning Models",
+   "o": "HarvardX",
+   "y": "September 2026"
+  },
+  {
+   "icon": "layout",
+   "t": "AI for Business Professionals",
+   "o": "HP France",
+   "y": "June 2026"
+  },
+  {
+   "icon": "code",
+   "t": "Business Analytics Certified",
+   "o": "Simplilearn",
+   "y": "June 2026"
+  },
+  {
+   "icon": "shield",
+   "t": "Data Analyst Certified",
+   "o": "Alpha Solutions",
+   "y": "April 2026"
+  },
+  {
+   "icon": "bulb",
+   "t": "IT Support Assistant Certificate",
+   "o": "Rainbow",
+   "y": "April 2026"
+  },
+  {
+   "icon": "layout",
+   "t": "Certificate of Web Framework Development Workshop",
+   "o": "Green International University Lahore",
+   "y": "May 2024"
+  },
+  {
+   "icon": "code",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "award",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "shield",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "bulb",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "layout",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "code",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "award",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "shield",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "bulb",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "layout",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "code",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "award",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "shield",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "bulb",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "layout",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "code",
+   "t": "",
+   "o": "",
+   "y": ""
+  },
+  {
+   "icon": "award",
+   "t": "",
+   "o": "",
+   "y": ""
+  }
+ ]
+}
