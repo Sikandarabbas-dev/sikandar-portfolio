@@ -1,0 +1,11 @@
+{
+  "name": "sikandar-portfolio-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "bcryptjs": "^3.0.2",
+    "formidable": "^3.5.4"
+  }
+}

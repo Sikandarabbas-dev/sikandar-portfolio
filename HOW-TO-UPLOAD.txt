@@ -1,0 +1,1 @@
+This project has been converted for Vercel. Follow VERCEL-DEPLOY-GUIDE.md. Do not use the old PHP/cPanel instructions.

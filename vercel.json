@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/content",
+      "destination": "/api/content.js"
+    },
+    {
+      "source": "/api/work",
+      "destination": "/api/work.js"
+    },
+    {
+      "source": "/api/project",
+      "destination": "/api/project.js"
+    },
+    {
+      "source": "/api/admin",
+      "destination": "/api/admin.js"
+    }
+  ]
+}
