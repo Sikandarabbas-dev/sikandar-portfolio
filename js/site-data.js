@@ -1,5 +1,9 @@
 (function(){
-var base=document.currentScript.src.replace(/js\/site-data\.js.*$/,'');
+var cs=document.currentScript,base=cs.src.replace(/js\/site-data\.js.*$/,'');
+// Opt-in flags (used by the redesigned pages; existing pages and the admin panel keep the original synchronous behaviour):
+//  data-async   -> load content without blocking rendering; window.SITE_READY resolves when window.SITE is ready
+//  data-no-font -> do not load the admin-selected Google Font (the page brings its own type system)
+var ASYNC=cs.hasAttribute('data-async'),NOFONT=cs.hasAttribute('data-no-font');
 window.SITE_BASE=base;
 window.ICONS={chart:'M3 20V10m6 10V4m6 16v-8m6 8V7',megaphone:'M3 11v3a1 1 0 001 1h2l7 4V6L6 10H4a1 1 0 00-1 1zM17 9a4 4 0 010 6M20 6a8 8 0 010 12',share:'M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',pen:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',bot:'M5 8h14v11H5zM12 8V4M9 13h.01M15 13h.01M9 17h6',code:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14',layout:'M4 4h16v16H4zM4 9h16M9 9v11',award:'M12 15a6 6 0 100-12 6 6 0 000 12zM8.5 14.5L7 22l5-3 5 3-1.5-7.5',shield:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z',star:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z'};
 window.THEMES={
@@ -17,18 +21,21 @@ minimal:{name:'Minimal',q:'family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,50
 tech:{name:'Tech / Futuristic',q:'family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600',v:{hd:"'Space Grotesk',system-ui,sans-serif",bd:"'IBM Plex Sans',system-ui,sans-serif",hx:"'Space Grotesk',system-ui,sans-serif",hw:'600',hls:'-.02em',hlh:'1.1',lh:'1.65'}},
 classic:{name:'Classic',q:'family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700',v:{hd:"'Libre Baskerville',Georgia,serif",bd:"'Source Sans 3',system-ui,sans-serif",hx:"'Libre Baskerville',Georgia,serif",hw:'700',hls:'-.01em',hlh:'1.25',lh:'1.7'}}};
 window.applyFont=function(id){var f=FONTS[id]||FONTS.modern,r=document.documentElement.style;for(var k in f.v)r.setProperty('--'+k,f.v[k]);var l=document.getElementById('gf');if(!l){l=document.createElement('link');l.id='gf';l.rel='stylesheet';document.head.appendChild(l)}l.href='https://fonts.googleapis.com/css2?'+f.q+'&display=swap'};
-var S=null;
-try{var x=new XMLHttpRequest();x.open('GET',base+'api/content?v='+Date.now(),false);x.send();if(x.status===200)S=JSON.parse(x.responseText)}catch(e){}
 var D=null;
-try{var y=new XMLHttpRequest();y.open('GET',base+'js/defaults.json?v='+Date.now(),false);y.send();if(y.status===200)D=JSON.parse(y.responseText)}catch(e){}
 function merge(S,D){if(!D)return S;if(!S)return JSON.parse(JSON.stringify(D));
 for(var k in D)if(!(k in S))S[k]=JSON.parse(JSON.stringify(D[k]));
 ['settings','images'].forEach(function(k){S[k]=S[k]||{};for(var j in D[k])if(!(j in S[k]))S[k][j]=D[k][j]});
 var t={},m={};for(var j in D.text){t[j]=(S.text&&j in S.text)?S.text[j]:D.text[j];m[j]=D.meta[j]}
 S.text=t;S.meta=m;return S}
 window.mergeDefaults=function(x){return merge(x,D)};
-S=merge(S,D);
-window.SITE=S;
-if(S)applyTheme(S.settings.theme);
-applyFont(S&&S.settings.font);
+function finish(S){S=merge(S,D);window.SITE=S;if(S)applyTheme(S.settings.theme);if(!NOFONT)applyFont(S&&S.settings.font);return S}
+if(ASYNC){
+function j(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+window.SITE_READY=Promise.all([j(base+'api/content?v='+Date.now()),j(base+'js/defaults.json?v='+Date.now())]).then(function(a){D=a[1];return finish(a[0])});
+}else{
+var S=null;
+try{var x=new XMLHttpRequest();x.open('GET',base+'api/content?v='+Date.now(),false);x.send();if(x.status===200)S=JSON.parse(x.responseText)}catch(e){}
+try{var y=new XMLHttpRequest();y.open('GET',base+'js/defaults.json?v='+Date.now(),false);y.send();if(y.status===200)D=JSON.parse(y.responseText)}catch(e){}
+window.SITE_READY=Promise.resolve(finish(S));
+}
 })();
