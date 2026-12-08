@@ -14,7 +14,7 @@ export default defineConfig({
     reportCompressedSize: true,
     chunkSizeWarningLimit: 600, // the lazy-loaded three.js stage chunk (~133 kB gzip) is expected
     rollupOptions: {
-      input: { home: 'src/fx/home.js', about: 'src/fx/about.js', services: 'src/fx/services.js', work: 'src/fx/work.js' },
+      input: { home: 'src/fx/home.js', about: 'src/fx/about.js', services: 'src/fx/services.js', work: 'src/fx/work.js', contact: 'src/fx/contact.js' },
       output: {
         format: 'es',
         entryFileNames: '[name].js',

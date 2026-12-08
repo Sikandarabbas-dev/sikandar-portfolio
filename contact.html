@@ -1,49 +1,101 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Contact | Sikandar Abbas Portfolio</title>
 <meta content="Portfolio of Sikandar Abbas, digital marketer and graphic designer. Turning ideas into impactful digital experiences." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="css/style.css" rel="stylesheet"/>
 <link rel="icon" type="image/png" href="assets/favicon.png.png"/>
-<script src="js/site-data.js"></script>
+<meta name="theme-color" content="#0a0907"/>
+<script>document.documentElement.className+=' js fx-loading';setTimeout(function(){document.documentElement.classList.remove('fx-loading')},12000);</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="css/fx.css" rel="stylesheet"/>
+<script src="js/site-data.js" data-async data-no-font defer></script>
+<script type="module" src="assets/build/contact.js"></script>
 </head>
-<body class="ab-page">
-<div aria-hidden="true" class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-<header class="nav"><div class="wrap nav-in">
-<a class="logo" href="index.html">Sikandar<span>.</span></a>
-<button aria-expanded="false" aria-label="Menu" class="burger"><b></b><b></b></button>
-<nav id="menu"><a href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="work.html">Work</a><a class="pill on" href="contact.html">Contact</a></nav>
-</div></header>
-<main>
-<section class="wrap ct">
-<div class="ct-l">
-<div class="ct-top"><span class="avail"><i></i><span data-k="ctc_1">Available for new projects</span></span><span class="ey"><i></i><span data-k="ctc_2">Let’s work together</span></span></div>
-<h1 class="ct-h" data-k="ctc_3">Got a project? Let’s talk.</h1>
-<p class="ct-p" data-k="ctc_4">Reach out for digital marketing, graphic design, AI automation, web development, or any other digital project.</p>
-<div class="ct-links"><a class="ci" data-ci="email" href="#"><svg viewbox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></svg><span><small data-k="ctc_5">Email</small>value</span><i class="ar">→</i></a><a class="ci" data-ci="wa" href="#"><svg viewbox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-.8-.3-1.7-1.2-2-2l.7-1-1-2z"></path></svg><span><small data-k="ctc_6">WhatsApp</small>value</span><i class="ar">→</i></a><a class="ci" data-ci="linkedin" href="#"><svg viewbox="0 0 24 24"><path d="M4 9v11M4 4.5v.01M9 20V9m0 4c0-2.5 2-4 4.5-4S18 10.5 18 13v7"></path></svg><span><small data-k="ctc_7">LinkedIn</small>value</span><i class="ar">→</i></a><a class="ci" data-ci="web" href="#"><svg viewbox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span><small data-k="ctc_8">NovaroX website</small>value</span><i class="ar">→</i></a></div>
+<body class="fx contact">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="curtain" id="curtain" aria-hidden="true"><div class="cu-in"><p class="mono">CH.01 — Transmit</p><p class="cu-t">Contact</p></div></div>
+<div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><b class="c-label"></b></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+<div class="nav-in">
+<a class="logo" href="index.html" aria-label="Sikandar Abbas, home">Sikandar<span>.</span></a>
+<p class="nav-ch mono" aria-hidden="true"><span class="nav-ch-i">CH.01</span><span class="nav-ch-t">Transmit</span></p>
+<div class="nav-r">
+<a class="nav-cta mono" href="work.html" data-cursor="View">View work</a>
+<button aria-expanded="false" aria-controls="menu" aria-label="Menu" class="burger"><span class="mono">Menu</span><span class="bars"><b></b><b></b></span></button>
 </div>
+</div>
+<div class="nav-prog" aria-hidden="true"><i></i></div>
+</header>
+<nav id="menu" aria-label="Main">
+<div class="menu-in">
+<ol class="menu-links">
+<li><a href="index.html"><small>01</small><span>Home</span></a></li>
+<li><a href="about.html"><small>02</small><span>About Me</span></a></li>
+<li><a href="services.html"><small>03</small><span>Services</span></a></li>
+<li><a href="work.html"><small>04</small><span>Work</span></a></li>
+<li><a class="on" aria-current="page" href="contact.html"><small>05</small><span>Contact</span></a></li>
+</ol>
+<div class="menu-side">
+<p class="mono">Get in touch</p>
+<a class="menu-mail" data-ci="email" href="mailto:sikandar.info5@gmail.com"><span><small>Email</small>sikandar.info5@gmail.com</span></a>
+<div class="soc"></div>
+</div>
+</div>
+</nav>
+
+<main id="main">
+<section class="tx" id="hero" data-ch="CH.01" data-ch-t="Transmit">
+<div class="tx-bg" aria-hidden="true"><div class="tx-floor"><i></i><i></i><i></i><i></i><i></i><span class="tx-sweep"></span><div class="tx-rips"></div></div></div>
+<div class="hero-glow tx-glow" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="wrap tx-in">
+<div class="tx-l">
+<div class="ct-top"><span class="avail mono"><i></i><span data-k="ctc_1">Available for new projects</span></span><span class="ey mono"><i></i><span data-k="ctc_2">Let’s work together</span></span></div>
+<h1 class="tx-h" data-k="ctc_3">Got a project? Let’s talk.</h1>
+<p class="tx-p" data-k="ctc_4">Reach out for digital marketing, graphic design, AI automation, web development, or any other digital project.</p>
+<div class="ct-links">
+<a class="ci" data-ci="email" href="mailto:sikandar.info5@gmail.com"><svg viewbox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></svg><span><small data-k="ctc_5">Email</small>value</span><i class="ar">↗</i></a>
+<a class="ci" data-ci="wa" href="https://wa.me/923299865814"><svg viewbox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-.8-.3-1.7-1.2-2-2l.7-1-1-2z"></path></svg><span><small data-k="ctc_6">WhatsApp</small>value</span><i class="ar">↗</i></a>
+<a class="ci" data-ci="linkedin" href="https://www.linkedin.com/in/sikandarabbas1/"><svg viewbox="0 0 24 24"><path d="M4 9v11M4 4.5v.01M9 20V9m0 4c0-2.5 2-4 4.5-4S18 10.5 18 13v7"></path></svg><span><small data-k="ctc_7">LinkedIn</small>value</span><i class="ar">↗</i></a>
+<a class="ci" data-ci="web" href="https://www.novarox.site/"><svg viewbox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span><small data-k="ctc_8">NovaroX website</small>value</span><i class="ar">↗</i></a>
+</div>
+</div>
+<div class="tx-r">
+<div class="console">
+<div class="cs-back" aria-hidden="true"></div>
+<div class="cs-body">
+<div class="cs-head mono" aria-hidden="true"><span><i class="cs-led"></i>Transmission</span><span class="cs-req"><b>0</b>/4 required</span></div>
 <form class="cf" id="cf" novalidate="">
 <div class="row2"><label><span data-k="ctc_9">Name *</span><input autocomplete="name" name="name" placeholder="Your name" type="text"/></label><label><span data-k="ctc_10">Email *</span><input autocomplete="email" name="email" placeholder="your@email.com" type="email"/></label></div>
 <label><span data-k="ctc_11">Company / brand name (optional)</span><input name="company" placeholder="e.g. Acme Corp" type="text"/></label>
 <div class="row2"><label><span data-k="ctc_12">Service needed *</span><select name="type"><option value="">Select a service...</option><option>Digital Marketing</option><option>Meta Ads</option><option>Social Media Marketing</option><option>Graphic Design</option><option>AI Automation</option><option>Web Development</option><option>Other</option></select></label><label><span data-k="ctc_13">Estimated budget</span><input name="budget" placeholder="e.g. $500, or “not sure yet”" type="text"/></label></div>
 <label><span data-k="ctc_14">Subject</span><input name="subject" placeholder="Project inquiry, collaboration..." type="text"/></label>
 <label><span data-k="ctc_15">Message *</span><textarea name="message" placeholder="Tell me about your project..." rows="5"></textarea></label>
-<button class="btn send" type="submit"><span data-k="ctc_16">Send Message</span> →</button>
-<p class="cf-note" data-k="ctc_17">I’ll get back to you as soon as possible.</p>
+<div class="cs-foot"><button class="send" type="submit"><span class="send-in"><span data-k="ctc_16">Send Message</span><i aria-hidden="true">↗</i></span></button>
+<p class="cf-note" data-k="ctc_17">I’ll get back to you as soon as possible.</p></div>
 <p class="cf-msg" id="cf-msg" role="status"></p>
 </form>
+</div>
+<span class="cs-glare" aria-hidden="true"></span>
+</div>
+</div>
+</div>
+<div class="hero-foot mono" aria-hidden="true"><span>Lahore, Pakistan</span><span class="clock">Local time <b id="pkt">--:--</b></span></div>
 </section>
 </main>
-<footer><img class="ft-bg" alt="" hidden data-img="footerbg"><div class="wrap foot">
+
+<div class="end">
+<footer><img alt="" class="ft-bg" data-img="footerbg" hidden/><div class="wrap foot">
 <div><a class="logo" href="index.html">Sikandar<span>.</span></a><p data-k="footer_1">Turning Ideas into Impactful Digital Experiences.</p></div>
-<nav><a href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="contact.html">Contact</a></nav>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="contact.html">Contact</a></nav>
 <div class="soc"><a aria-label="LinkedIn" href="https://www.linkedin.com/in/sikandarabbas1/" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M4 9v11M4 4.5v.01M9 20V9m0 4c0-2.5 2-4 4.5-4S18 10.5 18 13v7"></path></svg></a><a aria-label="Website" href="https://www.novarox.site/" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></a><a aria-label="Email" href="mailto:sikandar.info5@gmail.com"><svg viewbox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></svg></a><a aria-label="WhatsApp" href="https://wa.me/923299865814" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-.8-.3-1.7-1.2-2-2l.7-1-1-2z"></path></svg></a></div>
-</div><p class="copy">© <span id="yr">2026</span> Sikandar Abbas. All rights reserved. Powered by <a href="https://www.novarox.site" target="_blank" rel="noopener noreferrer" style="color:#FFB800; text-decoration:none; font-weight:600;">NovaroX</a></p></footer></div><script src="js/site.js"></script>
-<script src="js/main.js"></script>
-<script src="js/contact.js"></script>
+</div><p class="copy">© <span id="yr">2026</span> Sikandar Abbas. All rights reserved. Powered by <a class="credit" href="https://www.novarox.site" target="_blank" rel="noopener noreferrer">NovaroX</a></p></footer>
+</div>
 </body>
 </html>
