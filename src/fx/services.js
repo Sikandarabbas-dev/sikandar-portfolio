@@ -35,6 +35,9 @@ async function boot() {
   const list = initList(items, field, lenis);
   initTuner(items, list);
   bindField(field);
+  // deep links from the home page slabs: services.html#svc-3
+  const m = /^#svc-(\d+)$/.exec(location.hash);
+  if (m && items[m[1] - 1]) setTimeout(() => list.goTo(m[1] - 1), 300);
 }
 
 // numbering + a collapsible body per service (keeps site.js markup: svg, h4, p, .price, a)

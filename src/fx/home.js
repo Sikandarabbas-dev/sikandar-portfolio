@@ -2,6 +2,7 @@
 import { gsap, ScrollTrigger, $, $$, reduced, root, withTimeout, loadSite, maybeStage, createLenis, initChrome, bindHeroStage, esc, fail } from './core.js';
 import { createLoader } from './loader.js';
 import { splitChars } from './split.js';
+import { initHomeSections } from './home-sections.js';
 
 const loader = createLoader({ reduced });
 
@@ -27,6 +28,7 @@ async function boot() {
   bindHeroStage(stage, $('#hero'));
   initChrome(lenis);
   initScroll();
+  await initHomeSections();
 }
 
 function decorate() {
@@ -36,9 +38,6 @@ function decorate() {
     const parts = roles.textContent.split('|').map((s) => s.trim()).filter(Boolean);
     roles.innerHTML = parts.map((p) => `<span>${esc(p)}</span>`).join('');
   }
-  const n = $$('.strip .th').length, wc = $('.work-count');
-  if (wc) wc.textContent = String(n).padStart(2, '0') + ' frames';
-  $$('.strip .th').forEach((a) => { a.setAttribute('data-cursor', 'View'); const i = a.querySelector('img'); if (i) { i.loading = 'lazy'; i.decoding = 'async'; } });
 }
 
 // ------------------------------------------------------------------ Intro
@@ -74,56 +73,6 @@ function initScroll() {
     .to('.hn-front', { yPercent: 30, xPercent: 8, ease: 'none' }, 0)
     .to('.hero-meta, .hero-foot, .hud', { opacity: 0, y: -40, ease: 'none' }, 0)
     .to('.hero-photo', { yPercent: 8, scale: 0.92, opacity: 0, ease: 'none' }, 0);
-
-  // services "frequencies": live waveforms
-  const rows = $$('.fq');
-  const waves = rows.map((r, i) => ({ path: $('.fq-w path', r), amp: 3, target: 3, f: 0.05 + i * 0.035, sp: 0.9 + i * 0.35 }));
-  rows.forEach((r, i) => {
-    const on = () => (waves[i].target = 13), off = () => (waves[i].target = 3);
-    r.addEventListener('pointerenter', on); r.addEventListener('pointerleave', off);
-    r.addEventListener('focusin', on); r.addEventListener('focusout', off);
-  });
-  let wavesOn = false;
-  ScrollTrigger.create({ trigger: '.freq', start: 'top bottom', end: 'bottom top', onToggle: (s) => (wavesOn = s.isActive) });
-  gsap.ticker.add((t) => {
-    if (!wavesOn) return;
-    waves.forEach((w) => {
-      if (!w.path) return;
-      w.amp += (w.target - w.amp) * 0.08;
-      let d = '';
-      for (let x = 0; x <= 200; x += 4) {
-        const env = Math.sin((x / 200) * Math.PI);
-        d += (x ? 'L' : 'M') + x + ' ' + (20 + Math.sin(x * w.f + t * w.sp * 3) * w.amp * env).toFixed(2);
-      }
-      w.path.setAttribute('d', d);
-    });
-  });
-  gsap.from('.fq', { scrollTrigger: { trigger: '.freq', start: 'top 80%', once: true }, y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1 });
-
-  // featured work: pinned horizontal film strip with curved perspective (desktop)
-  gsap.matchMedia().add('(min-width: 900px)', () => {
-    const strip = $('.strip'), pin = $('.work-pin');
-    if (!strip || !pin) return;
-    const cards = $$('.strip .th, .strip-end');
-    const dist = () => Math.max(0, strip.scrollWidth - window.innerWidth);
-    const curve = () => {
-      const cx = window.innerWidth / 2;
-      cards.forEach((c) => {
-        const b = c.getBoundingClientRect(), o = (b.left + b.width / 2 - cx) / cx;
-        gsap.set(c, { rotateY: gsap.utils.clamp(-28, 28, o * -22), z: -Math.abs(o) * 140, transformPerspective: 1400 });
-      });
-    };
-    const tw = gsap.to(strip, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 1, onUpdate: curve, onRefresh: curve }
-    });
-    curve();
-    ScrollTrigger.sort(); ScrollTrigger.refresh();
-    return () => { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); gsap.set(cards, { clearProps: 'transform' }); gsap.set(strip, { clearProps: 'transform' }); };
-  });
-
-  // reviews wall: tilt settles as it enters
-  gsap.fromTo('.rv-wrap', { rotateX: 38, yPercent: 8 }, { rotateX: 20, yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.rv-stage', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   // brands marquee: speed + skew react to scroll velocity
   const mt = $('#brands');
