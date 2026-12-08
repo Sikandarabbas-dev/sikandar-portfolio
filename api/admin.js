@@ -1,4 +1,4 @@
-const {supabase,send,readBody,tokenFor,verifyToken,ensureAdmin,bcrypt}=require('./_lib');
+const {supabase,send,readBody,tokenFor,verifyToken,sessionCookie,readToken,ensureAdmin,bcrypt}=require('./_lib');
 const {formidable}=require('formidable');
 const fs=require('fs');
 const crypto=require('crypto');
@@ -13,23 +13,27 @@ module.exports=async(req,res)=>{
   const db=supabase();
   if(act==='login'&&req.method==='POST'){
    const inb=await readBody(req); await ensureAdmin(db);
-   const {data,error}=await db.from('admin_users').select('*').limit(1).maybeSingle();
+   // match the typed username against every admin row (previously only one arbitrary row was checked)
+   const {data:rows,error}=await db.from('admin_users').select('*').limit(50);
    if(error) throw error;
+   const name=String(inb.user||'').trim().toLowerCase(), data=(rows||[]).find(r=>String(r.username).toLowerCase()===name);
    if(data && String(inb.user||'').toLowerCase()===data.username.toLowerCase() && await bcrypt.compare(String(inb.pass||''),data.password_hash)){
-    return send(res,200,{ok:1,token:tokenFor(data.username),default:!!data.is_default});
+    const token=tokenFor(data.username); res.setHeader('Set-Cookie',sessionCookie(token));
+    return send(res,200,{ok:1,token,default:!!data.is_default});
    }
    await new Promise(r=>setTimeout(r,500)); return send(res,401,{error:'Wrong username or password'});
   }
   if(act==='me'&&req.method==='POST'){
-   const u=verifyToken(req.headers['x-token']);
+   const tok=readToken(req), u=verifyToken(tok);
    if(!u) return send(res,200,{auth:false,token:'',default:false});
    const {data,error}=await db.from('admin_users').select('username,is_default').eq('username',u).maybeSingle();
    if(error) throw error;
-   return send(res,200,{auth:!!data,token:req.headers['x-token']||'',default:!!data?.is_default});
+   if(!data) res.setHeader('Set-Cookie',sessionCookie(''));
+   return send(res,200,{auth:!!data,token:data?tok:'',default:!!data?.is_default});
   }
-  if(act==='logout') return send(res,200,{ok:1});
+  if(act==='logout'){res.setHeader('Set-Cookie',sessionCookie(''));return send(res,200,{ok:1});}
   if(act==='upload'&&req.method==='POST'){
-   const u=verifyToken(req.headers['x-token']); if(!u) return send(res,401,{error:'Please log in again'});
+   const u=verifyToken(readToken(req)); if(!u) return send(res,401,{error:'Please log in again'});
    const {files}=await parseForm(req); const file=Array.isArray(files.file)?files.file[0]:files.file;
    if(!file) return send(res,400,{error:'Please upload a JPG, PNG, WEBP or GIF image'});
    const buf=fs.readFileSync(file.filepath);
@@ -41,7 +45,7 @@ module.exports=async(req,res)=>{
    const {data}=db.storage.from('portfolio-images').getPublicUrl(name);
    return send(res,200,{ok:1,path:data.publicUrl});
   }
-  const u=verifyToken(req.headers['x-token']);
+  const u=verifyToken(readToken(req));
   if(!u) return send(res,401,{error:'Please log in again'});
   const {data:admin,error:ae}=await db.from('admin_users').select('*').eq('username',u).maybeSingle();
   if(ae) throw ae; if(!admin) return send(res,401,{error:'Please log in again'});
@@ -83,6 +87,7 @@ module.exports=async(req,res)=>{
    const hash=await bcrypt.hash(password,12);
    const {error}=await db.from('admin_users').update({username,password_hash:hash,is_default:false}).eq('username',u);
    if(error) throw error;
+   res.setHeader('Set-Cookie',sessionCookie('')); // the panel asks to log in again with the new details
    return send(res,200,{ok:1});
   }
   return send(res,400,{error:'Unknown action'});

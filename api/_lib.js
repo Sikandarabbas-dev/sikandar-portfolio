@@ -39,6 +39,17 @@ function verifyToken(token) {
     return d.exp>Date.now()?d.u:null;
   } catch(e){return null;}
 }
+// Admin session cookie: HttpOnly (not readable by page scripts), Secure, SameSite=Strict, sent only to /api/admin.
+const COOKIE='sa_admin';
+function sessionCookie(token){
+  return COOKIE+'='+(token||'')+'; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age='+(token?12*60*60:0);
+}
+function readToken(req){
+  const h=req.headers['x-token'];
+  if(h) return String(h);
+  const m=String(req.headers.cookie||'').match(new RegExp('(?:^|;\\s*)'+COOKIE+'=([^;]+)'));
+  return m?m[1]:'';
+}
 async function ensureAdmin(db) {
   const {data,error}=await db.from('admin_users').select('username').limit(1);
   if(error) throw error;
@@ -56,4 +67,4 @@ function localContent() {
 function localProjects() {
   try { return require('./_work-defaults'); } catch(e){ return []; }
 }
-module.exports={supabase,send,readBody,tokenFor,verifyToken,ensureAdmin,localContent,localProjects,bcrypt};
+module.exports={supabase,send,readBody,tokenFor,verifyToken,sessionCookie,readToken,ensureAdmin,localContent,localProjects,bcrypt};
