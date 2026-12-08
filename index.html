@@ -1,75 +1,181 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sikandar Abbas Portfolio</title>
-<link rel="icon" type="image/png" href="./assets/favicon.png.png" />  
-<meta content="Portfolio of Sikandar Abbas, digital marketer and graphic designer. Turning ideas into impactful digital experiences." name="description"/>
+<link rel="icon" type="image/png" href="./assets/favicon.png.png" />
+<meta content="Portfolio of Sikandar Abbas, digital marketer and graphic designer from Lahore, Pakistan. Turning ideas into impactful digital experiences." name="description"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Sikandar Abbas"/>
+<meta property="og:title" content="Sikandar Abbas Portfolio"/>
+<meta property="og:description" content="Portfolio of Sikandar Abbas, digital marketer and graphic designer from Lahore, Pakistan. Turning ideas into impactful digital experiences."/>
+<meta name="twitter:card" content="summary"/>
+<meta name="theme-color" content="#0a0907"/>
+<script>document.documentElement.className+=' js fx-loading';setTimeout(function(){document.documentElement.classList.remove('fx-loading')},12000);</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="css/style.css" rel="stylesheet"/>
-<script src="js/site-data.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="css/fx.css" rel="stylesheet"/>
+<script src="js/site-data.js" data-async data-no-font defer></script>
+<script type="module" src="assets/build/home.js"></script>
 </head>
-<body>
-<div aria-hidden="true" class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-<header class="nav"><div class="wrap nav-in">
-<a class="logo" href="index.html">Sikandar<span>.</span></a>
-<button aria-expanded="false" aria-label="Menu" class="burger"><b></b><b></b></button>
-<nav id="menu"><a class="on" href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="work.html">Work</a><a class="pill" href="contact.html">Contact</a></nav>
-</div></header>
-<main>
-<section class="hero wrap">
-<div class="hero-txt">
-<p class="hi" data-k="home_1">Hi, I’m</p>
-<h1><span data-k="home_2">Sikandar</span> <span data-k="home_3">Abbas</span></h1>
-<p class="role" data-k="home_4">CEO of NovaroX</p>
-<h2 data-k="home_5">Digital Marketer | AI Solutions Specialist | IT Engineer</h2>
-<p class="tag" data-k="home_6">Turning Ideas into Impactful Digital Experiences.</p><p class="proof" data-k="home_7">Over 150 projects delivered for 100+ customers, rated 4.8+ on average.</p><span class="btns"><a class="btn" data-k="home_8" href="work.html">View My Work</a><a class="btn ghost" data-k="home_9" href="contact.html">Contact Me</a></span>
+<body class="fx home">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+<div class="ld-top mono"><span>Sikandar Abbas</span><span>Portfolio</span></div>
+<svg class="ld-wave" viewBox="0 0 600 80" preserveAspectRatio="none"><path d="M0 40 L600 40"/></svg>
+<div class="ld-bot"><div class="ld-num"><span id="ld-n">000</span></div><p class="mono"><span>CH.00 — </span><span id="ld-s">Acquiring signal</span></p></div>
 </div>
-<div class="photo"><div class="frame"><img data-img="profile" alt="Portrait of Sikandar Abbas" hidden></div></div>
+
+<div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><b class="c-label"></b></i></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+<div class="nav-in">
+<a class="logo" href="index.html" aria-label="Sikandar Abbas, home">Sikandar<span>.</span></a>
+<p class="nav-ch mono" aria-hidden="true"><span class="nav-ch-i">CH.00</span><span class="nav-ch-t">Home</span></p>
+<div class="nav-r">
+<a class="nav-cta mono" href="contact.html" data-cursor="Talk">Let’s talk</a>
+<button aria-expanded="false" aria-controls="menu" aria-label="Menu" class="burger"><span class="mono">Menu</span><span class="bars"><b></b><b></b></span></button>
+</div>
+</div>
+<div class="nav-prog" aria-hidden="true"><i></i></div>
+</header>
+<nav id="menu" aria-label="Main">
+<div class="menu-in">
+<ol class="menu-links">
+<li><a class="on" aria-current="page" href="index.html"><small>01</small><span>Home</span></a></li>
+<li><a href="about.html"><small>02</small><span>About Me</span></a></li>
+<li><a href="services.html"><small>03</small><span>Services</span></a></li>
+<li><a href="work.html"><small>04</small><span>Work</span></a></li>
+<li><a href="contact.html"><small>05</small><span>Contact</span></a></li>
+</ol>
+<div class="menu-side">
+<p class="mono">Get in touch</p>
+<a class="menu-mail" data-ci="email" href="mailto:sikandar.info5@gmail.com"><span><small>Email</small>sikandar.info5@gmail.com</span></a>
+<div class="soc"></div>
+</div>
+</div>
+</nav>
+
+<main id="main">
+<section class="hero" id="hero" data-ch="CH.00" data-ch-t="Home">
+<div class="hero-glow" aria-hidden="true"></div>
+<h1 class="hero-name"><span class="hn hn-back" data-k="home_2">Sikandar</span> <span class="hn hn-front" data-k="home_3">Abbas</span></h1>
+<div class="hero-photo"><img data-img="profile" alt="Portrait of Sikandar Abbas" hidden></div>
+<div class="hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+<div class="hero-meta hero-l">
+<p class="hi mono" data-k="home_1">Hi, I’m</p>
+<p class="role" data-k="home_4">CEO of NovaroX</p>
+<h2 class="roles mono" data-k="home_5">Digital Marketer | AI Solutions Specialist | IT Engineer</h2>
+</div>
+<div class="hero-meta hero-r">
+<p class="tag" data-k="home_6">Turning Ideas into Impactful Digital Experiences.</p>
+<p class="proof" data-k="home_7">Over 150 projects delivered for 100+ customers, rated 4.8+ on average.</p>
+<span class="btns"><a class="btn" data-k="home_8" href="work.html">View My Work</a><a class="btn ghost" data-k="home_9" href="contact.html">Contact Me</a></span>
+</div>
+<div class="hero-foot mono" aria-hidden="true"><span>31.52° N · 74.36° E — Lahore, PK</span><span class="clock">Local time <b id="pkt">--:--</b></span><a class="cue" href="#intro">Scroll to tune in<i></i></a></div>
 </section>
-<section class="band"><div class="wrap stats rv" data-dyn="">
+
+<section class="ch ap" id="intro" data-ch="CH.01" data-ch-t="About">
+<div class="ap-sticky">
+<div class="wrap"><header class="ch-h mono"><span>CH.01 / About</span><span data-k="about_ey">About Me</span></header></div>
+<h3 class="ap-src vh" data-k="about_1">From Learning to Leading</h3>
+<div class="ap-scene" aria-hidden="true">
+<div class="ap-floor"></div>
+<div class="ap-cam"><div class="ap-type"></div><ul class="ap-chips"></ul></div>
+</div>
+<div class="wrap ap-foot">
+<div class="ap-intro">
+<p class="ap-sub" data-k="about_2">From a first-year student to running my own agency</p>
+<p class="ap-p" data-k="about_3">I'm a Digital Marketer and AI Solutions Engineer based in Lahore, Pakistan.</p>
+<a class="btn" href="about.html" data-cursor="About">Explore More About Me</a>
+</div>
+<div class="stats" data-dyn="">
 <div><b data-s="+" data-to="150">0</b><span>Projects completed</span></div>
 <div><b data-s="+" data-to="100">0</b><span>Customers</span></div>
 <div><b data-s="+" data-to="3">0</b><span>Years experience</span></div>
 <div><b data-d="1" data-s="+" data-to="4.8">0</b><span>Average rating</span></div>
-</div></section>
-<section class="wrap sec rv">
-<h3 class="st" data-k="home_10">What I do for brands</h3>
-<div class="svc">
-<article><svg viewbox="0 0 24 24"><path d="M3 20V10m6 10V4m6 16v-8m6 8V7"></path></svg><h4 data-k="home_11">Digital Marketing</h4><p data-k="home_12">Campaigns that find your audience and turn attention into customers.</p></article>
-<article><svg viewbox="0 0 24 24"><path d="M3 11v3a1 1 0 001 1h2l7 4V6L6 10H4a1 1 0 00-1 1zM17 9a4 4 0 010 6M20 6a8 8 0 010 12"></path></svg><h4 data-k="home_13">Meta Ads</h4><p data-k="home_14">Targeted Facebook and Instagram campaigns that reach the right audience.</p></article>
-<article><svg viewbox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"></path></svg><h4 data-k="home_15">UI/UX Designing</h4><p data-k="home_16">Clean, user-friendly interfaces that look great and are easy to use.</p></article>
-<article><svg viewbox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><h4 data-k="home_17">Web Development</h4><p data-k="home_18">Fast, responsive websites built to convert visitors.</p></article>
+</div>
+</div>
 </div>
 </section>
-<section class="wrap sec rv">
-<h3 class="st" data-k="home_19">Featured work</h3>
-<div class="grid" data-dyn="">
-<a class="th t1" href="work.html"><span>Marketing</span><i aria-hidden="true">↗</i></a>
-<a class="th t2" href="work.html"><span>Meta Ads</span><i aria-hidden="true">↗</i></a>
-<a class="th t3" href="work.html"><span>Branding</span><i aria-hidden="true">↗</i></a>
-<a class="th t4" href="work.html"><span>Web Development</span><i aria-hidden="true">↗</i></a>
-<a class="th t5" href="work.html"><span>Graphic Designing</span><i aria-hidden="true">↗</i></a>
-<a class="th t6" href="work.html"><span>E-Commerce</span><i aria-hidden="true">↗</i></a>
-</div>
-<p class="ctr"><a class="btn ghost" data-k="home_20" href="work.html">View All Work</a></p>
-</section>
-<section class="wrap sec rv" id="reviews"><div class="sec-h"><h3 class="st" data-k="home_rv1">Reviews that say more</h3><p data-k="home_rv2">See how working together helped brands build a stronger online presence and better results.</p></div><div class="rv-wrap" data-dyn="" id="rvwrap"><div class="rv-col"></div><div class="rv-col"></div><div class="rv-col"></div></div></section>
-<section class="sec rv">
-<h3 class="st wrap" data-k="home_28">Brands I’ve worked with</h3>
-<div class="marq"><div class="mt" data-dyn="" id="brands">
-<span>AlphaSolutions</span><span>Almas</span><span>Instaretail</span><span>NovaroX</span>
-</div></div>
-</section><section class="wrap sec rv" id="faq"><div class="sec-h"><h3 class="st" data-k="home_faq1">Frequently asked questions</h3><p data-k="home_faq2">Quick answers to the things clients ask most.</p></div><div class="faq" data-dyn="" id="faqlist"></div></section>
 
-</main><div class="end"><img alt="" class="cta-bg" data-img="ctabg" hidden=""/><section class="closing wrap rv"><p class="eye"><i></i><span data-k="home_cl1">Your brand deserves more</span><i></i></p><h3 data-k="home_cl2">Let’s create together</h3><p class="cl-p" data-k="home_cl3">Tell me about your project and let’s see how I can help your brand grow.</p><span class="btns"><a class="btn" data-k="home_cl4" href="contact.html">Get in touch</a><a class="btn ghost" data-k="home_cl5" href="services.html">Explore services</a></span></section><footer><img class="ft-bg" alt="" hidden data-img="footerbg"><div class="wrap foot">
+<section class="ch sp" id="services" data-ch="CH.02" data-ch-t="Services">
+<div class="wrap">
+<header class="ch-h mono"><span>CH.02 / Services</span><span class="sp-count"></span></header>
+<div class="sp-head"><h2 class="st big" data-k="home_10">What I do for brands</h2><a class="btn ghost" href="services.html">Explore All Services</a></div>
+</div>
+<div class="sp-stage"><div class="sp-floor" aria-hidden="true"></div><div class="wrap"><div class="sp-grid" id="sp-grid"></div></div></div>
+</section>
+
+<section class="ch rd" id="reviews" data-ch="CH.03" data-ch-t="Reviews">
+<div class="wrap">
+<header class="ch-h mono"><span>CH.03 / Reviews</span><span>Client voices</span></header>
+<div class="deck-wrap">
+<div class="deck-side">
+<h2 class="st big" data-k="home_rv1">Reviews that say more</h2>
+<p class="lead" data-k="home_rv2">See how working together helped brands build a stronger online presence and better results.</p>
+<div class="deck-faces"></div>
+<div class="deck-ctl"><button type="button" class="dk-prev" aria-label="Previous review">←</button><span class="dk-n mono" aria-live="polite">01 / 01</span><button type="button" class="dk-next" aria-label="Next review">→</button></div>
+</div>
+<div class="deck-stage"><div class="deck" id="deck" aria-roledescription="carousel" aria-label="Client reviews"></div></div>
+</div>
+</div>
+<div class="rd-brands">
+<div class="wrap"><p class="mono rd-bl" data-k="home_28">Brands I’ve worked with</p></div>
+<div class="marq"><div class="mt" data-dyn="" id="brands"><span>AlphaSolutions</span><span>Almas</span><span>Instaretail</span><span>NovaroX</span></div></div>
+</div>
+</section>
+
+<section class="ch fw" id="featured" data-ch="CH.04" data-ch-t="Featured work">
+<div class="fw-pin">
+<div class="wrap"><header class="ch-h mono"><span>CH.04 / Featured work</span><span class="fw-count"></span></header></div>
+<div class="fw-world" id="fw-world"></div>
+<div class="wrap fw-foot">
+<h2 class="st" data-k="home_19">Featured work</h2>
+<div class="fw-bar" aria-hidden="true"><i></i></div>
+<a class="btn" href="work.html" data-cursor="Open">Explore All Projects</a>
+</div>
+</div>
+</section>
+
+<section class="ch cf" id="certifications" data-ch="CH.05" data-ch-t="Certifications">
+<div class="wrap">
+<header class="ch-h mono"><span>CH.05 / Certifications</span><span class="cf-count"></span></header>
+<h2 class="st big cf-h">Certifications</h2>
+</div>
+<div class="cf-stage"><div class="wrap"><div class="cf-wall" id="cf-wall"></div></div></div>
+<div class="wrap cf-cta"><a class="btn" href="about.html#credentials" data-cursor="Open">Explore More Certifications</a></div>
+</section>
+
+<section class="ch ch-faq" id="faq" data-ch="CH.06" data-ch-t="FAQ">
+<div class="wrap faq-grid">
+<div class="faq-side">
+<header class="ch-h mono"><span>CH.06 / FAQ</span></header>
+<h2 class="st big" data-k="home_faq1">Frequently asked questions</h2>
+<p class="lead" data-k="home_faq2">Quick answers to the things clients ask most.</p>
+</div>
+<div class="faq" data-dyn="" id="faqlist"></div>
+</div>
+</section></main>
+
+<div class="end">
+<img alt="" class="cta-bg" data-img="ctabg" hidden/>
+<section class="closing" data-ch="CH.07" data-ch-t="Transmit">
+<div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p class="eye mono"><i></i><span data-k="home_cl1">Your brand deserves more</span><i></i></p>
+<h2 class="cl-h" data-k="home_cl2">Let’s create together</h2>
+<p class="cl-p" data-k="home_cl3">Tell me about your project and let’s see how I can help your brand grow.</p>
+<span class="btns"><a class="btn" data-k="home_cl4" href="contact.html">Get in touch</a><a class="btn ghost" data-k="home_cl5" href="services.html">Explore services</a></span>
+</section>
+<footer><img class="ft-bg" alt="" hidden data-img="footerbg"><div class="wrap foot">
 <div><a class="logo" href="index.html">Sikandar<span>.</span></a><p data-k="footer_1">Turning Ideas into Impactful Digital Experiences.</p></div>
-<nav><a href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="contact.html">Contact</a></nav>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About Me</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="contact.html">Contact</a></nav>
 <div class="soc"><a aria-label="LinkedIn" href="https://www.linkedin.com/in/sikandarabbas1/" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M4 9v11M4 4.5v.01M9 20V9m0 4c0-2.5 2-4 4.5-4S18 10.5 18 13v7"></path></svg></a><a aria-label="Website" href="https://www.novarox.site/" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></a><a aria-label="Email" href="mailto:sikandar.info5@gmail.com"><svg viewbox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></svg></a><a aria-label="WhatsApp" href="https://wa.me/923299865814" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-.8-.3-1.7-1.2-2-2l.7-1-1-2z"></path></svg></a></div>
-</div><p class="copy">© <span id="yr">2026</span> Sikandar Abbas. All rights reserved. Powered by <a href="https://www.novarox.site" target="_blank" rel="noopener noreferrer" style="color:#FFB800; text-decoration:none; font-weight:600;">NovaroX</a></p></footer></div>
-<script src="js/site.js"></script>
-<script src="js/main.js"></script>
+</div><p class="copy">© <span id="yr">2026</span> Sikandar Abbas. All rights reserved. Powered by <a class="credit" href="https://www.novarox.site" target="_blank" rel="noopener noreferrer">NovaroX</a></p></footer>
+</div>
 </body>
 </html>

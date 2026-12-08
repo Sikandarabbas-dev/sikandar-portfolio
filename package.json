@@ -3,9 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",
+  "scripts": {
+    "fx:build": "vite build -c vite.fx.config.mjs",
+    "fx:watch": "vite build -c vite.fx.config.mjs --watch",
+    "preview:local": "node scripts/dev-server.mjs"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",
     "bcryptjs": "^3.0.2",
     "formidable": "^3.5.4"
+  },
+  "devDependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "three": "^0.187.0",
+    "vite": "^6.4.6"
   }
 }
