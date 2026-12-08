@@ -1,4 +1,4 @@
-/* =====================================================================
+﻿/* =====================================================================
    SIGNAL ROOM — design system for the redesigned portfolio (Phase 1: Home)
    Accent colour follows the admin theme (--or / --or2 set by applyTheme).
    ===================================================================== */
@@ -379,4 +379,122 @@ html.fx-loading .fab{opacity:0}
   .rv-wrap{transform:none}
   .strip-vp{overflow-x:auto}
   .mt{flex-wrap:wrap;width:auto}
+}
+
+/* =====================================================================
+   PAGE CURTAIN (inner pages)
+   ===================================================================== */
+.curtain{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;clip-path:inset(0 0 0 0)}
+html:not(.js) .curtain{display:none}
+html.js .curtain{animation:ldFail .5s 12s forwards}
+.cu-in{display:grid;justify-items:center;gap:14px;overflow:hidden}
+.cu-in .mono{color:var(--gold)}
+.cu-t{font:900 clamp(80px,14vw,240px)/.8 var(--f-d);text-transform:uppercase;letter-spacing:-.01em}
+
+/* =====================================================================
+   ABOUT — "Origin"
+   ===================================================================== */
+.ab-hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:clip}
+.hero-glow.side{left:auto;right:-6vw;transform:none;width:min(110vh,70vw);bottom:-30%}
+.ab-photo{left:auto;right:5vw;transform:none;height:min(122vh,75vw);max-width:none;aspect-ratio:9/16}
+.ab-hero-in{position:absolute;z-index:3;left:calc(var(--pad) + 28px);bottom:15vh;max-width:min(62vw,1000px);display:grid;gap:22px;justify-items:start}
+.ey{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.ey i{width:34px;height:1px;background:currentColor}
+.ab-h1{font:900 clamp(72px,10.2vw,196px)/.84 var(--f-d);text-transform:uppercase;letter-spacing:-.008em;text-shadow:0 10px 60px rgba(0,0,0,.45)}
+.ab-sub{font:400 clamp(22px,2.3vw,36px)/1.15 var(--f-s);font-style:italic;color:var(--paper);max-width:24ch}
+.ab-sub:empty{display:none}
+.ab-badge{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--paper)}
+.ab-badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 60%,transparent);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* CH.02 story */
+.story-grid{display:grid;grid-template-columns:minmax(200px,3fr) 9fr;gap:clamp(32px,6vw,120px);align-items:start}
+.story-side{position:sticky;top:calc(var(--nav-h) + 40px);display:grid;gap:26px}
+.story-side .ch-h{margin-bottom:0}
+.voice{width:100%;height:60px;overflow:visible}
+.voice path{fill:none;stroke:var(--gold);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.story-count{color:var(--mute)}
+.story-count b{font:800 44px/1 var(--f-d);color:var(--paper);letter-spacing:0;vertical-align:-8px}
+.story p{font:500 clamp(22px,2.45vw,40px)/1.3 var(--f-b);letter-spacing:-.018em;margin-bottom:1.3em;color:var(--paper)}
+.story p:last-child{margin-bottom:0}
+.story .sw{overflow:visible;padding:0;margin:0}
+
+/* CH.03 mission */
+.ab-mission{min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 60%),var(--ink)}
+.ab-mission .rings{width:min(120vw,1400px)}
+.mission{position:relative;display:grid;gap:30px;justify-items:center;margin:0 auto}
+.mission small{color:var(--gold)}
+.mission p{font:400 clamp(34px,5.2vw,94px)/1.04 var(--f-s);font-style:italic;letter-spacing:-.01em;max-width:21ch}
+.mission .sw{overflow:visible;padding:0;margin:0}
+
+/* CH.04 journey — default: readable vertical timeline */
+.ab-journey .st{margin-bottom:clamp(24px,3vw,48px)}
+.tl{position:relative;margin:clamp(20px,3vw,40px) auto 0;width:min(100% - 2*var(--pad),1480px);border-left:1px solid var(--line2)}
+.tl li{position:relative;display:grid;gap:12px;padding:30px 0 30px clamp(24px,4vw,60px)}
+.tl li::before{content:"";position:absolute;left:-5px;top:44px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 15%,transparent)}
+.tl time{font:900 clamp(52px,8vw,130px)/.85 var(--f-d);text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.tl h4{font:600 clamp(20px,2vw,30px)/1.25 var(--f-b);letter-spacing:-.01em;max-width:30ch}
+.tl p{color:var(--mute);max-width:52ch}
+.tunnel,.jr-track{display:none}
+/* CH.04 journey — 3D time tunnel (enabled by JS on desktop) */
+.jr-3d .ab-journey{padding:0}
+.jr-3d .journey-pin{position:relative;height:100vh;display:flex;flex-direction:column;padding:calc(var(--nav-h) + 30px) 0 40px;overflow:hidden}
+.jr-3d .tunnel{display:block;position:absolute;inset:0;pointer-events:none;perspective:520px;overflow:hidden}
+.floor{position:absolute;left:-60%;right:-60%;bottom:-6%;height:62%;transform:rotateX(76deg);transform-origin:50% 100%;opacity:.55;
+  background-image:linear-gradient(color-mix(in srgb,var(--gold) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--gold) 40%,transparent) 1px,transparent 1px);background-size:140px 140px;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 90%);mask-image:linear-gradient(to top,#000 10%,transparent 90%)}
+.jr-3d .tl{flex:1;border:0;margin:0;width:100%}
+.jr-3d .tl li{position:absolute;inset:0;padding:0 var(--pad);place-content:center;justify-items:center;text-align:center;gap:18px;transform-origin:50% 45%;will-change:transform,opacity}
+.jr-3d .tl li::before{display:none}
+.jr-3d .tl time{font-size:clamp(72px,9.5vw,190px);color:transparent;-webkit-text-stroke:1.4px color-mix(in srgb,var(--paper) 70%,transparent);transition:color .5s,-webkit-text-stroke-color .5s}
+.jr-3d .tl li.now time{color:var(--gold);-webkit-text-stroke-color:var(--gold)}
+.jr-3d .tl h4{max-width:24ch}
+.jr-3d .jr-track{display:block;position:relative;height:1px;background:var(--line2)}
+.jr-fill{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
+.jr-hint{display:none}
+.jr-3d .jr-hint{display:inline}
+
+/* CH.05 skills — signal meters */
+.meters{border-bottom:1px solid var(--line)}
+.mtr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 90px;gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(20px,2.4vw,34px) 0;border-top:1px solid var(--line)}
+.mtr b{font:800 clamp(26px,3vw,52px)/.95 var(--f-d);text-transform:uppercase}
+.segs{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;height:34px}
+.segs i{border-radius:2px;background:rgba(242,236,225,.07);transition:background .25s,box-shadow .25s}
+.segs i.lit{background:var(--gold);box-shadow:0 0 12px color-mix(in srgb,var(--gold) 45%,transparent)}
+.segs i.lit.hi{background:var(--gold2)}
+.mtr.peak .segs i.lit:last-of-type,.mtr.peak .segs i.lit:nth-last-of-type(2){animation:flick .5s steps(2) infinite}
+@keyframes flick{50%{opacity:.35}}
+.mtr em{font:800 clamp(30px,3vw,48px)/1 var(--f-d);font-style:normal;color:var(--gold);text-align:right}
+
+/* CH.06 credentials */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.cc{position:relative;display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:start;padding:22px;border-radius:8px;background:linear-gradient(160deg,var(--ink3),var(--ink2));box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;isolation:isolate}
+.cc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--gold) 18%,transparent),transparent 55%);opacity:0;transition:opacity .4s}
+.cc:hover::before{opacity:1}
+.cc:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
+.cc.tilt{transition:opacity 1.1s var(--ease),box-shadow .4s}
+.ci2{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold)}
+.ci2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cc h4{font:600 16px/1.35 var(--f-b);letter-spacing:-.005em}
+.cc p{color:var(--mute);font-size:14px;margin-top:4px}
+.cc>b{font:500 10px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:7px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent);white-space:nowrap}
+.cc.empty{background:transparent;box-shadow:none;border:1px dashed var(--line2);min-height:92px;opacity:.45}
+.cc.empty>*{visibility:hidden}
+.cc.empty::after{content:"Open slot";position:absolute;inset:0;display:grid;place-items:center;font:500 10px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+@media (max-width:900px){
+  .story-grid{grid-template-columns:1fr}
+  .story-side{position:static;grid-template-columns:1fr auto;align-items:center}
+  .story-side .ch-h{grid-column:1/-1}
+  .mtr{grid-template-columns:1fr auto}
+  .segs{grid-column:1/-1;grid-row:2;height:26px;gap:3px}
+}
+@media (max-width:760px){
+  .ab-photo{right:50%;transform:translateX(50%);height:95svh}
+  .hero-glow.side{right:-30vw;width:120vw;bottom:-10%}
+  .ab-hero-in{left:var(--pad);right:var(--pad);bottom:76px;max-width:none;gap:14px;padding-top:70px;background:linear-gradient(transparent,rgba(10,9,7,.9) 45%)}
+  .ab-h1{font-size:clamp(56px,16vw,90px)}
+  .ab-badge{display:none}
+  .story p{font-size:21px}
+  .certs{grid-template-columns:1fr}
 }

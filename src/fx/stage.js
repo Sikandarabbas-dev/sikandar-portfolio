@@ -117,7 +117,13 @@ async function fetchImage(url, onProgress) {
   return { img, url: u };
 }
 
-export async function createStage({ canvas, image, accent = '#ffb400', mobile = false, onProgress = () => {} }) {
+// Default layout (home): centred, bottom-anchored square portrait.
+const defaultFit = ({ visW, visH, narrow, aspect }) => {
+  const h = narrow ? Math.min(visH * 0.7, (visW * 1.3) / aspect) : Math.min(visH * 0.94, (visW * 0.62) / aspect);
+  return { h, x: 0, y: -visH / 2 + h / 2 };
+};
+
+export async function createStage({ canvas, image, accent = '#ffb400', mobile = false, fit = defaultFit, lineY = 0.08, onProgress = () => {} }) {
   const renderer = new WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: 'high-performance', premultipliedAlpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75));
   renderer.setClearColor(0x000000, 0);
@@ -128,11 +134,12 @@ export async function createStage({ canvas, image, accent = '#ffb400', mobile = 
   const A = new Vector3(accentColor.r, accentColor.g, accentColor.b);
 
   // ---- Portrait ----
-  let tex = null, depth, objectUrl = null;
+  let tex = null, depth, objectUrl = null, aspect = 1;
   if (image) {
     try {
       const { img, url } = await fetchImage(image, onProgress);
       objectUrl = url;
+      aspect = img.naturalWidth / img.naturalHeight || 1;
       depth = buildDepth(img, mobile ? 384 : 512, mobile ? 700 : 1500);
       tex = new Texture(img);
       tex.colorSpace = NoColorSpace; // sample original sRGB values untouched
@@ -158,7 +165,7 @@ export async function createStage({ canvas, image, accent = '#ffb400', mobile = 
         uReveal: { value: 0 }, uFade: { value: 1 }, uHasTex: { value: 1 }
       }
     });
-    portrait = new Mesh(new PlaneGeometry(1, 1, seg, seg), mat);
+    portrait = new Mesh(new PlaneGeometry(aspect, 1, Math.max(8, Math.round(seg * Math.min(1, aspect))), seg), mat);
     group.add(portrait);
   }
 
@@ -167,7 +174,7 @@ export async function createStage({ canvas, image, accent = '#ffb400', mobile = 
   const edgeCount = edgeSrc.length / 4, ambCount = mobile ? 260 : 700, total = edgeCount + ambCount;
   const pos = new Float32Array(total * 3), dir = new Float32Array(total * 3), seed = new Float32Array(total);
   for (let i = 0; i < edgeCount; i++) {
-    pos[i * 3] = edgeSrc[i * 4] - 0.5; pos[i * 3 + 1] = edgeSrc[i * 4 + 1] - 0.5; pos[i * 3 + 2] = 0.02;
+    pos[i * 3] = (edgeSrc[i * 4] - 0.5) * aspect; pos[i * 3 + 1] = edgeSrc[i * 4 + 1] - 0.5; pos[i * 3 + 2] = 0.02;
     dir[i * 3] = edgeSrc[i * 4 + 2]; dir[i * 3 + 1] = edgeSrc[i * 4 + 3]; dir[i * 3 + 2] = 1;
     seed[i] = Math.random();
   }
@@ -193,7 +200,7 @@ export async function createStage({ canvas, image, accent = '#ffb400', mobile = 
   const LN = mobile ? 3 : 5;
   for (let l = 0; l < LN; l++) {
     const n = 220, lp = new Float32Array(n * 3), lt = new Float32Array(n);
-    for (let i = 0; i < n; i++) { const t = i / (n - 1); lp[i * 3] = -1.5 + t * 3; lp[i * 3 + 1] = 0.08 + l * 0.055; lp[i * 3 + 2] = -0.35; lt[i] = t; }
+    for (let i = 0; i < n; i++) { const t = i / (n - 1); lp[i * 3] = -1.5 + t * 3; lp[i * 3 + 1] = lineY + l * 0.055; lp[i * 3 + 2] = -0.35; lt[i] = t; }
     const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(lp, 3)); g.setAttribute('aT', new BufferAttribute(lt, 1));
     const m = new ShaderMaterial({ vertexShader: lineVert, fragmentShader: lineFrag, transparent: true, depthWrite: false, blending: AdditiveBlending,
@@ -203,7 +210,7 @@ export async function createStage({ canvas, image, accent = '#ffb400', mobile = 
   }
 
   // ---- Layout ----
-  const S = { size: 1, baseY: 0, visH: 1, visW: 1, reveal: 0, prog: 0 };
+  const S = { size: 1, baseY: 0, x: 0, visH: 1, visW: 1, reveal: 0, prog: 0 };
   let lastW = 0, lastH = 0;
   function layout(force) {
     const w = window.innerWidth, h = window.innerHeight;
@@ -214,9 +221,8 @@ export async function createStage({ canvas, image, accent = '#ffb400', mobile = 
     camera.aspect = w / h; camera.updateProjectionMatrix();
     S.visH = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
     S.visW = S.visH * camera.aspect;
-    const narrow = w < 760;
-    S.size = narrow ? Math.min(S.visH * 0.7, S.visW * 1.3) : Math.min(S.visH * 0.94, S.visW * 0.62);
-    S.baseY = -S.visH / 2 + S.size / 2;
+    const f = fit({ visW: S.visW, visH: S.visH, narrow: w < 760, aspect });
+    S.size = f.h; S.baseY = f.y; S.x = f.x || 0;
     group.scale.setScalar(S.size);
   }
   layout(true);
@@ -239,12 +245,13 @@ export async function createStage({ canvas, image, accent = '#ffb400', mobile = 
     const p = S.prog;
     camera.position.x = mouse.x * 0.22; camera.position.y = mouse.y * 0.12;
     camera.lookAt(0, 0, 0);
+    group.position.x = S.x;
     group.position.y = S.baseY + p * S.visH * 0.12;
     group.position.z = -p * 1.6;
     group.rotation.y = mouse.x * 0.07; group.rotation.x = -mouse.y * 0.03;
 
     // pointer in group-local space (z=0 plane approximation)
-    const mx = ((mouse.x * S.visW) / 2) / S.size, my = ((mouse.y * S.visH) / 2 - S.baseY) / S.size;
+    const mx = ((mouse.x * S.visW) / 2 - S.x) / S.size, my = ((mouse.y * S.visH) / 2 - S.baseY) / S.size;
     if (portrait) {
       const u = portrait.material.uniforms;
       u.uLight.value.set(mouse.x * 1.3, mouse.y * 1.1 + 0.2, 0.85);
