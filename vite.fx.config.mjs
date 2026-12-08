@@ -1,4 +1,4 @@
-// Builds the interactive/3D layer of the redesign into assets/build/.
+﻿// Builds the interactive/3D layer of the redesign into assets/build/.
 // The output is committed, so the Vercel project settings (framework "Other", no build step) stay unchanged.
 import { defineConfig } from 'vite';
 
@@ -14,7 +14,7 @@ export default defineConfig({
     reportCompressedSize: true,
     chunkSizeWarningLimit: 600, // the lazy-loaded three.js stage chunk (~133 kB gzip) is expected
     rollupOptions: {
-      input: { home: 'src/fx/home.js', about: 'src/fx/about.js' },
+      input: { home: 'src/fx/home.js', about: 'src/fx/about.js', services: 'src/fx/services.js' },
       output: {
         format: 'es',
         entryFileNames: '[name].js',
