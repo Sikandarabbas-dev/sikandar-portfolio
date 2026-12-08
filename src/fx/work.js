@@ -85,7 +85,7 @@ function renderIndex(projects) {
         <a class="wr-a" href="${href(p)}" data-cursor="Open">
           <span class="wr-n mono">${pad(n)}</span>
           <span class="wr-th">${art(p)}</span>
-          <span class="wr-m"><h4 class="wr-h">${esc(p.title)}</h4><span class="wr-d">${esc(p.short || '')}</span></span>
+          <span class="wr-m"><h3 class="wr-h">${esc(p.title)}</h3><span class="wr-d">${esc(p.short || '')}</span></span>
           <span class="wr-c mono">${esc(CN[c])}</span>
           <span class="wr-go" aria-hidden="true"><i>↗</i></span>
           <span class="wr-line" aria-hidden="true"></span>

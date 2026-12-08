@@ -94,6 +94,7 @@ export function initChrome(lenis) {
   initMagnetic($$('.btn, .nav-cta, .burger'));
   initMenu(lenis);
   initClock();
+  initPageLinks();
 
   const navLabel = $('.nav-ch-i'), navTitle = $('.nav-ch-t'), prog = $('.nav-prog i');
   $$('[data-ch]').forEach((sec) => {
@@ -146,6 +147,36 @@ function initMenu(lenis) {
   const close = () => { if (menu.classList.contains('open')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); } };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   $$('a', menu).forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
+}
+
+/** Page-to-page transition: a curtain rises over the page, the next page lifts its own curtain on load. */
+function initPageLinks() {
+  if (reduced || initPageLinks.done) return;
+  initPageLinks.done = true;
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    let url; try { url = new URL(a.getAttribute('href'), location.href); } catch { return; }
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; // same page (hash links)
+    if (/^\/(admin|api)(\/|$)/.test(url.pathname)) return;
+    e.preventDefault();
+    if (initPageLinks.leaving) return;
+    initPageLinks.leaving = true;
+    let gone = false;
+    const go = () => { if (!gone) { gone = true; location.href = url.href; } };
+    const w = document.createElement('div');
+    w.className = 'wipe'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<i></i><span class="logo">Sikandar<span>.</span></span>';
+    document.body.appendChild(w);
+    gsap.timeline({ onComplete: go })
+      .fromTo(w, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 0.7, ease: 'expo.inOut' })
+      .fromTo(w.querySelector('.logo'), { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 0.35);
+    setTimeout(go, 1500); // never strand the visitor behind the curtain
+  });
+  // coming back with the browser's back button restores the page from cache: drop any leftover curtain
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { $$('.wipe').forEach((w) => w.remove()); initPageLinks.leaving = false; } });
 }
 
 function initClock() {

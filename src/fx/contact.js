@@ -58,7 +58,7 @@ function initChannels() {
 
 // ---------------------------------------------------------------- the form console
 function initConsole() {
-  const con = $('.console'), form = $('#cf'), msg = $('#cf-msg'), req = $('.cs-req b'), rips = $('.tx-rips');
+  const con = $('.console'), form = $('#cf'), msg = $('#cf-msg'), req = $('.cn-req b'), rips = $('.tx-rips');
   if (!con || !form) return;
 
   // live count of required fields that are filled in correctly (same rules as js/contact.js)
