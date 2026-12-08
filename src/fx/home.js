@@ -1,34 +1,35 @@
 // Home page — "Signal Room". Content comes from the admin panel (window.SITE); this adds presentation only.
 import { gsap, ScrollTrigger, $, $$, reduced, root, withTimeout, loadSite, maybeStage, createLenis, initChrome, bindHeroStage, esc, fail } from './core.js';
-import { createLoader } from './loader.js';
 import { splitChars } from './split.js';
 import { initHomeSections } from './home-sections.js';
 
-const loader = createLoader({ reduced });
-
+// No preloader: the hero opens straight away with the regular portrait photo. The WebGL portrait
+// is prepared in the background and cross-fades in over the photo once it is ready.
 async function boot() {
   await loadSite();
-  loader.set('content', 1);
   decorate();
-
-  const fonts = document.fonts ? withTimeout(document.fonts.ready, 3000) : Promise.resolve();
-  fonts.then(() => loader.set('fonts', 1));
-
-  const profile = (window.SITE && window.SITE.images && window.SITE.images.profile) || '';
-  const stage = await maybeStage({ image: profile, onProgress: (p) => loader.set('portrait', p) });
-  loader.set('portrait', 1);
-  await fonts;
+  // give the display font a brief moment so the name does not reflow mid-animation, but never block on it
+  if (document.fonts) await withTimeout(document.fonts.ready, 900);
 
   const lenis = createLenis();
-  prepareIntro(stage);
-  await loader.finish();
-  root.classList.remove('fx-loading');
+  prepareIntro();
+  root.classList.remove('fx-loading', 'fx-intro');
   lenis && lenis.start();
-  playIntro(stage);
-  bindHeroStage(stage, $('#hero'));
+  playIntro();
   initChrome(lenis);
   initScroll();
+  upgradePortrait();
   await initHomeSections();
+}
+
+async function upgradePortrait() {
+  const profile = (window.SITE && window.SITE.images && window.SITE.images.profile) || '';
+  const stage = await maybeStage({ image: profile });
+  bindHeroStage(stage, $('#hero'));
+  if (!stage) return;
+  if (reduced) { stage.reveal = 1; return; }
+  stage.reveal = 0;
+  gsap.to(stage, { reveal: 1, duration: 2.4, ease: 'power2.inOut' }); // the photo fades out underneath (css: html.fx-gl .hero-photo)
 }
 
 function decorate() {
@@ -42,26 +43,23 @@ function decorate() {
 
 // ------------------------------------------------------------------ Intro
 const introChars = { back: [], front: [] };
-function prepareIntro(stage) {
+function prepareIntro() {
   introChars.back = splitChars($('.hn-back'));
   introChars.front = splitChars($('.hn-front'));
   if (reduced) return;
   gsap.set([...introChars.back, ...introChars.front], { yPercent: 115 });
   gsap.set('.hero-meta > *, .hero-foot > *, .hud i', { autoAlpha: 0, y: 24 });
-  gsap.set('.nav', { yPercent: -120 });
-  if (!stage) gsap.set('.hero-photo', { autoAlpha: 0, scale: 1.04 });
+  gsap.set('.hero-photo', { autoAlpha: 0, scale: 1.04 });
 }
-function playIntro(stage) {
-  if (reduced) { if (stage) stage.reveal = 1; return; }
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.to(introChars.back, { yPercent: 0, duration: 1.4, stagger: 0.045 }, 0)
-    .to(introChars.front, { yPercent: 0, duration: 1.4, stagger: 0.05 }, 0.45)
-    .to('.nav', { yPercent: 0, duration: 1.2 }, 0.6)
-    .to('.hud i', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.7)
-    .to('.hero-meta > *', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.85)
-    .to('.hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 1.05);
-  if (stage) tl.to(stage, { reveal: 1, duration: 2.6, ease: 'power2.inOut' }, 0.1);
-  else tl.to('.hero-photo', { autoAlpha: 1, scale: 1, duration: 1.8 }, 0.2);
+function playIntro() {
+  if (reduced) return;
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .to('.hero-photo', { autoAlpha: 1, scale: 1, duration: 1.6 }, 0)
+    .to(introChars.back, { yPercent: 0, duration: 1.3, stagger: 0.04 }, 0)
+    .to(introChars.front, { yPercent: 0, duration: 1.3, stagger: 0.045 }, 0.3)
+    .to('.hud i', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.45)
+    .to('.hero-meta > *', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.55)
+    .to('.hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 0.7);
 }
 
 // ------------------------------------------------------------------ Scroll story

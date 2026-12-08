@@ -259,7 +259,7 @@ async function initWork() {
   });
 }
 
-// =====================================================================  CH.05 Certifications: hanging frames
+// =====================================================================  CH.05 Certifications: credential cards
 function pickCerts() {
   const isCert = (c) => c && c.t && (c.ab === 'yes' || /certif/i.test(c.bt || '') || /certif/i.test(c.t));
   let list = (S().achv || []).filter(isCert);
@@ -271,34 +271,40 @@ function initCerts() {
   const { all, show } = pickCerts();
   const cnt = $('.cf-count'); if (cnt) cnt.textContent = show.length ? `${pad(show.length)} of ${pad(all)} certificates` : '';
   if (!show.length) { wall.hidden = true; return; }
+  // information-only credential cards: no certificate images exist, so none are drawn or imitated.
+  // the note ("bd") often opens with "Issued by X (date)." which the card already shows, so that lead-in is skipped
+  const why = (c) => String(c.bd || '').replace(/^Issued by [^.]*?\)\.\s*/i, '').trim();
+  const link = (c) => { const u = c.url || c.link || c.verify || ''; return /^https?:\/\//i.test(u) ? u : ''; };
   wall.innerHTML = show.map((c, i) => `
-    <article class="frame f${i + 1}" style="--i:${i}">
-      <span class="fr-wire" aria-hidden="true"></span>
-      <div class="fr-body">
-        <div class="fr-doc">
-          <span class="fr-seal">${ICON(c.icon || 'award')}</span>
-          <small class="mono fr-kind">Certificate</small>
-          <h4>${esc(c.t)}</h4>
-          ${c.o ? `<p class="fr-org">Issued by <b>${esc(c.o)}</b></p>` : ''}
-          ${c.y ? `<p class="fr-date mono">${esc(c.y)}</p>` : ''}
-          ${c.bd ? `<p class="fr-more">${esc(c.bd)}</p>` : ''}
+    <article class="cred" style="--i:${i}">
+      <div class="cred-card">
+        <span class="cred-plate" aria-hidden="true"></span>
+        <div class="cred-face">
+          <header class="cred-top"><span class="cred-seal">${ICON(c.icon || 'award')}</span><span class="cred-no mono">Credential ${pad(i + 1)}</span></header>
+          <h3 class="cred-t">${esc(c.t)}</h3>
+          <dl class="cred-meta">
+            ${c.o ? `<div><dt class="mono">Issued by</dt><dd>${esc(c.o)}</dd></div>` : ''}
+            ${c.y ? `<div><dt class="mono">Date</dt><dd>${esc(c.y)}</dd></div>` : ''}
+          </dl>
+          ${why(c) ? `<p class="cred-why">${esc(why(c))}</p>` : ''}
+          ${link(c) ? `<a class="cred-verify mono" href="${esc(link(c))}" target="_blank" rel="noopener noreferrer">Verify credential <i aria-hidden="true">↗</i></a>` : ''}
         </div>
-        <span class="fr-glass" aria-hidden="true"></span>
+        <span class="cred-sheen" aria-hidden="true"></span>
       </div>
     </article>`).join('');
-  const frames = $$('.frame', wall);
+  const cards = $$('.cred', wall);
   if (reduced) return;
-  frames.forEach((f) => {
-    const seal = drawIcon($('.fr-seal svg', f), { duration: 1.8 });
+  cards.forEach((f) => {
+    const seal = drawIcon($('.cred-seal svg', f), { duration: 1.6 });
     ScrollTrigger.create({ trigger: f, start: 'top 85%', once: true, onEnter: () => seal && seal.play(0) });
     if (!fine()) return;
-    const body = $('.fr-body', f);
-    const ry = gsap.quickTo(body, 'rotationY', { duration: 0.9, ease: 'power3' }), rx = gsap.quickTo(body, 'rotationX', { duration: 0.9, ease: 'power3' });
-    onPointer(f, (x, y) => { ry(x * 16); rx(-y * 8); f.style.setProperty('--gx', (x + 0.5) * 100 + '%'); f.style.setProperty('--gy', (y + 0.5) * 100 + '%'); }, () => { ry(0); rx(0); });
+    const card = $('.cred-card', f);
+    const ry = gsap.quickTo(card, 'rotationY', { duration: 0.8, ease: 'power3' }), rx = gsap.quickTo(card, 'rotationX', { duration: 0.8, ease: 'power3' });
+    onPointer(f, (x, y) => { ry(x * 14); rx(-y * 10); f.style.setProperty('--gx', (x + 0.5) * 100 + '%'); f.style.setProperty('--gy', (y + 0.5) * 100 + '%'); }, () => { ry(0); rx(0); });
+    f.addEventListener('pointerenter', () => seal && seal.play(0));
   });
-  // frames drop on their wires and swing to rest (pendulum)
-  gsap.from($$('.fr-body', wall), { rotationX: -110, opacity: 0, transformOrigin: '50% -40px', duration: 2, ease: 'elastic.out(1, 0.45)', stagger: 0.14, scrollTrigger: { trigger: wall, start: 'top 80%', once: true } });
-  gsap.from($$('.fr-wire', wall), { scaleY: 0, transformOrigin: '50% 0', duration: 0.9, ease: 'expo.out', stagger: 0.14, scrollTrigger: { trigger: wall, start: 'top 80%', once: true } });
+  // the cards are dealt onto the table one after another, turning face-up as they land
+  gsap.from($$('.cred-card', wall), { rotationY: -75, rotationX: 12, x: -80, z: -260, opacity: 0, transformOrigin: '0% 50%', duration: 1.5, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: wall, start: 'top 82%', once: true } });
 }
 
 export async function initHomeSections() {

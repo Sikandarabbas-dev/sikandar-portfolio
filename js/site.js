@@ -3,6 +3,8 @@ var S=window.SITE;if(!S)return;
 var $$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))},$1=function(s){return document.querySelector(s)};
 function E(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
 var set=S.settings,I=window.ICONS;
+// NovaroX moved to novaroxdigital.com: a saved website link still on the old NovaroX domain is shown as the new one
+if(/(^|\/\/|\.)novarox\.site/i.test(set.website||''))set.website='https://www.novaroxdigital.com';
 function svg(n){return'<svg viewBox="0 0 24 24"><path d="'+(I[n]||I.star)+'"/></svg>'}
 function mk(v){return E(v).replace(/\[\[(.+?)\]\]/g,'<em class="gl">$1</em>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
 $$('[data-k]').forEach(function(e){var v=S.text[e.dataset.k];if(v!=null){if(/\[\[|\*\*/.test(v))e.innerHTML=mk(v);else e.textContent=v}});
@@ -15,7 +17,7 @@ var sv=$1('.sv[data-dyn]:not(.aw)');
 if(sv)sv.innerHTML=S.services.map(function(s,i){return'<article class="rv" style="--d:'+(i%3)*.1+'s">'+svg(s.icon)+'<h4>'+E(s.t)+'</h4><p>'+E(s.d)+'</p>'+(s.price?'<b class="price">'+E(s.price)+'</b>':'')+'<a href="contact.html">Discuss this service</a></article>'}).join('');
 function short(u){return(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
 $$('[data-ci]').forEach(function(a){var k=a.dataset.ci,h,t;
-if(k==='email'){h='mailto:'+set.email;t=set.email}else if(k==='wa'){h='https://wa.me/'+set.wa;t=set.waText}else if(k==='linkedin'){h=set.linkedin;t=short(set.linkedin)}else{h=set.website;t=short(set.website)}
+if(k==='email'){h='mailto:'+set.email;t=set.email}else if(k==='wa'){h='https://wa.me/'+set.wa;t=set.waText}else if(k==='linkedin'){h=set.linkedin;t=short(set.linkedin)}else{h=set.website;t=(set.website||'').replace(/^https?:\/\//,'').replace(/\/$/,'')}
 a.href=h;var sp=a.querySelector('span');if(sp&&sp.childNodes.length>1)sp.lastChild.textContent=t});
 function P(p){return'<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>'}
 var L=[[set.linkedin,'LinkedIn',P('M4 9v11M4 4.5v.01M9 20V9m0 4c0-2.5 2-4 4.5-4S18 10.5 18 13v7')],[set.website,'Website',P('M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18')],[set.email&&'mailto:'+set.email,'Email',P('M3 6h18v12H3zM3 7l9 7 9-7')],[set.wa&&'https://wa.me/'+set.wa,'WhatsApp',P('M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-.8-.3-1.7-1.2-2-2l.7-1-1-2z')],[set.instagram,'Instagram','Ig'],[set.facebook,'Facebook','Fb'],[set.behance,'Behance','Be'],[set.dribbble,'Dribbble','Dr']];
