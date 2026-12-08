@@ -138,9 +138,11 @@ export function bindHeroStage(stage, hero) {
 function initMenu(lenis) {
   const menu = $('#menu'), burger = $('.burger');
   if (!menu || !burger) return;
+  menu.setAttribute('data-lenis-prevent', ''); // the menu scrolls natively when it is taller than the screen
   new MutationObserver(() => {
     const open = menu.classList.contains('open');
     root.classList.toggle('menu-open', open);
+    if (open) menu.scrollTop = 0;
     if (lenis) open ? lenis.stop() : lenis.start();
     if (open) setTimeout(() => { const a = $('.menu-links a', menu); a && a.focus({ preventScroll: true }); }, 350);
   }).observe(menu, { attributes: true, attributeFilter: ['class'] });
