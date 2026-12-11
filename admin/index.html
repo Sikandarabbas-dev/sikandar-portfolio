@@ -2,10 +2,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/admin/admin.css"></head>
 <body>
 <div id="login"><form id="lf"><h1>Admin Panel</h1><p>Log in to manage your website.</p>
-<label>Username<input id="lu" autocomplete="username" required></label>
+<label>Username<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
 <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
 <button>Log in</button><p id="le" style="color:#ff8b82"></p></form></div>
+<script>
+// The form is visible before admin.js has loaded. Never let the browser submit it natively (that only reloads the page and clears the fields);
+// remember the click instead, and admin.js signs in as soon as it is ready.
+document.getElementById('lf').onsubmit=function(e){e.preventDefault();window.__pendingLogin=true;document.getElementById('le').textContent='';var b=this.querySelector('button');b.disabled=true;b.textContent='Logging in…'};
+</script>
 <div id="app" hidden><aside><div class="brand">Admin Panel</div><div id="nav"></div><div class="sp"></div><a href="../index.html" target="_blank">View website ↗</a><button class="nb" id="out">Log out</button></aside>
 <main><div id="bar"><h2 id="ttl"></h2><button id="save">Save changes</button></div><div id="view"></div></main></div>
 <div id="toast"></div>
-<script src="/js/site-data.js"></script><script src="/admin/admin.js"></script><script src="/admin/work.js"></script></body></html>
+<script src="/js/site-data.js" data-async></script><script src="/admin/admin.js"></script><script src="/admin/work.js"></script></body></html>
