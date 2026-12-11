@@ -19,7 +19,7 @@ module.exports=async(req,res)=>{
    const name=String(inb.user||'').trim().toLowerCase(), data=(rows||[]).find(r=>String(r.username).toLowerCase()===name);
    if(data && String(inb.user||'').toLowerCase()===data.username.toLowerCase() && await bcrypt.compare(String(inb.pass||''),data.password_hash)){
     const token=tokenFor(data.username); res.setHeader('Set-Cookie',sessionCookie(token));
-    return send(res,200,{ok:1,token,default:!!data.is_default});
+    return send(res,200,{ok:1,token,user:data.username,default:!!data.is_default});
    }
    await new Promise(r=>setTimeout(r,500)); return send(res,401,{error:'Wrong username or password'});
   }
@@ -29,7 +29,7 @@ module.exports=async(req,res)=>{
    const {data,error}=await db.from('admin_users').select('username,is_default').eq('username',u).maybeSingle();
    if(error) throw error;
    if(!data) res.setHeader('Set-Cookie',sessionCookie(''));
-   return send(res,200,{auth:!!data,token:data?tok:'',default:!!data?.is_default});
+   return send(res,200,{auth:!!data,token:data?tok:'',user:data?data.username:'',default:!!data?.is_default});
   }
   if(act==='logout'){res.setHeader('Set-Cookie',sessionCookie(''));return send(res,200,{ok:1});}
   if(act==='upload'&&req.method==='POST'){
@@ -75,7 +75,9 @@ module.exports=async(req,res)=>{
     clean.push({id:/^[a-f0-9]{6,16}$/i.test(p.id||'')?p.id:crypto.randomBytes(5).toString('hex'),slug,title,category:p.category,status:p.status==='published'?'published':'draft',short:String(p.short||'').slice(0,300),cover:imagePath(p.cover),overview:String(p.overview||'').slice(0,6000),objectives:String(p.objectives||'').slice(0,6000),role:String(p.role||'').slice(0,6000),strategy:String(p.strategy||'').slice(0,6000),process:String(p.process||'').slice(0,6000),results:String(p.results||'').slice(0,6000),tools:Array.isArray(p.tools)?p.tools.slice(0,30).map(x=>String(x).slice(0,60)):[],gallery:Array.isArray(p.gallery)?p.gallery.slice(0,40).map(imagePath).filter(Boolean):[],url,updated:new Date().toISOString()});
    }
    const {error:de}=await db.from('site_projects').delete().neq('slug','__never_match__'); if(de) throw de;
-   if(clean.length){const rows=clean.map(p=>({slug:p.slug,data:p,created_at:p.updated}));const {error:ie}=await db.from('site_projects').insert(rows);if(ie)throw ie;}
+   // created_at is the display order (the public API sorts by it): give each project its own increasing timestamp so ties can't scramble the order
+   const t0=Date.now();
+   if(clean.length){const rows=clean.map((p,i)=>({slug:p.slug,data:p,created_at:new Date(t0+i).toISOString()}));const {error:ie}=await db.from('site_projects').insert(rows);if(ie)throw ie;}
    const {error:me}=await db.from('site_meta').upsert({key:'projects_initialized',value:true},{onConflict:'key'});if(me)throw me;
    return send(res,200,{ok:1,projects:clean});
   }
