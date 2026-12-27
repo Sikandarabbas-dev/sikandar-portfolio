@@ -11,10 +11,10 @@ $$('[data-k]').forEach(function(e){var v=S.text[e.dataset.k];if(v!=null){if(/\[\
 $$('[data-img]').forEach(function(i){var k=i.dataset.img,v=S.images&&S.images[k];if(v){i.src=v;i.hidden=false;if(k==='footerbg')i.parentNode.classList.add('has-bg')}});
 $$('.stats div').forEach(function(d,i){var s=S.stats&&S.stats[i];if(!s){d.hidden=true;return}var b=d.querySelector('b');b.dataset.to=s.to;b.dataset.d=s.d;d.querySelector('span').textContent=s.label});
 var g=$1('.grid[data-dyn]');
-if(g)g.innerHTML=S.featured.map(function(f,i){return'<a class="th t'+(i%6+1)+'" href="work.html"'+'>'+(f.img?'<img class="ph" src="'+E(f.img)+'" alt="">':'')+'<span>'+E(f.t)+'</span><i aria-hidden="true">↗</i></a>'}).join('');
+if(g)g.innerHTML=S.featured.map(function(f,i){return'<a class="th t'+(i%6+1)+'" href="index.html#work"'+'>'+(f.img?'<img class="ph" src="'+E(f.img)+'" alt="">':'')+'<span>'+E(f.t)+'</span><i aria-hidden="true">↗</i></a>'}).join('');
 var br=$1('#brands');if(br)br.innerHTML=S.brands.map(function(b){return'<span>'+E(b)+'</span>'}).join('');
 var sv=$1('.sv[data-dyn]:not(.aw)');
-if(sv)sv.innerHTML=S.services.map(function(s,i){return'<article class="rv" style="--d:'+(i%3)*.1+'s">'+svg(s.icon)+'<h4>'+E(s.t)+'</h4><p>'+E(s.d)+'</p>'+(s.price?'<b class="price">'+E(s.price)+'</b>':'')+'<a href="contact.html">Discuss this service</a></article>'}).join('');
+if(sv)sv.innerHTML=S.services.map(function(s,i){return'<article class="rv" style="--d:'+(i%3)*.1+'s">'+svg(s.icon)+'<h4>'+E(s.t)+'</h4><p>'+E(s.d)+'</p>'+(s.price?'<b class="price">'+E(s.price)+'</b>':'')+'<a href="#contact">Discuss this service</a></article>'}).join('');
 function short(u){return(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
 $$('[data-ci]').forEach(function(a){var k=a.dataset.ci,h,t;
 if(k==='email'){h='mailto:'+set.email;t=set.email}else if(k==='wa'){h='https://wa.me/'+set.wa;t=set.waText}else if(k==='linkedin'){h=set.linkedin;t=short(set.linkedin)}else{h=set.website;t=(set.website||'').replace(/^https?:\/\//,'').replace(/\/$/,'')}
@@ -36,8 +36,77 @@ var up=document.createElement('button');up.className='fab up';up.setAttribute('a
 var wa=document.createElement('a');wa.className='fab wa';wa.href='https://wa.me/'+set.wa;wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','Chat on WhatsApp');wa.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>';
 document.body.appendChild(up);document.body.appendChild(wa);
 window.addEventListener('scroll',function(){up.classList.toggle('show',window.scrollY>500)},{passive:true});
+// ---------------------------------------------------------------- Certifications
+// Cards come from the admin's "acards" list. Each may carry an image (img), a verification
+// link (url) and a kind (certificate / education / experience / recognition). Entries with no
+// title, organisation or date are skipped entirely, so the grid always matches the real count.
+var CKIND={certificate:'Certificate',education:'Education',experience:'Experience',recognition:'Recognition'};
+var CGROUPS=[['certificate','Certifications'],['education','Education'],['experience','Experience & recognition']];
+function cimg(v){v=String(v||'');return /^https?:\/\//i.test(v)?v:(v?(window.SITE_BASE||'')+v:'')}
+function ckind(c){
+  var k=String(c.kind||'').toLowerCase();
+  if(CKIND[k])return k;
+  var t=(c.t||'')+' '+(c.o||'');
+  if(/\b(bs|bsc|ba|ms|msc|mphil|phd|bachelor|master|degree|university college)\b/i.test(t))return 'education';
+  if(/experience letter|internship letter|employment/i.test(t))return 'experience';
+  if(/recognition|participation|appreciation|founded|followers|projects completed|award/i.test(t))return 'recognition';
+  return 'certificate';
+}
 var ac=$1('#abcerts');
-if(ac){var sE=set.showEmpty!=='no';ac.innerHTML=(S.acards||[]).map(function(c,i){var em=!(c.t||c.o||c.y);if(em&&!sE)return'';return'<article class="cc rv'+(em?' empty':'')+'" style="transition-delay:'+(i%2)*.1+'s"><span class="ci2">'+svg(c.icon)+'</span><div><h4>'+E(c.t)+'</h4><p>'+E(c.o)+'</p></div>'+(c.y?'<b>'+E(c.y)+'</b>':'')+'</article>'}).join('')}
+if(ac){
+  var list=(S.acards||[]).filter(function(c){return c&&(c.t||c.o||c.y)});
+  var groups=CGROUPS.map(function(g){
+    var want=g[0]==='experience'?['experience','recognition']:[g[0]];
+    return{key:g[0],label:g[1],items:list.filter(function(c){return want.indexOf(ckind(c))>-1})};
+  }).filter(function(g){return g.items.length});
+  var idx=0;
+  ac.innerHTML=groups.map(function(g){
+    return'<section class="cert-grp"><h3 class="cert-gh mono">'+E(g.label)+' <span>'+String(g.items.length).padStart(2,'0')+'</span></h3><div class="cert-row">'+g.items.map(function(c){
+      var src=cimg(c.img),n=idx++;
+      var label=(c.t||'Credential')+(c.o?' — '+c.o:'');
+      var media=src
+        ? '<button class="cc-shot" type="button" data-cv="'+n+'" aria-label="View the '+E(label)+' document"><img src="'+E(src)+'" alt="'+E(label)+'" loading="lazy" decoding="async"><span class="cc-zoom mono" aria-hidden="true">View</span></button>'
+        : '<span class="cc-shot cc-noimg" aria-hidden="true"><span class="ci2">'+svg(c.icon)+'</span></span>';
+      return'<article class="cc rv" data-i="'+n+'">'+media+
+        '<div class="cc-m"><span class="cc-kind mono">'+E(CKIND[ckind(c)])+'</span>'+
+        '<h4>'+E(c.t)+'</h4>'+(c.o?'<p>'+E(c.o)+'</p>':'')+
+        '<div class="cc-f">'+(c.y?'<b class="mono">'+E(c.y)+'</b>':'')+
+        (c.url?'<a class="cc-v mono" href="'+E(c.url)+'" target="_blank" rel="noopener">Verify &#8599;</a>':'')+'</div></div></article>';
+    }).join('')+'</div></section>';
+  }).join('');
+  if(!groups.length)ac.innerHTML='<p class="wk-empty">Certifications will appear here soon.</p>';
+  var cc=$1('.cert-count');if(cc)cc.textContent=String(list.length).padStart(2,'0')+(list.length===1?' entry':' entries');
+
+  // full-document viewer
+  var shots=[].slice.call(ac.querySelectorAll('.cc-shot[data-cv]'));
+  if(shots.length){
+    var v=document.createElement('div');
+    v.className='cert-view';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Certificate');
+    v.innerHTML='<button class="cv-x" type="button" aria-label="Close">&#215;</button><button class="cv-p" type="button" aria-label="Previous">&#8249;</button><button class="cv-n" type="button" aria-label="Next">&#8250;</button><figure class="cv-fig"><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(v);
+    var vi=v.querySelector('img'),vc=v.querySelector('figcaption'),at=0,last=null;
+    function open(i){
+      at=(i+shots.length)%shots.length;
+      var im=shots[at].querySelector('img');
+      vi.src=im.src;vi.alt=im.alt;vc.textContent=im.alt;
+      v.hidden=false;document.documentElement.classList.add('cv-open');
+      v.querySelector('.cv-x').focus();
+    }
+    function close(){v.hidden=true;document.documentElement.classList.remove('cv-open');if(last)last.focus()}
+    shots.forEach(function(b,i){b.addEventListener('click',function(){last=b;open(i)})});
+    v.querySelector('.cv-x').addEventListener('click',close);
+    v.querySelector('.cv-p').addEventListener('click',function(){open(at-1)});
+    v.querySelector('.cv-n').addEventListener('click',function(){open(at+1)});
+    v.addEventListener('click',function(e){if(e.target===v)close()});
+    document.addEventListener('keydown',function(e){
+      if(v.hidden)return;
+      if(e.key==='Escape')close();
+      else if(e.key==='ArrowLeft')open(at-1);
+      else if(e.key==='ArrowRight')open(at+1);
+    });
+    if(shots.length<2){v.querySelector('.cv-p').hidden=true;v.querySelector('.cv-n').hidden=true}
+  }
+}
 $$('.fcg').forEach(function(fc){var showE=set.showEmpty!=='no';
 fc.innerHTML=(S.achv||[]).map(function(c,i){var em=!(c.t||c.o||c.y||c.bt||c.bd);if(em&&!showE)return'';
 return'<div class="fc rv'+(em?' empty':'')+'" style="transition-delay:'+(i%2)*.08+'s" tabindex="0"><div class="fci"><div class="ff"><span class="ci2">'+svg(c.icon)+'</span><div><h4>'+E(c.t)+'</h4><p>'+E(c.o)+'</p></div>'+(c.y?'<b>'+E(c.y)+'</b>':'')+'</div><div class="fb"><h5>'+E(c.bt)+'</h5><p>'+E(c.bd)+'</p></div></div></div>'}).join('');

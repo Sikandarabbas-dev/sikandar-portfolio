@@ -83,7 +83,7 @@ function initServices() {
   const list = (S().services || []).slice(0, 6);
   const c = $('.sp-count'); if (c) c.textContent = pad(list.length) + ' services';
   grid.innerHTML = list.map((s, i) => `
-    <a class="slab" href="services.html#svc-${i + 1}" data-cursor="Explore" style="--i:${i}">
+    <a class="slab" href="#svc-${i + 1}" data-cursor="Explore" style="--i:${i}">
       <span class="slab-shadow" aria-hidden="true"></span>
       <span class="slab-body">
         <span class="slab-face">
@@ -196,7 +196,7 @@ async function loadProjects() {
     const withCover = (Array.isArray(list) ? list : []).filter((p) => p && p.cover && p.slug).slice(0, 5);
     if (withCover.length) return withCover.map((p) => ({ title: p.title, cat: CN[p.category] || '', short: p.short, img: p.cover, href: 'case-study.html?slug=' + encodeURIComponent(p.slug) }));
   } catch (e) { /* fall back to the admin's featured tiles below */ }
-  return (S().featured || []).filter((f) => f && f.t).slice(0, 5).map((f) => ({ title: f.t, cat: 'Featured', short: '', img: f.img, href: 'work.html' }));
+  return (S().featured || []).filter((f) => f && f.t).slice(0, 5).map((f) => ({ title: f.t, cat: 'Featured', short: '', img: f.img, href: '#work' }));
 }
 async function initWork() {
   const world = $('#fw-world'); if (!world) return;

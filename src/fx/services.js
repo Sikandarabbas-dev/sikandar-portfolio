@@ -1,43 +1,37 @@
-// Services page — "Frequencies". Services come from the admin (site.js renders .sv[data-dyn]);
+// Services section — "Frequencies". Services come from the admin (site.js renders .sv[data-dyn]);
 // this file only decorates and animates what site.js rendered.
-import { gsap, ScrollTrigger, $, $$, reduced, mobile, root, withTimeout, loadSite, createLenis, initChrome, curtainOut, webglOK, esc, fail } from './core.js';
+// Part of the single-page site: src/fx/onepage.js owns the boot sequence and calls initServicesSection().
+import { gsap, ScrollTrigger, $, $$, reduced, mobile, root, webglOK, esc } from './core.js';
 import { splitChars } from './split.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
-async function boot() {
-  await loadSite();
-  const fonts = document.fonts ? withTimeout(document.fonts.ready, 3000) : Promise.resolve();
+export async function initServicesSection(lenis) {
+  const sec = $('#services');
+  if (!sec) return null;
   const items = $$('.sv[data-dyn] article');
   decorate(items);
   const field = await maybeField(items);
-  await fonts;
 
-  const lenis = createLenis();
   const chars = splitChars($('.sv-h1'));
   if (!reduced) {
     gsap.set(chars, { yPercent: 110 });
-    gsap.set('.sv-hero .ey, .sv-sub, .tuner, .hero-foot > *, .hud i', { autoAlpha: 0, y: 24 });
+    gsap.set('.sv-hero .ey, .sv-sub, .tuner, .sv-hero .hero-foot > *, .sv-hero .hud i', { autoAlpha: 0, y: 24 });
     if (!field) gsap.set('.sv-orb', { autoAlpha: 0, scale: 0.8 });
-  }
-  await curtainOut();
-  lenis && lenis.start();
-  if (!reduced) {
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    // the hero intro now plays when the Services section scrolls into view instead of on page load
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: true });
     tl.to(chars, { yPercent: 0, duration: 1.4, stagger: 0.045 }, 0)
       .to('.sv-hero .ey, .sv-sub, .tuner', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.4)
-      .to('.hud i, .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.7);
+      .to('.sv-hero .hud i, .sv-hero .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.7);
     if (field) tl.to(field, { alpha: 1, duration: 2.2, ease: 'power2.inOut' }, 0);
     else tl.to('.sv-orb', { autoAlpha: 1, scale: 1, duration: 1.6 }, 0.1);
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => tl.play(0) });
   } else if (field) field.alpha = 1;
 
-  initChrome(lenis);
   const list = initList(items, field, lenis);
   initTuner(items, list);
   bindField(field);
-  // deep links from the home page slabs: services.html#svc-3
-  const m = /^#svc-(\d+)$/.exec(location.hash);
-  if (m && items[m[1] - 1]) setTimeout(() => list.goTo(m[1] - 1), 300);
+  return list;
 }
 
 // numbering + a collapsible body per service (keeps site.js markup: svg, h4, p, .price, a)
@@ -62,7 +56,7 @@ async function maybeField(items) {
     const { createField } = await import('./field.js');
     const icons = items.map((a) => { const p = a.querySelector('svg path'); return p ? p.getAttribute('d') : ''; });
     const accent = getComputedStyle(root).getPropertyValue('--or').trim() || '#ffb400';
-    const f = createField({ canvas: $('#stage'), icons, accent, mobile });
+    const f = createField({ canvas: $('#stage2'), icons, accent, mobile });
     f.sphere($('.sv-orb'));
     root.classList.add('fx-field');
     window.addEventListener('pagehide', (e) => { if (!e.persisted) f.dispose(); });
@@ -152,9 +146,9 @@ function bindField(field) {
   if (!field) return;
   const desk = !reduced && matchMedia('(min-width: 900px)').matches;
   ScrollTrigger.create({
-    trigger: '#hero', start: 'top bottom', endTrigger: desk ? '.sv-sec' : '#hero', end: 'bottom top',
-    onToggle: (s) => { field.setActive(s.isActive); const c = $('#stage'); c && c.classList.toggle('off', !s.isActive); }
+    trigger: '#services', start: 'top bottom', endTrigger: desk ? '.sv-sec' : '#services', end: 'bottom top',
+    onToggle: (s) => { field.setActive(s.isActive); const c = $('#stage2'); c && c.classList.toggle('off', !s.isActive); }
   });
 }
 
-boot().catch(fail);
+

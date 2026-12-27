@@ -5,7 +5,7 @@ const crypto=require('crypto');
 const config={api:{bodyParser:false}};
 module.exports.config=config;
 function cleanSlug(s){return String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,120);}
-function imagePath(s){return typeof s==='string' && (/^https:\/\/[^"'<> ]+/i.test(s)||/^uploads\/[A-Za-z0-9._-]+$/.test(s))?s:'';}
+function imagePath(s){return typeof s==='string' && (/^https:\/\/[^"'<> ]+/i.test(s)||/^uploads\/[A-Za-z0-9._-]+$/.test(s)||/^assets\/[A-Za-z0-9._\/-]+$/.test(s))?s:'';}
 function parseForm(req){return new Promise((resolve,reject)=>{const form=formidable({maxFileSize:8*1024*1024,maxFiles:1,allowEmptyFiles:false,filter:part=>/^image\/(jpeg|png|webp|gif)$/.test(part.mimetype||'')});form.parse(req,(err,fields,files)=>err?reject(err):resolve({fields,files}));});}
 module.exports=async(req,res)=>{
  const act=String(req.query?.a||'');
@@ -69,10 +69,11 @@ module.exports=async(req,res)=>{
    for(const p of list){
     if(!p||typeof p!=='object') continue;
     const title=String(p.title||'').trim().slice(0,140); if(!title) return send(res,400,{error:'Every project needs a title'});
-    if(!['dm','gd','wd'].includes(p.category)) return send(res,400,{error:'Choose a valid category for '+title});
+    if(!['dm','gd','wd','ab'].includes(p.category)) return send(res,400,{error:'Choose a valid category for '+title});
     let slug=cleanSlug(p.slug)||cleanSlug(title),base=slug||'project',i=2; while(slugs.has(slug))slug=base+'-'+i++; slugs.add(slug);
     const url=/^https?:\/\/\S+$/i.test(p.url||'')?String(p.url).slice(0,1000):'';
-    clean.push({id:/^[a-f0-9]{6,16}$/i.test(p.id||'')?p.id:crypto.randomBytes(5).toString('hex'),slug,title,category:p.category,status:p.status==='published'?'published':'draft',short:String(p.short||'').slice(0,300),cover:imagePath(p.cover),overview:String(p.overview||'').slice(0,6000),objectives:String(p.objectives||'').slice(0,6000),role:String(p.role||'').slice(0,6000),strategy:String(p.strategy||'').slice(0,6000),process:String(p.process||'').slice(0,6000),results:String(p.results||'').slice(0,6000),tools:Array.isArray(p.tools)?p.tools.slice(0,30).map(x=>String(x).slice(0,60)):[],gallery:Array.isArray(p.gallery)?p.gallery.slice(0,40).map(imagePath).filter(Boolean):[],url,updated:new Date().toISOString()});
+    const repo=/^https?:\/\/\S+$/i.test(p.repo||'')?String(p.repo).slice(0,1000):'';
+    clean.push({id:/^[a-f0-9]{6,16}$/i.test(p.id||'')?p.id:crypto.randomBytes(5).toString('hex'),slug,title,category:p.category,status:p.status==='published'?'published':'draft',short:String(p.short||'').slice(0,300),cover:imagePath(p.cover),overview:String(p.overview||'').slice(0,6000),objectives:String(p.objectives||'').slice(0,6000),role:String(p.role||'').slice(0,6000),strategy:String(p.strategy||'').slice(0,6000),process:String(p.process||'').slice(0,6000),results:String(p.results||'').slice(0,6000),tools:Array.isArray(p.tools)?p.tools.slice(0,30).map(x=>String(x).slice(0,60)):[],gallery:Array.isArray(p.gallery)?p.gallery.slice(0,40).map(imagePath).filter(Boolean):[],url,repo,updated:new Date().toISOString()});
    }
    const {error:de}=await db.from('site_projects').delete().neq('slug','__never_match__'); if(de) throw de;
    // created_at is the display order (the public API sorts by it): give each project its own increasing timestamp so ties can't scramble the order

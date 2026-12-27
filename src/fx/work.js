@@ -1,11 +1,15 @@
-// Work page — "Archive". Projects come from /api/work (the admin's Work manager), exactly as the
+// Work section — "Archive". Projects come from /api/work (the admin's Work manager), exactly as the
 // old js/work.js loaded them: same fields, same case-study links, same three categories.
-// CH.01: a 3D reel of every project you can drag.  CH.02: a filterable index with a floating 3D preview.
-import { gsap, ScrollTrigger, $, $$, reduced, mobile, root, base, withTimeout, loadSite, createLenis, initChrome, curtainOut, esc, fail } from './core.js';
+// A 3D reel of every project you can drag, then a filterable index with a floating 3D preview.
+// Part of the single-page site: src/fx/onepage.js owns the boot sequence and calls initWorkSection().
+import { gsap, ScrollTrigger, $, $$, reduced, root, base, withTimeout, esc } from './core.js';
 import { splitChars } from './split.js';
 
-const CN = { dm: 'Digital Marketing', gd: 'Graphic Design', wd: 'Web Development' };
-const GLYPH = { dm: 'chart', gd: 'pen', wd: 'code' };
+// Category order is the one shown across the site: Digital Marketing, Web Development,
+// Graphic Designing, AI Business Solutions.
+const ORDER = ['dm', 'wd', 'gd', 'ab'];
+const CN = { dm: 'Digital Marketing', wd: 'Web Development', gd: 'Graphic Designing', ab: 'AI Business Solutions' };
+const GLYPH = { dm: 'chart', wd: 'code', gd: 'pen', ab: 'bot' };
 const pad = (n) => String(n).padStart(2, '0');
 const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 const href = (p) => 'case-study.html?slug=' + encodeURIComponent(p.slug);
@@ -23,41 +27,34 @@ async function loadProjects() {
   return (Array.isArray(list) ? list : []).filter((p) => p && p.slug && CN[p.category]);
 }
 
-async function boot() {
-  await loadSite();
-  const fonts = document.fonts ? withTimeout(document.fonts.ready, 3000) : Promise.resolve();
+export async function initWorkSection() {
+  const sec = $('#work');
+  if (!sec) return null;
   let projects = null;
   try { projects = (await withTimeout(loadProjects(), 9000)) || null; } catch (e) { console.warn('[fx] projects could not be loaded', e); }
   const rows = renderIndex(projects);
   const reel = projects && projects.length ? buildReel(projects) : null;
   meta(projects);
-  await fonts;
 
-  const lenis = createLenis();
   const chars = splitChars($('.wk-h1'));
   if (!reduced) {
     gsap.set(chars, { yPercent: 110 });
-    gsap.set('.wk-hero .ey, .wk-sub, .wk-meta, .hero-foot > *, .hud i', { autoAlpha: 0, y: 24 });
+    gsap.set('.wk-hero .ey, .wk-sub, .wk-meta, .wk-hero .hero-foot > *, .wk-hero .hud i', { autoAlpha: 0, y: 24 });
     gsap.set('.reel-cam', { autoAlpha: 0, rotationX: -40, z: -600 });
-  }
-  await curtainOut();
-  lenis && lenis.start();
-  if (!reduced) {
-    gsap.timeline({ defaults: { ease: 'expo.out' } })
+    // the hero intro now plays when the Work section scrolls into view instead of on page load
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: true })
       .to('.reel-cam', { autoAlpha: 1, rotationX: 0, z: 0, duration: 2.2 }, 0)
       .to(chars, { yPercent: 0, duration: 1.4, stagger: 0.05 }, 0.25)
       .to('.wk-hero .ey, .wk-sub, .wk-meta', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.55)
-      .to('.hud i, .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.8);
+      .to('.wk-hero .hud i, .wk-hero .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.8);
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => tl.play(0) });
   }
 
-  initChrome(lenis);
   if (reel) reel.start();
   const tabs = initTabs(rows, reel);
   initRows(rows);
   initPeek(rows, projects || []);
-  // deep link: work.html#dm / #gd / #wd opens the index on that category
-  const h = location.hash.slice(1);
-  if (CN[h]) setTimeout(() => { tabs.select(h, true); const t = $('#index'); const y = t.getBoundingClientRect().top + window.scrollY; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y); ScrollTrigger.update(); }, 300);
+  return tabs;
 }
 
 function meta(projects) {
@@ -72,7 +69,7 @@ function meta(projects) {
 function renderIndex(projects) {
   const rows = [];
   let n = 0;
-  ['dm', 'gd', 'wd'].forEach((c) => {
+  ORDER.forEach((c) => {
     const ol = $('#wk-' + c); if (!ol) return;
     const sec = ol.closest('.wk-sec');
     if (!projects) { ol.innerHTML = '<li class="wk-empty">Projects could not be loaded right now.</li>'; return; }
@@ -99,11 +96,12 @@ function renderIndex(projects) {
 
 function initRows(rows) {
   if (reduced || !rows.length) return;
-  // rows hinge down from their top edge as they arrive, like index cards dropping into a drawer
-  gsap.set(rows, { rotationX: -75, opacity: 0, transformOrigin: '50% 0%' });
+  // Project listings are content, so they arrive plainly: a short rise and fade, no 3D hinge.
+  // (The 3D stays where it earns its place: the drag reel above and the floating hover preview.)
+  gsap.set(rows, { y: 26, opacity: 0 });
   ScrollTrigger.batch(rows, {
     start: 'top 92%', once: true,
-    onEnter: (b) => gsap.to(b, { rotationX: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.07, overwrite: true })
+    onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', stagger: 0.05, overwrite: true, clearProps: 'transform' })
   });
   $$('.wk-gh').forEach((h) => gsap.fromTo(h, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }));
 }
@@ -253,4 +251,4 @@ function buildReel(projects) {
   };
 }
 
-boot().catch(fail);
+

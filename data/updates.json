@@ -1,0 +1,442 @@
+{
+  "id": "2026-12-portfolio-update",
+  "label": "December 2026 — projects, certifications, skills and services",
+  "summary": [
+    "Adds 6 verified projects from GitHub and the two portfolio sites you supplied.",
+    "Adds 4 new certificates and corrects 3 existing ones from the documents you supplied.",
+    "Reclassifies the Alpha Solutions document as an experience letter, not a certificate.",
+    "Renames the Core Skills to your four service pillars and removes AI Automation.",
+    "Renames the Graphic Design service to Graphic Designing and leads the list with your four pillars.",
+    "Replaces the AI Automation service with AI Business Solutions.",
+    "Nothing is deleted: entries are matched and updated in place, and anything not listed here is left alone."
+  ],
+  "text": {
+    "about_26": "Digital Marketing",
+    "about_30": "Web Development",
+    "about_28": "Graphic Designing",
+    "about_29": "AI Business Solutions",
+    "about_24": "Now offering Digital Marketing, Web Development, Graphic Designing, AI Business Solutions and more.",
+    "story_title": "My story",
+    "story_lead": "How a computer science student in Lahore ended up running a digital agency.",
+    "story_h1": "Where it started",
+    "story_h2": "Finding the work",
+    "story_h3": "Founding NovaroX",
+    "story_h4": "What building it taught me",
+    "story_h5": "Where I am heading",
+    "cert_intro": "Verified certificates, qualifications and professional recognition. Select any document to read it in full.",
+    "work_4": "Graphic Designing",
+    "work_9": "AI Business Solutions",
+    "work_2": "Selected projects across digital marketing, web development, graphic designing and AI business solutions. Open any project to read the full case study."
+  },
+  "textMeta": {
+    "story_title": {
+      "p": "about",
+      "l": "Story section title"
+    },
+    "story_lead": {
+      "p": "about",
+      "l": "Story section intro"
+    },
+    "story_h1": {
+      "p": "about",
+      "l": "Story heading 1"
+    },
+    "story_h2": {
+      "p": "about",
+      "l": "Story heading 2"
+    },
+    "story_h3": {
+      "p": "about",
+      "l": "Story heading 3"
+    },
+    "story_h4": {
+      "p": "about",
+      "l": "Story heading 4"
+    },
+    "story_h5": {
+      "p": "about",
+      "l": "Story heading 5"
+    },
+    "cert_intro": {
+      "p": "about",
+      "l": "Certifications intro"
+    },
+    "work_4": {
+      "p": "work",
+      "l": "Section heading"
+    },
+    "work_9": {
+      "p": "work",
+      "l": "Section heading"
+    },
+    "work_2": {
+      "p": "work",
+      "l": "Paragraph"
+    }
+  },
+  "services": {
+    "remove": [
+      "AI Automation"
+    ],
+    "upsert": [
+      {
+        "t": "AI Business Solutions",
+        "icon": "bot",
+        "d": "Building practical AI and machine learning systems for business problems — from document screening and risk prediction to generative AI tools.",
+        "price": ""
+      }
+    ],
+    "rename": [
+      [
+        "Graphic Design",
+        "Graphic Designing"
+      ]
+    ],
+    "order": [
+      "Digital Marketing",
+      "Web Development",
+      "Graphic Designing",
+      "AI Business Solutions",
+      "Meta Ads",
+      "Social Media Marketing"
+    ]
+  },
+  "acards": [
+    {
+      "icon": "chart",
+      "kind": "certificate",
+      "uid": "cert-business-analytics-excel",
+      "replaces": [
+        "Business Analytics Certified"
+      ],
+      "t": "Business Analytics with Excel",
+      "o": "Simplilearn SkillUp (powered by Microsoft)",
+      "y": "23 June 2026",
+      "img": "assets/certs/business-analytics-excel-simplilearn.webp"
+    },
+    {
+      "icon": "bulb",
+      "kind": "certificate",
+      "uid": "cert-ai-business-professionals",
+      "replaces": [
+        "AI for Business Professionals"
+      ],
+      "t": "AI for Business Professionals",
+      "o": "HP LIFE — HP Foundation",
+      "y": "28 June 2026",
+      "img": "assets/certs/ai-for-business-professionals-hp-life.webp"
+    },
+    {
+      "icon": "bot",
+      "kind": "certificate",
+      "uid": "cert-harvardx-ml",
+      "replaces": [
+        "Data Science: Building Machine Learning Models"
+      ],
+      "t": "Data Science: Building Machine Learning Models (PH125.8x)",
+      "o": "HarvardX — edX verified certificate",
+      "y": "September 2026",
+      "img": "assets/certs/data-science-machine-learning-harvardx.webp"
+    },
+    {
+      "uid": "exp-alpha-solutions",
+      "replaces": [
+        "Data Analyst Certified"
+      ],
+      "kind": "experience",
+      "icon": "shield",
+      "t": "Experience Letter — Data Analyst",
+      "o": "Alpha Solutions, Lahore Cantt",
+      "y": "April 2025 – April 2026",
+      "img": "assets/certs/experience-letter-alpha-solutions.webp"
+    },
+    {
+      "icon": "shield",
+      "kind": "certificate",
+      "uid": "cert-cybersecurity-adbi",
+      "t": "Cybersecurity",
+      "o": "Asian Development Bank Institute (ADBI)",
+      "y": "23 June 2026",
+      "img": "assets/certs/cybersecurity-adbi.webp",
+      "url": "https://elearning-adbi.org/certificate-verifier/?&code=182380-178-216-3869"
+    },
+    {
+      "icon": "bulb",
+      "kind": "certificate",
+      "uid": "cert-machines-minds-computers",
+      "t": "Machines, Minds and Computers",
+      "o": "The Open University — OpenLearn",
+      "y": "22 June 2026",
+      "img": "assets/certs/machines-minds-computers-open-university.webp"
+    },
+    {
+      "icon": "bot",
+      "kind": "certificate",
+      "uid": "cert-saylor-ml",
+      "t": "CS207: Fundamentals of Machine Learning",
+      "o": "Saylor Academy",
+      "y": "21 August 2026",
+      "img": "assets/certs/fundamentals-of-machine-learning-saylor.webp"
+    },
+    {
+      "icon": "bot",
+      "kind": "certificate",
+      "uid": "cert-hugging-face-llm",
+      "t": "The LLM Course — Fundamentals of LLMs",
+      "o": "Hugging Face",
+      "y": "21 August 2026",
+      "img": "assets/certs/llm-course-fundamentals-hugging-face.webp"
+    },
+    {
+      "uid": "edu-bscs",
+      "replaces": [
+        "BS in Computer Science"
+      ],
+      "kind": "education",
+      "icon": "award",
+      "t": "BS in Computer Science",
+      "o": "Green International University, Lahore",
+      "y": "In progress"
+    },
+    {
+      "uid": "cert-it-support",
+      "replaces": [
+        "IT Support Assistant Certificate"
+      ],
+      "kind": "certificate",
+      "icon": "shield",
+      "t": "IT Support Assistant Certificate",
+      "o": "Rainbow",
+      "y": "April 2026"
+    },
+    {
+      "uid": "cert-web-framework-workshop",
+      "replaces": [
+        "Certificate of Web Framework Development Workshop"
+      ],
+      "kind": "certificate",
+      "icon": "code",
+      "t": "Certificate of Web Framework Development Workshop",
+      "o": "Green International University, Lahore",
+      "y": "May 2024"
+    },
+    {
+      "uid": "rec-jury",
+      "replaces": [
+        "Recognition for serving as a jury member"
+      ],
+      "kind": "recognition",
+      "icon": "star",
+      "t": "Recognition for serving as a jury member",
+      "o": "University of Lahore",
+      "y": "2026"
+    },
+    {
+      "uid": "rec-dm-conference",
+      "replaces": [
+        "Recognition for attending a digital marketing conference"
+      ],
+      "kind": "recognition",
+      "icon": "star",
+      "t": "Recognition for attending a digital marketing conference",
+      "o": "Digital Minds Pakistan",
+      "y": "2026"
+    },
+    {
+      "uid": "rec-see-pakistan",
+      "replaces": [
+        "Recognition for participation and group leadership"
+      ],
+      "kind": "recognition",
+      "icon": "star",
+      "t": "Recognition for participation and group leadership",
+      "o": "See Pakistan",
+      "y": "2025"
+    },
+    {
+      "uid": "rec-novarox",
+      "replaces": [
+        "Founded NovaroX"
+      ],
+      "kind": "recognition",
+      "icon": "bulb",
+      "t": "Founded NovaroX",
+      "o": "NovaroX",
+      "y": "2025"
+    },
+    {
+      "uid": "rec-projects",
+      "replaces": [
+        "150+ projects completed"
+      ],
+      "kind": "recognition",
+      "icon": "chart",
+      "t": "150+ projects completed",
+      "o": "Professional experience",
+      "y": "Milestone"
+    },
+    {
+      "uid": "rec-linkedin",
+      "replaces": [
+        "2,000+ LinkedIn followers"
+      ],
+      "kind": "recognition",
+      "icon": "share",
+      "t": "2,000+ LinkedIn followers",
+      "o": "LinkedIn",
+      "y": "Milestone"
+    }
+  ],
+  "projects": [
+    {
+      "status": "published",
+      "gallery": [],
+      "url": "https://nimrafareed-portfolio.vercel.app/",
+      "objectives": "Give a researcher a single professional web presence that presents her qualifications, publications and research focus clearly to academic and industry readers.",
+      "role": "Designed and built the site end to end: information architecture, layout, component build, interactive 3D visuals, responsive behaviour and deployment.",
+      "strategy": "",
+      "process": "Structured her academic material into sections for education, research focus, publications and experience, then built the site in Next.js with TypeScript and Tailwind CSS and deployed it to Vercel.",
+      "results": "",
+      "slug": "nimra-fareed-research-portfolio",
+      "category": "wd",
+      "title": "Academic Research Portfolio — Nimra Fareed",
+      "short": "A Next.js portfolio presenting a materials science researcher’s academic record, publications and experience.",
+      "overview": "A personal academic and research portfolio built for Nimra Fareed, a Physics graduate and Materials Science Researcher. The site presents her academic background, research interests, MPhil thesis, peer-reviewed publications, professional experience, technical skills and academic achievements as a structured digital portfolio.",
+      "tools": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vercel"
+      ],
+      "repo": "https://github.com/Sikandarabbas-dev/nimra-fareed-portfolio",
+      "cover": "assets/projects/nimra-fareed-research-portfolio.webp"
+    },
+    {
+      "status": "published",
+      "gallery": [],
+      "url": "https://fatimamuqddas-portfolio.vercel.app/",
+      "objectives": "Replace a plain CV with a professional web presence that can be shared as a single link.",
+      "role": "Designed and built the site, and deployed it to Vercel.",
+      "strategy": "",
+      "process": "Built as a React single-page application with Vite, styled with Tailwind CSS and animated with Framer Motion, then deployed to Vercel.",
+      "results": "",
+      "slug": "fatima-muqddas-professional-portfolio",
+      "category": "wd",
+      "title": "Professional Portfolio — Fatima Muqddas",
+      "short": "A React single-page portfolio for a chemistry graduate, covering research, teaching and industrial testing experience.",
+      "overview": "A single-page professional portfolio for Fatima Muqddas, a Chemistry graduate working across research, teaching and laboratory testing. The site introduces her background and experience in one continuous, scrolling page.",
+      "tools": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Vercel"
+      ],
+      "cover": "assets/projects/fatima-muqddas-professional-portfolio.webp"
+    },
+    {
+      "status": "published",
+      "gallery": [],
+      "url": "",
+      "objectives": "Most recipe apps rely on typed search. The goal was visual identification: recognise a dish from an image and return its ingredients and nutritional breakdown at the same time.",
+      "role": "Built the mobile application and trained, converted and integrated the image classification model.",
+      "strategy": "Use transfer learning on a compact architecture so inference can run on the device itself, and keep the recipe and nutrition data in a cloud backend that can be updated without shipping a new build.",
+      "process": "Trained a CNN based on MobileNetV2 using transfer learning in TensorFlow (Google Colab) over ten dish classes, with RGB inputs at 224×224 and a confidence threshold that rejects low-confidence predictions. The trained model was converted to TensorFlow Lite, served through the Firebase ML Model Downloader and run locally with tflite_flutter. The app itself was built in Flutter with GetX for state and navigation, and Firebase for authentication, Firestore and storage.",
+      "results": "Trained on roughly 1,200 images with 39 validation and 58 test images, the MobileNetV2-based model reached about 96% training accuracy and about 75% test accuracy.",
+      "slug": "smart-recipe-detection",
+      "category": "ab",
+      "title": "Smart Recipe Detection",
+      "short": "A Flutter app that recognises a dish from a photo on-device and returns its ingredients, nutrition and recipe.",
+      "overview": "A cross-platform mobile application that uses a custom-trained deep learning model to identify a dish from a photograph, then returns its ingredients, nutritional information and recipe. Users photograph or upload a dish; the app runs the model on-device, predicts the dish with a confidence score, and fetches the matching recipe data from a cloud backend. Results can be saved to a per-user history, and users can give feedback on each prediction.",
+      "tools": [
+        "Flutter",
+        "Dart",
+        "TensorFlow",
+        "TensorFlow Lite",
+        "MobileNetV2",
+        "Firebase",
+        "GetX",
+        "Python"
+      ],
+      "repo": "https://github.com/Sikandarabbas-dev/deep-learning-food-classification",
+      "cover": "assets/projects/smart-recipe-detection.webp"
+    },
+    {
+      "status": "published",
+      "gallery": [],
+      "url": "",
+      "objectives": "Manual resume screening does not scale and is inconsistent between reviewers. Keyword search is too rigid to catch skills phrased differently, while pure text similarity can be fooled by generic language that sounds relevant without covering the actual requirements.",
+      "role": "Designed and built the system: the API, the data layer and the scoring engine.",
+      "strategy": "Combine two signals rather than trusting one. Skill coverage is weighted higher than text similarity, so a candidate missing core required skills cannot outrank one who has them merely by sounding relevant.",
+      "process": "Resumes and job descriptions are vectorised with TF-IDF (scikit-learn) and compared by cosine similarity for 40% of the score. The remaining 60% comes from word-boundary-aware regex matching of required skills, which avoids false positives such as \"SQL\" matching inside \"MySQL\". The API exposes endpoints to create jobs, submit candidates, screen a pairing and return a ranked shortlist, with MySQL in production and an automatic SQLite fallback for local testing.",
+      "results": "Each response breaks the score down into text similarity, skill coverage, matched skills and missing skills, so a recruiter can see why a candidate ranked where they did rather than only seeing a number.",
+      "slug": "resume-screening-system",
+      "category": "ab",
+      "title": "Automated Resume Screening System",
+      "short": "A Flask API that ranks candidate resumes against a job posting with an explainable 0–100 match score.",
+      "overview": "A backend system that screens and ranks candidate resumes against a job posting, combining NLP text similarity with rule-based required-skill matching. It is served as a Flask REST API backed by MySQL, and returns a ranked shortlist with an explainable match score for every candidate.",
+      "tools": [
+        "Python",
+        "Flask",
+        "scikit-learn",
+        "TF-IDF",
+        "Cosine Similarity",
+        "MySQL",
+        "SQLite"
+      ],
+      "repo": "https://github.com/Sikandarabbas-dev/Nlp-resume-screening-system",
+      "cover": "assets/projects/resume-screening-system.webp"
+    },
+    {
+      "status": "published",
+      "gallery": [],
+      "url": "",
+      "objectives": "Give an operations team an early warning signal from data they already collect, instead of reacting after a machine has already failed.",
+      "role": "Designed and built the API, the database schema and the risk model.",
+      "strategy": "The API must always return a usable risk score. When there is not yet enough labelled failure data to train on, it falls back to rule-based scoring rather than failing.",
+      "process": "Machines are registered and their readings logged through a Flask REST API. A Random Forest classifier is trained on pooled historical readings to produce a 0–100 failure risk score, with a rule-based fallback when labelled data is thin. Maintenance alerts are generated automatically at low, medium and high risk levels. It runs on SQLite out of the box and scales to MySQL, and ships with a sample-data generator that simulates machines wearing toward failure against machines staying healthy.",
+      "results": "",
+      "slug": "predictive-maintenance-system",
+      "category": "ab",
+      "title": "Predictive Maintenance System",
+      "short": "A Flask backend that predicts machine failure risk from sensor readings using a Random Forest classifier.",
+      "overview": "A backend system that ingests machine sensor readings — runtime hours, temperature, vibration and pressure — and predicts failure risk before a breakdown happens. It is the core pattern behind industrial IoT and machine learning maintenance platforms used in manufacturing, energy and logistics.",
+      "tools": [
+        "Python",
+        "Flask",
+        "scikit-learn",
+        "Random Forest",
+        "NumPy",
+        "MySQL",
+        "SQLite"
+      ],
+      "repo": "https://github.com/Sikandarabbas-dev/predictive-maintenance-system",
+      "cover": "assets/projects/predictive-maintenance-system.webp"
+    },
+    {
+      "status": "published",
+      "gallery": [],
+      "url": "",
+      "objectives": "Working with generative AI usually means juggling disconnected tools, each with its own interface and context-switching cost. There was no lightweight, unified workspace where a plain-language prompt returns either a conversational answer or a generated image without leaving one screen.",
+      "role": "Built the application end to end: interface, mode switching, prompt design and the API integrations.",
+      "strategy": "Each mode uses a separately tuned system prompt suited to its task — conversational tone for the assistant, visual-generation instructions for images — so output quality stays consistent in both.",
+      "process": "Scoped the two generative use cases, then wrote and iteratively refined a system prompt for each by testing real inputs. Connected the app to two providers — Groq for conversational text generation and xAI for image generation — handling authentication, error states and response parsing for each. Built the chat-style interface in Next.js and React with mode switching and progressive response rendering, styled with Tailwind CSS, and tested it across prompt variations and screen sizes.",
+      "results": "",
+      "slug": "neurastudio-generative-ai",
+      "category": "ab",
+      "title": "NeuraStudio — Generative AI Studio",
+      "short": "One workspace combining a conversational AI assistant and text-to-image generation, with mode switching.",
+      "overview": "A multi-modal generative AI web application that brings conversational assistance and text-to-image synthesis into a single workspace. Rather than switching between separate tools, the user picks a mode, types a plain-language prompt, and the application routes the request to the right generative pipeline and renders the result appropriately.",
+      "tools": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Groq API",
+        "xAI API"
+      ],
+      "repo": "https://github.com/Sikandarabbas-dev/Neura-GenAI-Studio",
+      "cover": "assets/projects/neurastudio-generative-ai.webp"
+    }
+  ]
+}

@@ -12,10 +12,10 @@ module.exports=async(req,res)=>{
    const p=projects.find(x=>x.slug===slug && x.status==='published');
    return p?send(res,200,p):send(res,404,{error:'Not found'});
   }
-  return send(res,200,projects.filter(p=>p.status==='published').map(p=>({slug:p.slug,title:p.title,category:p.category,short:p.short,cover:p.cover})));
+  return send(res,200,projects.filter(p=>p.status==='published').map(p=>({slug:p.slug,title:p.title,category:p.category,short:p.short,cover:p.cover,url:p.url||'',repo:p.repo||''})));
  }catch(e){
   const all=localProjects(); const slug=req.query?.slug;
   if(slug){const p=all.find(x=>x.slug===slug&&x.status==='published');return p?send(res,200,p):send(res,404,{error:'Not found'});}
-  return send(res,200,all.filter(p=>p.status==='published').map(p=>({slug:p.slug,title:p.title,category:p.category,short:p.short,cover:p.cover})));
+  return send(res,200,all.filter(p=>p.status==='published').map(p=>({slug:p.slug,title:p.title,category:p.category,short:p.short,cover:p.cover,url:p.url||'',repo:p.repo||''})));
  }
 };

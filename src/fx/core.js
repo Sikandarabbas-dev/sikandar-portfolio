@@ -108,10 +108,24 @@ export function initChrome(lenis) {
 
   $$('.st.big, .cl-h').forEach((h) => revealWords(h));
 
-  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-    const id = a.getAttribute('href'); if (id.length < 2) return;
-    const t = $(id); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, { offset: -60 }) : t.scrollIntoView();
-  }));
+  // In-page navigation. Delegated, so links rendered later (services, work, the menu) all work,
+  // and the menu is closed + smooth scrolling restarted before the jump on touch devices.
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || (a.target && a.target !== '_self')) return;
+    const id = a.getAttribute('href');
+    if (!id || id.length < 2) return;
+    let t = null;
+    try { t = $(id); } catch { return; }
+    if (!t) return;
+    e.preventDefault();
+    closeMenu();
+    if (lenis) { lenis.start(); lenis.scrollTo(t, { offset: -60, force: true }); }
+    else t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', id);
+  });
+  initSpy();
   if (!reduced) gsap.fromTo('.rings', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'center center', scrub: true } });
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
@@ -135,6 +149,31 @@ export function bindHeroStage(stage, hero) {
   stage && stage.setProgress(heroProg());
 }
 
+/** Menu scroll-spy: highlights the section you are reading (same `.on` styling as the old active page link). */
+function initSpy() {
+  const links = $$('.menu-links a[data-sec]');
+  const secs = links.map((a) => ({ a, el: document.getElementById(a.dataset.sec) })).filter((s) => s.el);
+  if (secs.length < 2) return;
+  let cur = null;
+  const update = () => {
+    const y = window.innerHeight * 0.42;
+    let pick = secs[0];
+    secs.forEach((s) => { if (s.el.getBoundingClientRect().top <= y) pick = s; });
+    if (pick === cur) return;
+    cur = pick;
+    secs.forEach(({ a }) => {
+      const on = a === pick.a;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update, onRefresh: update });
+  update();
+}
+
+/** Closes the mobile menu, if it is open. Set up by initMenu. */
+export let closeMenu = () => {};
+
 function initMenu(lenis) {
   const menu = $('#menu'), burger = $('.burger');
   if (!menu || !burger) return;
@@ -146,7 +185,9 @@ function initMenu(lenis) {
     if (lenis) open ? lenis.stop() : lenis.start();
     if (open) setTimeout(() => { const a = $('.menu-links a', menu); a && a.focus({ preventScroll: true }); }, 350);
   }).observe(menu, { attributes: true, attributeFilter: ['class'] });
-  const close = () => { if (menu.classList.contains('open')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); } };
+  const shut = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+  closeMenu = () => { if (menu.classList.contains('open')) shut(); };
+  const close = () => { if (menu.classList.contains('open')) { shut(); burger.focus(); } };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   $$('a', menu).forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
 }
@@ -182,10 +223,10 @@ function initPageLinks() {
 }
 
 function initClock() {
-  const el = $('#pkt'); if (!el) return;
+  const els = $$('#pkt, .pkt'); if (!els.length) return;
   let fmt;
   try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }); } catch { return; }
-  const tick = () => (el.textContent = fmt.format(new Date()));
+  const tick = () => { const t = fmt.format(new Date()); els.forEach((el) => (el.textContent = t)); };
   tick(); setInterval(tick, 20000);
 }
 

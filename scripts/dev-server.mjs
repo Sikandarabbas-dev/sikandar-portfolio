@@ -36,6 +36,24 @@ http.createServer(async (req, res) => {
         res.writeHead(403, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ error: 'Write actions are disabled on the local preview.' }));
       }
+      // PREVIEW_LOCAL=1 serves the repository's own bundled content instead of the live site,
+      // so a content change can be previewed before it is applied to the live database.
+      if (process.env.PREVIEW_LOCAL === '1') {
+        const u0 = new URL(req.url, 'http://x');
+        let body = null;
+        if (u0.pathname === '/api/content') body = await readFile(path.join(ROOT, 'data/content.json'), 'utf8');
+        else if (u0.pathname === '/api/work' || u0.pathname === '/api/project') {
+          const all = JSON.parse((await readFile(path.join(ROOT, 'api/_work-defaults.js'), 'utf8')).replace(/^module\.exports\s*=\s*/, '').replace(/;\s*$/, ''));
+          const slug = u0.searchParams.get('slug');
+          const pub = all.filter((p) => p.status === 'published');
+          body = JSON.stringify(slug ? (pub.find((p) => p.slug === slug) || { error: 'Not found' })
+            : pub.map((p) => ({ slug: p.slug, title: p.title, category: p.category, short: p.short, cover: p.cover, url: p.url || '', repo: p.repo || '' })));
+        }
+        if (body != null) {
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          return res.end(body);
+        }
+      }
       try {
         const r = await fetch(LIVE + req.url, { headers: { accept: 'application/json' } });
         res.writeHead(r.status, { 'Content-Type': r.headers.get('content-type') || 'application/json', 'Cache-Control': 'no-store' });

@@ -1,48 +1,39 @@
-// About page — "Origin". Same admin content (about_* keys, acards); presentation only.
-import { gsap, ScrollTrigger, $, $$, reduced, mobile, root, withTimeout, loadSite, createLenis, initChrome, curtainOut, esc, fail } from './core.js';
+// About section — "Origin". Same admin content (about_* keys, acards); presentation only.
+// Part of the single-page site: src/fx/onepage.js owns the boot sequence and calls initAboutSection().
+import { gsap, ScrollTrigger, $, $$, reduced, mobile, root, esc } from './core.js';
 import { splitWords } from './split.js';
 
 const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-async function boot() {
-  await loadSite();
-  const fonts = document.fonts ? withTimeout(document.fonts.ready, 3000) : Promise.resolve();
-  await fonts;
-
-  const lenis = createLenis();
+export function initAboutSection() {
+  const sec = $('#about');
+  if (!sec) return;
   const h1 = buildHeading();
   if (!reduced) {
     gsap.set(h1, { yPercent: 110 });
     gsap.set('.ab-x', { opacity: 0 });
-    gsap.set('.ab-hero .ey, .ab-sub, .ab-badge, .hero-foot > *, .hud i', { autoAlpha: 0, y: 24 });
+    gsap.set('.ab-hero .ey, .ab-sub, .ab-badge, .ab-hero .hero-foot > *, .ab-hero .hud i', { autoAlpha: 0, y: 24 });
     gsap.set('.ab-ln.h1, .ab-ln.h2', { scaleX: 0 });
     gsap.set('.ab-ln.v1, .ab-ln.v2', { scaleY: 0 });
     gsap.set('.ab-3d', { rotationX: 38, z: -160 });
-  }
-  await curtainOut();
-  lenis && lenis.start();
-  if (!reduced) {
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    // the hero intro now plays when the About section scrolls into view instead of on page load
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: true });
     tl.to('.ab-ln.h1, .ab-ln.h2', { scaleX: 1, duration: 1.6, stagger: 0.12, ease: 'expo.inOut' }, 0)
       .to('.ab-ln.v1, .ab-ln.v2', { scaleY: 1, duration: 1.6, stagger: 0.12, ease: 'expo.inOut' }, 0.1)
       .to('.ab-3d', { rotationX: 0, z: 0, duration: 2, ease: 'power3.out' }, 0.15)
       .to(h1, { yPercent: 0, duration: 1.3, stagger: 0.07 }, 0.2)
       .to('.ab-x', { opacity: 1, duration: 1.2, stagger: 0.04, ease: 'power2.out' }, 0.9)
       .to('.ab-hero .ey, .ab-sub, .ab-badge', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 }, 0.6)
-      .to('.hud i, .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.8);
+      .to('.ab-hero .hud i, .ab-hero .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.8);
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => tl.play(0) });
   }
 
-  initChrome(lenis);
   initHero();
   initTransitions();
   initStory();
-  initMission();
   initJourney();
   initMeters();
   initCerts();
-  // deep links (e.g. about.html#credentials from the home page)
-  const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target) setTimeout(() => { ScrollTrigger.refresh(); const y = target.getBoundingClientRect().top + window.scrollY - 40; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y); ScrollTrigger.update(); }, 350);
 }
 
 // ---------------------------------------------------------------- CH.01 hero: extruded 3D heading
@@ -66,7 +57,7 @@ function buildHeading() {
 
 function initHero() {
   if (reduced) return;
-  const hero = $('#hero');
+  const hero = $('#about');
   if (fine()) { // the heading block turns with the pointer; the floor grid slides with it
     const tilt = $('.ab-tilt');
     const rx = gsap.quickTo(tilt, 'rotationX', { duration: 1.1, ease: 'power3' }), ry = gsap.quickTo(tilt, 'rotationY', { duration: 1.1, ease: 'power3' });
@@ -86,62 +77,30 @@ function initHero() {
 
 // ---------------------------------------------------------------- section transitions
 function initTransitions() {
-  $$('.about .ch .ch-h').forEach((h) => {
+  $$('.ab-sec .ch-h').forEach((h) => {
     if (reduced) { h.classList.add('drawn'); return; }
     ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true, onEnter: () => h.classList.add('drawn') });
   });
   if (reduced) return;
-  ['.story-grid', '.ab-skills .wrap', '.ab-certs .wrap'].forEach((sel) => {
+  ['.story-grid', '.ab-skills .wrap', '.cert-sec .wrap'].forEach((sel) => {
     const el = $(sel); if (!el) return;
     gsap.from(el, { y: 90, rotationX: 9, opacity: 0, transformPerspective: 1400, transformOrigin: '50% 0%', duration: 1.5, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
 }
-// ---------------------------------------------------------------- CH.02 story: words light up as you read
+// ---------------------------------------------------------------- CH.02 story: long-form text, read normally
+// Deliberately conventional: no per-word scrub, no 3D paragraph tilt, no reactive waveform.
+// Each block rises into place once, and the side counter follows which part you are reading.
 function initStory() {
-  const paras = $$('.story p');
+  const blocks = $$('.story-blk');
   const total = $('.sc-t'), num = $('.sc-n');
-  if (total) total.textContent = String(paras.length).padStart(2, '0');
-  paras.forEach((p, i) => {
-    const words = splitWords(p);
-    ScrollTrigger.create({ trigger: p, start: 'top 60%', end: 'bottom 40%', onToggle: (s) => { if (s.isActive && num) num.textContent = String(i + 1).padStart(2, '0'); } });
-    if (reduced || !words.length) return;
-    gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: p, start: 'top 82%', end: 'bottom 55%', scrub: true } });
-    // each paragraph also tips up out of the page as it is read
-    gsap.fromTo(p, { rotationX: 16, z: -90, transformPerspective: 1100, transformOrigin: '50% 100%' }, { rotationX: 0, z: 0, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'top 55%', scrub: true } });
-  });
-
-  // the "voice" waveform reacts to scrolling speed
-  const path = $('.voice path');
-  if (!path || reduced) return;
-  let on = false, amp = 4, target = 4;
-  ScrollTrigger.create({ trigger: '.ab-story', start: 'top bottom', end: 'bottom top', onToggle: (s) => (on = s.isActive), onUpdate: (s) => (target = 4 + Math.min(22, Math.abs(s.getVelocity()) / 90)) });
-  gsap.ticker.add((t) => {
-    if (!on) return;
-    amp += (target - amp) * 0.08; target += (4 - target) * 0.04;
-    let d = '';
-    for (let x = 0; x <= 200; x += 3) {
-      const e = Math.sin((x / 200) * Math.PI);
-      d += (x ? 'L' : 'M') + x + ' ' + (30 + (Math.sin(x * 0.09 + t * 5) * 0.6 + Math.sin(x * 0.23 - t * 7) * 0.4) * amp * e).toFixed(2);
-    }
-    path.setAttribute('d', d);
+  if (total) total.textContent = String(blocks.length).padStart(2, '0');
+  blocks.forEach((b, i) => {
+    ScrollTrigger.create({ trigger: b, start: 'top 60%', end: 'bottom 40%', onToggle: (st) => { if (st.isActive && num) num.textContent = String(i + 1).padStart(2, '0'); } });
+    if (reduced) return;
+    gsap.from(b, { y: 26, opacity: 0, duration: 0.9, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: b, start: 'top 90%', once: true } });
   });
 }
 
-// ---------------------------------------------------------------- CH.03 mission
-function initMission() {
-  const p = $('.mission p');
-  const words = splitWords(p);
-  if (reduced || !words.length) return;
-  // words flip up in 3D, one after another
-  gsap.fromTo(words, { opacity: 0.05, rotationX: -88, transformOrigin: '50% 100% -20px' }, { opacity: 1, rotationX: 0, ease: 'none', stagger: 0.08, scrollTrigger: { trigger: '.ab-mission', start: 'top 70%', end: 'center 45%', scrub: true } });
-  if (fine()) { // the quote leans toward the pointer
-    const q = $('.mission'), sec = $('.ab-mission');
-    const rx = gsap.quickTo(q, 'rotationX', { duration: 1.2, ease: 'power3' }), ry = gsap.quickTo(q, 'rotationY', { duration: 1.2, ease: 'power3' });
-    gsap.set(q, { transformPerspective: 1200 });
-    sec.addEventListener('pointermove', (e) => { const b = sec.getBoundingClientRect(); rx(-((e.clientY - b.top) / b.height - 0.5) * 10); ry(((e.clientX - b.left) / b.width - 0.5) * 14); });
-    sec.addEventListener('pointerleave', () => { rx(0); ry(0); });
-  }
-}
 
 // ---------------------------------------------------------------- CH.04 journey: travel through time (desktop)
 function initJourney() {
@@ -190,31 +149,14 @@ function initMeters() {
   });
 }
 
-// ---------------------------------------------------------------- CH.06 credentials: count + pointer tilt
+// ---------------------------------------------------------------- CH.09 certifications
+// Content-heavy section, so it is presented plainly: a readable grid of real documents.
+// Cards fade up once on arrival; no icon-drawing, no pointer tilt, no 3D.
 function initCerts() {
   const cards = $$('#abcerts .cc');
-  const filled = cards.filter((c) => !c.classList.contains('empty')).length, cc = $('.cert-count');
-  if (cc) cc.textContent = String(filled).padStart(2, '0') + ' entries';
-  if (reduced) return;
-  // credential icons draw themselves as the cards arrive, and again on hover
-  cards.filter((c) => !c.classList.contains('empty')).forEach((c) => {
-    const paths = $$('.ci2 path', c); if (!paths.length) return;
-    const tl = gsap.timeline({ paused: true });
-    paths.forEach((p) => { const L = Math.ceil(p.getTotalLength ? p.getTotalLength() : 0); if (L) tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' }, 0); });
-    ScrollTrigger.create({ trigger: c, start: 'top 90%', once: true, onEnter: () => tl.play(0) });
-    c.addEventListener('pointerenter', () => tl.restart());
-  });
-  if (!fine()) return;
-  cards.filter((c) => !c.classList.contains('empty')).forEach((c) => {
-    const rx = gsap.quickTo(c, 'rotateX', { duration: 0.6, ease: 'power3' }), ry = gsap.quickTo(c, 'rotateY', { duration: 0.6, ease: 'power3' });
-    gsap.set(c, { transformPerspective: 900 });
-    c.addEventListener('pointerenter', () => c.classList.add('tilt'));
-    c.addEventListener('pointermove', (e) => {
-      const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      rx(-y * 10); ry(x * 12); c.style.setProperty('--mx', (x + 0.5) * 100 + '%'); c.style.setProperty('--my', (y + 0.5) * 100 + '%');
-    });
-    c.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  if (!cards.length || reduced) return;
+  ScrollTrigger.batch(cards, {
+    start: 'top 92%', once: true,
+    onEnter: (b) => gsap.from(b, { y: 24, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.06, clearProps: 'transform,opacity', overwrite: true })
   });
 }
-
-boot().catch(fail);

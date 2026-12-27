@@ -4,8 +4,8 @@
 import { gsap, ScrollTrigger, $, $$, reduced, root, base, withTimeout, loadSite, createLenis, initChrome, curtainOut, decorateButtons, esc, fail } from './core.js';
 import { splitWords } from './split.js';
 
-const CN = { dm: 'Digital Marketing', gd: 'Graphic Design', wd: 'Web Development' };
-const GLYPH = { dm: 'chart', gd: 'pen', wd: 'code' };
+const CN = { dm: 'Digital Marketing', wd: 'Web Development', gd: 'Graphic Designing', ab: 'AI Business Solutions' };
+const GLYPH = { dm: 'chart', wd: 'code', gd: 'pen', ab: 'bot' };
 const pad = (n) => String(n).padStart(2, '0');
 const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 const ICON = (name) => { const I = window.ICONS || {}; return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[name] || ''}"/></svg>`; };
@@ -38,7 +38,7 @@ function setMeta(p) {
 
 function notFound(el) {
   document.title = 'Project not found | Sikandar Abbas';
-  el.innerHTML = `<div class="cs-nf"><p class="ey mono"><i></i><span>Case file</span></p><h1 class="cs-h1">Project not found</h1><p class="cs-lead">This case study does not exist or is not published yet.</p><a class="btn" href="work.html">Back to Work</a></div>`;
+  el.innerHTML = `<div class="cs-nf"><p class="ey mono"><i></i><span>Case file</span></p><h1 class="cs-h1">Project not found</h1><p class="cs-lead">This case study does not exist or is not published yet.</p><a class="btn" href="index.html#work">Back to Work</a></div>`;
 }
 
 function render(el, p) {
@@ -54,13 +54,14 @@ function render(el, p) {
   ].filter((s) => s[2]);
   el.innerHTML = `
     ${p.status !== 'published' ? '<div class="cs-pv mono">Preview: this project is a draft and is not visible to the public yet.</div>' : ''}
-    <a class="cs-back mono" href="work.html"><i aria-hidden="true">←</i> Back to Work</a>
+    <a class="cs-back mono" href="index.html#work"><i aria-hidden="true">←</i> Back to Work</a>
     <header class="cs-head">
       <p class="ey mono"><i></i><span>Case study — ${esc(CN[p.category] || '')}</span></p>
       <h1 class="cs-h1">${esc(p.title)}</h1>
       <div class="cs-sub">${p.short ? `<p class="cs-lead">${esc(p.short)}</p>` : ''}
         <dl class="cs-facts mono"><div><dt>Discipline</dt><dd>${esc(CN[p.category] || '')}</dd></div><div><dt>Sections</dt><dd>${pad(sections.length)}</dd></div></dl>
-        ${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visit live project</a>` : ''}</div>
+        ${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visit live project</a>` : ''}
+        ${p.repo ? `<a class="btn btn-g" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">View the code</a>` : ''}</div>
     </header>
     <div class="cs-cover"><div class="cs-cov-in">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}">` : plate(p.category)}<span class="cs-cov-glare" aria-hidden="true"></span></div><i class="cs-cov-edge" aria-hidden="true"></i></div>
     <div class="cs-body">

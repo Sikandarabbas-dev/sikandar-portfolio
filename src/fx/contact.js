@@ -1,39 +1,35 @@
-// Contact page — "Transmit". The form logic is the ORIGINAL js/contact.js (validation + mailto), loaded
+// Contact section — "Transmit". The form logic is the ORIGINAL js/contact.js (validation + mailto), loaded
 // unchanged after the admin content is ready; this file only adds the 3D console and feedback around it.
-import { gsap, ScrollTrigger, $, $$, reduced, root, base, withTimeout, loadSite, createLenis, initChrome, curtainOut, fail } from './core.js';
+// Part of the single-page site: src/fx/onepage.js owns the boot sequence and calls initContactSection().
+import { gsap, ScrollTrigger, $, $$, reduced, base } from './core.js';
 import { splitWords } from './split.js';
 
 const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 const desk = () => matchMedia('(min-width: 900px)').matches;
 const loadScript = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.body.appendChild(s); });
 
-async function boot() {
-  await loadSite();
+export async function initContactSection() {
+  const sec = $('#contact');
+  if (!sec) return;
   await loadScript(base() + 'js/contact.js'); // original form handler
-  const fonts = document.fonts ? withTimeout(document.fonts.ready, 3000) : Promise.resolve();
-  await fonts;
 
-  const lenis = createLenis();
   const words = splitWords($('.tx-h'));
   if (!reduced) {
     gsap.set(words, { yPercent: 115, rotationX: -70, transformOrigin: '50% 100%' });
-    gsap.set('.ct-top > *, .tx-p, .ci, .hero-foot > *, .hud i', { autoAlpha: 0, y: 26 });
+    gsap.set('.ct-top > *, .tx-p, .ci, .tx .hero-foot > *, .tx .hud i', { autoAlpha: 0, y: 26 });
     gsap.set('.console', { autoAlpha: 0, rotationY: -40, rotationX: 18, z: -400 });
     gsap.set('.tx-floor', { autoAlpha: 0, rotationX: 88 });
-  }
-  await curtainOut();
-  lenis && lenis.start();
-  if (!reduced) {
-    gsap.timeline({ defaults: { ease: 'expo.out' } })
+    // the intro now plays when the Contact section scrolls into view instead of on page load
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: true })
       .to('.tx-floor', { autoAlpha: 1, rotationX: 68, duration: 2.4 }, 0)
       .to(words, { yPercent: 0, rotationX: 0, duration: 1.4, stagger: 0.07 }, 0.15)
       .to('.ct-top > *, .tx-p', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 0.4)
       .to('.console', { autoAlpha: 1, rotationY: desk() ? -12 : 0, rotationX: desk() ? 5 : 0, z: 0, duration: 1.8 }, 0.35)
       .to('.ci', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.07, onStart: drawIcons }, 0.7)
-      .to('.hud i, .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.9);
+      .to('.tx .hud i, .tx .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.9);
+    ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: () => tl.play(0) });
   }
 
-  initChrome(lenis);
   initConsole();
   initChannels();
 }
@@ -118,4 +114,4 @@ function initConsole() {
   ScrollTrigger.refresh();
 }
 
-boot().catch(fail);
+
