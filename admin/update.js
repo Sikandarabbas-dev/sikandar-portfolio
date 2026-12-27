@@ -72,7 +72,7 @@
   }
 
   function same(cur, u) {
-    var ks = ['t', 'o', 'y', 'icon', 'img', 'url', 'kind', 'uid'];
+    var ks = ['t', 'o', 'y', 'icon', 'img', 'url', 'urlLabel', 'logo', 'doc', 'kind', 'uid'];
     for (var i = 0; i < ks.length; i++) if ((cur[ks[i]] || '') !== (u[ks[i]] || '')) return false;
     return true;
   }
@@ -161,7 +161,7 @@
     var cards = (C.acards || []).filter(function (c) { return c.t || c.o || c.y; });
     (U.acards || []).forEach(function (u) {
       var cur = findCard(cards, u);
-      var row = { uid: u.uid, t: u.t, o: u.o || '', y: u.y || '', icon: u.icon || 'award', img: u.img || '', url: u.url || '', kind: u.kind || 'certificate' };
+      var row = { uid: u.uid, t: u.t, o: u.o || '', y: u.y || '', icon: u.icon || 'award', img: u.img || '', url: u.url || '', urlLabel: u.urlLabel || '', logo: u.logo || '', doc: u.doc || '', kind: u.kind || 'certificate' };
       if (cur) { for (var k in row) cur[k] = row[k]; } else cards.push(row);
     });
     C.acards = cards;

@@ -40,8 +40,15 @@ window.addEventListener('scroll',function(){up.classList.toggle('show',window.sc
 // Cards come from the admin's "acards" list. Each may carry an image (img), a verification
 // link (url) and a kind (certificate / education / experience / recognition). Entries with no
 // title, organisation or date are skipped entirely, so the grid always matches the real count.
-var CKIND={certificate:'Certificate',education:'Education',experience:'Experience',recognition:'Recognition'};
-var CGROUPS=[['certificate','Certifications'],['education','Education'],['experience','Experience & recognition']];
+var CKIND={certificate:'Certificate',education:'Education',event:'Conference / Event',meetup:'Meetup',award:'Award',experience:'Experience',recognition:'Achievement'};
+var CGROUPS=[
+  ['certificate','Professional certifications',['certificate']],
+  ['education','Education',['education']],
+  ['event','Conferences & events',['event']],
+  ['meetup','Meetups & participation',['meetup']],
+  ['award','Awards & achievements',['award','recognition']],
+  ['experience','Experience & documents',['experience']]
+];
 function cimg(v){v=String(v||'');return /^https?:\/\//i.test(v)?v:(v?(window.SITE_BASE||'')+v:'')}
 function ckind(c){
   var k=String(c.kind||'').toLowerCase();
@@ -49,29 +56,35 @@ function ckind(c){
   var t=(c.t||'')+' '+(c.o||'');
   if(/\b(bs|bsc|ba|ms|msc|mphil|phd|bachelor|master|degree|university college)\b/i.test(t))return 'education';
   if(/experience letter|internship letter|employment/i.test(t))return 'experience';
-  if(/recognition|participation|appreciation|founded|followers|projects completed|award/i.test(t))return 'recognition';
+  if(/\bmeetup\b|networking session/i.test(t))return 'meetup';
+  if(/conference|summit|symposium|seminar|webinar|\bexpo\b|jury member/i.test(t))return 'event';
+  if(/award|championship|winner|runner-up|trophy|medal/i.test(t))return 'award';
+  if(/recognition|participation|appreciation|founded|followers|projects completed/i.test(t))return 'recognition';
   return 'certificate';
 }
 var ac=$1('#abcerts');
 if(ac){
   var list=(S.acards||[]).filter(function(c){return c&&(c.t||c.o||c.y)});
   var groups=CGROUPS.map(function(g){
-    var want=g[0]==='experience'?['experience','recognition']:[g[0]];
+    var want=g[2];
     return{key:g[0],label:g[1],items:list.filter(function(c){return want.indexOf(ckind(c))>-1})};
   }).filter(function(g){return g.items.length});
   var idx=0;
   ac.innerHTML=groups.map(function(g){
     return'<section class="cert-grp"><h3 class="cert-gh mono">'+E(g.label)+' <span>'+String(g.items.length).padStart(2,'0')+'</span></h3><div class="cert-row">'+g.items.map(function(c){
-      var src=cimg(c.img),n=idx++;
+      var src=cimg(c.img),logo=cimg(c.logo),n=idx++;
       var label=(c.t||'Credential')+(c.o?' — '+c.o:'');
-      var media=src
+      var media=logo
+        ? '<span class="cc-shot cc-logo"><img src="'+E(logo)+'" alt="'+E(c.o||c.t||'')+' logo" loading="lazy" decoding="async"></span>'
+        : src
         ? '<button class="cc-shot" type="button" data-cv="'+n+'" aria-label="View the '+E(label)+' document"><img src="'+E(src)+'" alt="'+E(label)+'" loading="lazy" decoding="async"><span class="cc-zoom mono" aria-hidden="true">View</span></button>'
         : '<span class="cc-shot cc-noimg" aria-hidden="true"><span class="ci2">'+svg(c.icon)+'</span></span>';
       return'<article class="cc rv" data-i="'+n+'">'+media+
         '<div class="cc-m"><span class="cc-kind mono">'+E(CKIND[ckind(c)])+'</span>'+
         '<h4>'+E(c.t)+'</h4>'+(c.o?'<p>'+E(c.o)+'</p>':'')+
         '<div class="cc-f">'+(c.y?'<b class="mono">'+E(c.y)+'</b>':'')+
-        (c.url?'<a class="cc-v mono" href="'+E(c.url)+'" target="_blank" rel="noopener">Verify &#8599;</a>':'')+'</div></div></article>';
+        (c.url?'<a class="cc-v mono" href="'+E(c.url)+'" target="_blank" rel="noopener">'+E(c.urlLabel||'Verify')+' &#8599;</a>':'')+
+        (c.doc?'<a class="cc-v mono" href="'+E(cimg(c.doc))+'" target="_blank" rel="noopener">Original &#8599;</a>':'')+'</div></div></article>';
     }).join('')+'</div></section>';
   }).join('');
   if(!groups.length)ac.innerHTML='<p class="wk-empty">Certifications will appear here soon.</p>';

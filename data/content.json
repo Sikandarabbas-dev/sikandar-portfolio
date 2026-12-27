@@ -757,47 +757,62 @@
       "uid": "edu-bscs",
       "img": "",
       "url": "",
-      "kind": "education"
+      "kind": "education",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
-      "icon": "star",
-      "t": "Recognition for serving as a jury member",
-      "o": "University of Lahore",
-      "y": "2026",
+      "icon": "award",
+      "t": "COP in My City — Jury Member",
+      "o": "University of Lahore — Office of Sustainability",
+      "y": "12 October 2026",
       "uid": "rec-jury",
-      "img": "",
+      "img": "assets/certs/cop-in-my-city-jury-member-uol.webp",
       "url": "",
-      "kind": "recognition"
+      "kind": "event",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
-      "icon": "star",
-      "t": "Recognition for attending a digital marketing conference",
-      "o": "Digital Minds Pakistan",
+      "icon": "megaphone",
+      "t": "Digital Marketers Meetup — 3rd Edition",
+      "o": "Digital Minds Pakistan — Hotel One PC, Lahore",
       "y": "2026",
       "uid": "rec-dm-conference",
-      "img": "",
+      "img": "assets/certs/digital-marketers-meetup-digital-minds.webp",
       "url": "",
-      "kind": "recognition"
+      "kind": "meetup",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "icon": "star",
-      "t": "Recognition for participation and group leadership",
-      "o": "See Pakistan",
-      "y": "2025",
+      "t": "World Startup Championship 2026",
+      "o": "SEE Pakistan 2026 — presented by APSUP",
+      "y": "2026",
       "uid": "rec-see-pakistan",
-      "img": "",
+      "img": "assets/certs/world-startup-championship-see-pakistan.webp",
       "url": "",
-      "kind": "recognition"
+      "kind": "award",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
-      "icon": "bulb",
+      "icon": "star",
       "t": "Founded NovaroX",
-      "o": "NovaroX",
-      "y": "2025",
+      "o": "NovaroX Digital — Lahore, Pakistan",
+      "y": "Since 2025",
       "uid": "rec-novarox",
       "img": "",
-      "url": "",
-      "kind": "recognition"
+      "url": "https://www.novaroxdigital.com/",
+      "kind": "recognition",
+      "urlLabel": "novaroxdigital.com",
+      "logo": "assets/brand/novarox-logo.webp",
+      "doc": ""
     },
     {
       "icon": "chart",
@@ -807,7 +822,10 @@
       "uid": "rec-projects",
       "img": "",
       "url": "",
-      "kind": "recognition"
+      "kind": "recognition",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "icon": "share",
@@ -817,7 +835,10 @@
       "uid": "rec-linkedin",
       "img": "",
       "url": "",
-      "kind": "recognition"
+      "kind": "recognition",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "icon": "bot",
@@ -827,7 +848,10 @@
       "uid": "cert-harvardx-ml",
       "img": "assets/certs/data-science-machine-learning-harvardx.webp",
       "url": "",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "icon": "bulb",
@@ -837,7 +861,10 @@
       "uid": "cert-ai-business-professionals",
       "img": "assets/certs/ai-for-business-professionals-hp-life.webp",
       "url": "",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "icon": "chart",
@@ -847,7 +874,10 @@
       "uid": "cert-business-analytics-excel",
       "img": "assets/certs/business-analytics-excel-simplilearn.webp",
       "url": "",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "icon": "shield",
@@ -857,27 +887,36 @@
       "uid": "exp-alpha-solutions",
       "img": "assets/certs/experience-letter-alpha-solutions.webp",
       "url": "",
-      "kind": "experience"
+      "kind": "experience",
+      "urlLabel": "",
+      "logo": "",
+      "doc": "assets/docs/alpha-solutions-experience-letter.pdf"
     },
     {
       "icon": "shield",
-      "t": "IT Support Assistant Certificate",
-      "o": "Rainbow",
-      "y": "April 2026",
+      "t": "IT Support Assistant",
+      "o": "Rainbow Cash & Carry — Certificate of Recognition",
+      "y": "20 April 2026",
       "uid": "cert-it-support",
-      "img": "",
+      "img": "assets/certs/it-support-assistant-rainbow.webp",
       "url": "",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "icon": "code",
-      "t": "Certificate of Web Framework Development Workshop",
-      "o": "Green International University, Lahore",
-      "y": "May 2024",
+      "t": "Training Workshop of Web Framework Development",
+      "o": "Green International University — Department of Computer Science",
+      "y": "16 May 2024",
       "uid": "cert-web-framework-workshop",
-      "img": "",
+      "img": "assets/certs/web-framework-workshop-green-international.webp",
       "url": "",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "uid": "cert-cybersecurity-adbi",
@@ -887,7 +926,10 @@
       "icon": "shield",
       "img": "assets/certs/cybersecurity-adbi.webp",
       "url": "https://elearning-adbi.org/certificate-verifier/?&code=182380-178-216-3869",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "uid": "cert-machines-minds-computers",
@@ -897,7 +939,10 @@
       "icon": "bulb",
       "img": "assets/certs/machines-minds-computers-open-university.webp",
       "url": "",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "uid": "cert-saylor-ml",
@@ -907,7 +952,10 @@
       "icon": "bot",
       "img": "assets/certs/fundamentals-of-machine-learning-saylor.webp",
       "url": "",
-      "kind": "certificate"
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
     },
     {
       "uid": "cert-hugging-face-llm",
@@ -917,7 +965,62 @@
       "icon": "bot",
       "img": "assets/certs/llm-course-fundamentals-hugging-face.webp",
       "url": "",
+      "kind": "certificate",
+      "urlLabel": "",
+      "logo": "",
+      "doc": ""
+    },
+    {
+      "uid": "cert-google-digital-marketing-ecommerce",
+      "t": "Foundations of Digital Marketing and E-commerce",
+      "o": "Google — via Coursera",
+      "y": "2 October 2026",
+      "icon": "chart",
+      "img": "assets/certs/foundations-digital-marketing-ecommerce-google.webp",
+      "url": "https://coursera.org/verify/O8L8WTQFBKSE",
+      "urlLabel": "",
+      "logo": "",
+      "doc": "",
       "kind": "certificate"
+    },
+    {
+      "uid": "cert-online-mini-mba-lmda",
+      "t": "Online Mini MBA — Business Development & Personal Excellence",
+      "o": "LMDA Trainings and Consultancy — Lahore School of Management",
+      "y": "10 November 2026",
+      "icon": "bulb",
+      "img": "assets/certs/online-mini-mba-lmda.webp",
+      "url": "",
+      "urlLabel": "",
+      "logo": "",
+      "doc": "",
+      "kind": "certificate"
+    },
+    {
+      "uid": "event-npo-entrepreneurship-productivity",
+      "t": "Entrepreneurship and Productivity for Business Growth",
+      "o": "National Productivity Organization Pakistan — Ministry of Industries & Production",
+      "y": "3 September 2026",
+      "icon": "layout",
+      "img": "assets/certs/entrepreneurship-productivity-npo-pakistan.webp",
+      "url": "",
+      "urlLabel": "",
+      "logo": "",
+      "doc": "",
+      "kind": "event"
+    },
+    {
+      "uid": "meetup-founders-syndicate-next-move",
+      "t": "Syndicate 02: The Next Move",
+      "o": "Founders Syndicate — Punjab E-Commerce Hub, Lahore",
+      "y": "22 August 2026",
+      "icon": "share",
+      "img": "assets/certs/founders-syndicate-next-move-meetup.webp",
+      "url": "",
+      "urlLabel": "",
+      "logo": "",
+      "doc": "",
+      "kind": "meetup"
     }
   ]
 }

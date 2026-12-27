@@ -1,13 +1,12 @@
 {
-  "id": "2026-12-portfolio-update",
-  "label": "December 2026 — projects, certifications, skills and services",
+  "id": "2026-12-portfolio-update-2",
+  "label": "December 2026 — certificates, events, meetups and the NovaroX card",
   "summary": [
-    "Adds 6 verified projects from GitHub and the two portfolio sites you supplied.",
-    "Adds 4 new certificates and corrects 3 existing ones from the documents you supplied.",
-    "Reclassifies the Alpha Solutions document as an experience letter, not a certificate.",
-    "Renames the Core Skills to your four service pillars and removes AI Automation.",
-    "Renames the Graphic Design service to Graphic Designing and leads the list with your four pillars.",
-    "Replaces the AI Automation service with AI Business Solutions.",
+    "Adds four verified entries: a Google certificate, an Online Mini MBA, an NPO Pakistan session and the Founders Syndicate meetup.",
+    "Corrects five existing cards to the titles, issuers and dates printed on the documents you supplied, and attaches each image.",
+    "Groups the section into certifications, education, conferences, meetups, awards and experience.",
+    "Puts the official NovaroX mark on the founder card and links it to novaroxdigital.com.",
+    "Links the Alpha Solutions experience letter to the original PDF.",
     "Nothing is deleted: entries are matched and updated in place, and anything not listed here is left alone."
   ],
   "text": {
@@ -148,7 +147,8 @@
       "t": "Experience Letter — Data Analyst",
       "o": "Alpha Solutions, Lahore Cantt",
       "y": "April 2025 – April 2026",
-      "img": "assets/certs/experience-letter-alpha-solutions.webp"
+      "img": "assets/certs/experience-letter-alpha-solutions.webp",
+      "doc": "assets/docs/alpha-solutions-experience-letter.pdf"
     },
     {
       "icon": "shield",
@@ -205,9 +205,10 @@
       ],
       "kind": "certificate",
       "icon": "shield",
-      "t": "IT Support Assistant Certificate",
-      "o": "Rainbow",
-      "y": "April 2026"
+      "t": "IT Support Assistant",
+      "o": "Rainbow Cash & Carry — Certificate of Recognition",
+      "y": "20 April 2026",
+      "img": "assets/certs/it-support-assistant-rainbow.webp"
     },
     {
       "uid": "cert-web-framework-workshop",
@@ -216,42 +217,46 @@
       ],
       "kind": "certificate",
       "icon": "code",
-      "t": "Certificate of Web Framework Development Workshop",
-      "o": "Green International University, Lahore",
-      "y": "May 2024"
+      "t": "Training Workshop of Web Framework Development",
+      "o": "Green International University — Department of Computer Science",
+      "y": "16 May 2024",
+      "img": "assets/certs/web-framework-workshop-green-international.webp"
     },
     {
       "uid": "rec-jury",
       "replaces": [
         "Recognition for serving as a jury member"
       ],
-      "kind": "recognition",
-      "icon": "star",
-      "t": "Recognition for serving as a jury member",
-      "o": "University of Lahore",
-      "y": "2026"
+      "kind": "event",
+      "icon": "award",
+      "t": "COP in My City — Jury Member",
+      "o": "University of Lahore — Office of Sustainability",
+      "y": "12 October 2026",
+      "img": "assets/certs/cop-in-my-city-jury-member-uol.webp"
     },
     {
       "uid": "rec-dm-conference",
       "replaces": [
         "Recognition for attending a digital marketing conference"
       ],
-      "kind": "recognition",
-      "icon": "star",
-      "t": "Recognition for attending a digital marketing conference",
-      "o": "Digital Minds Pakistan",
-      "y": "2026"
+      "kind": "meetup",
+      "icon": "megaphone",
+      "t": "Digital Marketers Meetup — 3rd Edition",
+      "o": "Digital Minds Pakistan — Hotel One PC, Lahore",
+      "y": "2026",
+      "img": "assets/certs/digital-marketers-meetup-digital-minds.webp"
     },
     {
       "uid": "rec-see-pakistan",
       "replaces": [
         "Recognition for participation and group leadership"
       ],
-      "kind": "recognition",
+      "kind": "award",
       "icon": "star",
-      "t": "Recognition for participation and group leadership",
-      "o": "See Pakistan",
-      "y": "2025"
+      "t": "World Startup Championship 2026",
+      "o": "SEE Pakistan 2026 — presented by APSUP",
+      "y": "2026",
+      "img": "assets/certs/world-startup-championship-see-pakistan.webp"
     },
     {
       "uid": "rec-novarox",
@@ -259,10 +264,13 @@
         "Founded NovaroX"
       ],
       "kind": "recognition",
-      "icon": "bulb",
+      "icon": "star",
       "t": "Founded NovaroX",
-      "o": "NovaroX",
-      "y": "2025"
+      "o": "NovaroX Digital — Lahore, Pakistan",
+      "y": "Since 2025",
+      "logo": "assets/brand/novarox-logo.webp",
+      "url": "https://www.novaroxdigital.com/",
+      "urlLabel": "novaroxdigital.com"
     },
     {
       "uid": "rec-projects",
@@ -285,6 +293,43 @@
       "t": "2,000+ LinkedIn followers",
       "o": "LinkedIn",
       "y": "Milestone"
+    },
+    {
+      "icon": "chart",
+      "kind": "certificate",
+      "uid": "cert-google-digital-marketing-ecommerce",
+      "t": "Foundations of Digital Marketing and E-commerce",
+      "o": "Google — via Coursera",
+      "y": "2 October 2026",
+      "img": "assets/certs/foundations-digital-marketing-ecommerce-google.webp",
+      "url": "https://coursera.org/verify/O8L8WTQFBKSE"
+    },
+    {
+      "icon": "bulb",
+      "kind": "certificate",
+      "uid": "cert-online-mini-mba-lmda",
+      "t": "Online Mini MBA — Business Development & Personal Excellence",
+      "o": "LMDA Trainings and Consultancy — Lahore School of Management",
+      "y": "10 November 2026",
+      "img": "assets/certs/online-mini-mba-lmda.webp"
+    },
+    {
+      "icon": "layout",
+      "kind": "event",
+      "uid": "event-npo-entrepreneurship-productivity",
+      "t": "Entrepreneurship and Productivity for Business Growth",
+      "o": "National Productivity Organization Pakistan — Ministry of Industries & Production",
+      "y": "3 September 2026",
+      "img": "assets/certs/entrepreneurship-productivity-npo-pakistan.webp"
+    },
+    {
+      "icon": "share",
+      "kind": "meetup",
+      "uid": "meetup-founders-syndicate-next-move",
+      "t": "Syndicate 02: The Next Move",
+      "o": "Founders Syndicate — Punjab E-Commerce Hub, Lahore",
+      "y": "22 August 2026",
+      "img": "assets/certs/founders-syndicate-next-move-meetup.webp"
     }
   ],
   "projects": [
