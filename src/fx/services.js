@@ -54,6 +54,9 @@ async function maybeField(items) {
   if (reduced || saveData || /[?&]nogl\b/.test(location.search) || !webglOK() || !items.length) return null;
   try {
     const { createField } = await import('./field.js');
+    // Building the field lays out thousands of particles. Let the browser breathe first so that work
+    // becomes a task of its own instead of extending the one that set up the rest of the section.
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
     const icons = items.map((a) => { const p = a.querySelector('svg path'); return p ? p.getAttribute('d') : ''; });
     const accent = getComputedStyle(root).getPropertyValue('--or').trim() || '#ffb400';
     const f = createField({ canvas: $('#stage2'), icons, accent, mobile });

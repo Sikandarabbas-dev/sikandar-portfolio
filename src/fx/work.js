@@ -1,6 +1,6 @@
 // Work section — "Archive". Projects come from /api/work (the admin's Work manager), exactly as the
 // old js/work.js loaded them: same fields, same case-study links, same three categories.
-// A 3D reel of every project you can drag, then a filterable index with a floating 3D preview.
+// A horizontal reel of every project that the vertical scroll walks through, then a filterable index.
 // Part of the single-page site: src/fx/onepage.js owns the boot sequence and calls initWorkSection().
 import { gsap, ScrollTrigger, $, $$, reduced, root, base, withTimeout, esc } from './core.js';
 import { splitChars } from './split.js';
@@ -40,10 +40,10 @@ export async function initWorkSection() {
   if (!reduced) {
     gsap.set(chars, { yPercent: 110 });
     gsap.set('.wk-hero .ey, .wk-sub, .wk-meta, .wk-hero .hero-foot > *, .wk-hero .hud i', { autoAlpha: 0, y: 24 });
-    gsap.set('.reel-cam', { autoAlpha: 0, rotationX: -40, z: -600 });
+    gsap.set('.reel-cam', { autoAlpha: 0, y: 40 });
     // the hero intro now plays when the Work section scrolls into view instead of on page load
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: true })
-      .to('.reel-cam', { autoAlpha: 1, rotationX: 0, z: 0, duration: 2.2 }, 0)
+      .to('.reel-cam', { autoAlpha: 1, y: 0, duration: 1.3 }, 0.4)
       .to(chars, { yPercent: 0, duration: 1.4, stagger: 0.05 }, 0.25)
       .to('.wk-hero .ey, .wk-sub, .wk-meta', { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.55)
       .to('.wk-hero .hud i, .wk-hero .hero-foot > *', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.05 }, 0.8);
@@ -180,73 +180,57 @@ function initPeek(rows, projects) {
 
 // ---------------------------------------------------------------- CH.01 reel: every project on a drum you can spin
 function buildReel(projects) {
-  const el = $('#reel'), stage = $('.reel-stage');
-  const n = projects.length, step = 360 / n;
-  let W, R;
-  const size = () => {
-    W = Math.round(Math.min(380, Math.max(150, innerWidth * (innerWidth < 760 ? 0.44 : 0.235))));
-    R = Math.round((W / 2 + 14) / Math.tan(Math.PI / n));
-    el.style.setProperty('--w', W + 'px');
-    el.style.setProperty('--r', R + 'px');
-    panels.forEach((p, i) => (p.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`));
-  };
+  const el = $('#reel'), stage = $('.reel-stage'), stick = $('.wk-stick'), sec = $('#work');
   el.innerHTML = projects.map((p, i) => `<a class="rp" href="${href(p)}" tabindex="-1" data-cat="${esc(p.category)}">
       <span class="rp-f">${art(p)}<span class="rp-sh"></span></span>
       <span class="rp-cap"><b class="mono">${pad(i + 1)}</b><span>${esc(p.title)}</span></span></a>`).join('');
   const panels = $$('.rp', el);
-  size();
 
-  const st = { rot: 0, vel: reduced ? 0 : -0.06, base: reduced ? 0 : -0.06, tilt: -7 };
-  let dragging = false, moved = 0, px = 0, aiming = null, active = true;
-  const paint = () => {
-    el.style.transform = `translateZ(${-R}px) rotateX(${st.tilt}deg) rotateY(${st.rot}deg)`;
-    // panels turning away from the camera fade and darken, so the drum reads as a solid object
-    panels.forEach((p, i) => {
-      const a = ((i * step + st.rot) % 360 + 360) % 360, f = Math.cos(a * Math.PI / 180);
-      p.style.setProperty('--f', f.toFixed(3));
-      p.classList.toggle('front', f > 0.96);
-    });
-  };
-  const tick = () => {
-    if (!active) return;
-    if (!dragging && !aiming) { st.vel += (st.base - st.vel) * 0.03; st.rot += st.vel; }
-    paint();
+  // How far the track must travel for its last card to come to rest at the right edge. This is the
+  // whole distance: the track is finite, so no project is skipped and nothing loops back round.
+  let travel = 0;
+  const measure = () => (travel = Math.max(0, el.scrollWidth - stage.clientWidth));
+  const setX = gsap.quickSetter(el, 'x', 'px');
+
+  // the card nearest the left edge reads as the one you are on
+  const mark = (x) => {
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < panels.length; i++) { const d = Math.abs(panels[i].offsetLeft - x); if (d < bd) { bd = d; best = i; } }
+    for (let i = 0; i < panels.length; i++) panels[i].classList.toggle('front', i === best);
   };
 
-  // drag / swipe to spin, with inertia
-  stage.addEventListener('pointerdown', (e) => { if (e.button) return; dragging = true; moved = 0; px = e.clientX; aiming && aiming.kill(); aiming = null; stage.classList.add('grab'); });
-  window.addEventListener('pointermove', (e) => { if (!dragging) return; const d = e.clientX - px; px = e.clientX; moved += Math.abs(d); st.vel = d * 0.18; st.rot += st.vel; }, { passive: true });
-  const up = () => { if (!dragging) return; dragging = false; stage.classList.remove('grab'); };
-  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-  // a drag must not open the panel it ended on; a plain click/tap does
-  stage.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
-  stage.addEventListener('dragstart', (e) => e.preventDefault());
-  stage.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { st.vel = -e.deltaX * 0.05; } }, { passive: true });
-
-  window.addEventListener('resize', () => { size(); paint(); });
+  let pin = null;
+  const place = (p) => { const x = p * travel; setX(-x); mark(x); };
 
   return {
     start() {
-      paint();
-      gsap.ticker.add(tick);
-      // scrolling away tips the drum back and lifts it, like a camera crane pulling up and over it
-      if (!reduced) {
-        gsap.to(st, { tilt: 22, ease: 'none', scrollTrigger: { trigger: '.wk-hero', start: 'top top', end: 'bottom top', scrub: true } });
-        gsap.to('.reel-cam', { yPercent: -18, scale: 0.86, ease: 'none', scrollTrigger: { trigger: '.wk-hero', start: 'top top', end: 'bottom top', scrub: true } });
-        ScrollTrigger.create({ trigger: '.wk-hero', start: 'top top', end: 'bottom top', onUpdate: (s) => { st.base = -0.06 - s.getVelocity() / 9000; } });
-      }
-      ScrollTrigger.create({ trigger: '.wk-hero', start: 'top bottom', end: 'bottom top', onToggle: (s) => (active = s.isActive) });
+      measure(); mark(0);
+      // Desktop: the section holds still while the vertical scroll walks the track sideways. The pin
+      // lasts exactly as long as the track is long, so the page carries on into the index the moment
+      // the last card lands — the reader is never held longer than there is work to show.
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 760px) and (prefers-reduced-motion: no-preference)', () => {
+        pin = ScrollTrigger.create({
+          trigger: sec, start: 'top top', end: () => '+=' + Math.max(1, measure()),
+          pin: stick, pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true,
+          onRefresh: () => { measure(); place(pin ? pin.progress : 0); },
+          onUpdate: (st) => place(st.progress)
+        });
+        return () => { pin && pin.kill(); pin = null; gsap.set(el, { x: 0 }); };
+      });
+      // Touch and reduced motion keep plain horizontal scrolling: vertical scrolling is never taken
+      // over, and a swipe moves the track the way the platform already behaves.
+      mm.add('(max-width: 759px), (prefers-reduced-motion: reduce)', () => {
+        const onScroll = () => mark(stage.scrollLeft);
+        stage.addEventListener('scroll', onScroll, { passive: true });
+        return () => stage.removeEventListener('scroll', onScroll);
+      });
+      addEventListener('resize', () => { measure(); }, { passive: true });
     },
-    // turning the reel to the first project of the chosen category
+    // A category tab only dims the work that is not in it. It deliberately does not scroll the page:
+    // the tabs sit below the reel, and yanking the reader back up to it would be worse than useless.
     focus(c) {
       panels.forEach((p) => p.classList.toggle('dim', c !== 'all' && p.dataset.cat !== c));
-      const i = projects.findIndex((p) => c === 'all' || p.category === c); if (i < 0) return;
-      let target = -i * step; const cur = st.rot;
-      target += Math.round((cur - target) / 360) * 360;
-      aiming && aiming.kill();
-      if (reduced) { st.rot = target; paint(); return; }
-      st.vel = 0;
-      aiming = gsap.to(st, { rot: target, duration: 1.6, ease: 'expo.inOut', onUpdate: paint, onComplete: () => (aiming = null) });
     }
   };
 }

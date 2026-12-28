@@ -72,12 +72,14 @@ if(ac){
   var idx=0;
   ac.innerHTML=groups.map(function(g){
     return'<section class="cert-grp"><h3 class="cert-gh mono">'+E(g.label)+' <span>'+String(g.items.length).padStart(2,'0')+'</span></h3><div class="cert-row">'+g.items.map(function(c){
-      var src=cimg(c.img),logo=cimg(c.logo),n=idx++;
+      var src=cimg(c.img),logo=cimg(c.logo),art=cimg(c.art),n=idx++;
       var label=(c.t||'Credential')+(c.o?' — '+c.o:'');
       var media=logo
         ? '<span class="cc-shot cc-logo"><img src="'+E(logo)+'" alt="'+E(c.o||c.t||'')+' logo" loading="lazy" decoding="async"></span>'
         : src
         ? '<button class="cc-shot" type="button" data-cv="'+n+'" aria-label="View the '+E(label)+' document"><img src="'+E(src)+'" alt="'+E(label)+'" loading="lazy" decoding="async"><span class="cc-zoom mono" aria-hidden="true">View</span></button>'
+        : art
+        ? '<span class="cc-shot cc-art"><img src="'+E(art)+'" alt="Illustration for '+E(label)+'" loading="lazy" decoding="async"><span class="cc-tag mono">Illustration</span></span>'
         : '<span class="cc-shot cc-noimg" aria-hidden="true"><span class="ci2">'+svg(c.icon)+'</span></span>';
       return'<article class="cc rv" data-i="'+n+'">'+media+
         '<div class="cc-m"><span class="cc-kind mono">'+E(CKIND[ckind(c)])+'</span>'+

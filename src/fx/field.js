@@ -104,6 +104,12 @@ export function createField({ canvas, icons = [], accent = '#ffb400', mobile = f
     target.s = (Math.min(r.width, r.height) / H) * v.h * 0.5;
   };
   resize(); window.addEventListener('resize', resize);
+  // measure() reads the anchor's box. Calling it per frame forced the browser to recompute layout
+  // 60 times a second for the whole page; the box only moves when the page scrolls or resizes.
+  let dirty = true;
+  const soil = () => (dirty = true);
+  window.addEventListener('scroll', soil, { passive: true });
+  window.addEventListener('resize', soil, { passive: true });
   const onMove = (e) => { mouse.x = (e.clientX / window.innerWidth) * 2 - 1; mouse.y = -((e.clientY / window.innerHeight) * 2 - 1); };
   window.addEventListener('pointermove', onMove, { passive: true });
 
@@ -111,7 +117,7 @@ export function createField({ canvas, icons = [], accent = '#ffb400', mobile = f
     raf = requestAnimationFrame(frame);
     const t = (now - t0) / 1000;
     uniforms.uTime.value = t;
-    measure();
+    if (dirty) { measure(); dirty = false; }
     place.x += (target.x - place.x) * 0.3; place.y += (target.y - place.y) * 0.3; place.s += (target.s - place.s) * 0.12;
     const mx = mouse.x > 5 ? 0 : mouse.x, my = mouse.y > 5 ? 0 : mouse.y;
     mouse.sx += (mx - mouse.sx) * 0.05; mouse.sy += (my - mouse.sy) * 0.05;
@@ -157,8 +163,8 @@ export function createField({ canvas, icons = [], accent = '#ffb400', mobile = f
   return {
     get alpha() { return uniforms.uAlpha.value; },
     set alpha(v) { uniforms.uAlpha.value = v; },
-    sphere(el) { if (mode !== 'sphere') kick(0.4); mode = 'sphere'; anchor = el; },
-    icon(i, el) { if (mode === 'icon' && i === idx && anchor === el) return; kick(mode === 'icon' ? 0.9 : 0.3); mode = 'icon'; idx = Math.max(0, Math.min(shapes.length - 1, i)); anchor = el; },
+    sphere(el) { if (mode !== 'sphere') kick(0.4); mode = 'sphere'; anchor = el; dirty = true; },
+    icon(i, el) { if (mode === 'icon' && i === idx && anchor === el) return; kick(mode === 'icon' ? 0.9 : 0.3); mode = 'icon'; idx = Math.max(0, Math.min(shapes.length - 1, i)); anchor = el; dirty = true; },
     setActive(on) { active = on; on && !document.hidden ? start() : stop(); },
     dispose() {
       disposed = true; stop();

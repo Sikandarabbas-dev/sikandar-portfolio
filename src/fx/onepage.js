@@ -9,6 +9,14 @@ import { initServicesSection } from './services.js';
 import { initWorkSection } from './work.js';
 import { initContactSection } from './contact.js';
 
+// Booting used to be one unbroken chain: every section set itself up back to back, so the main thread
+// was busy in stretches of a few hundred milliseconds and a click, a scroll or the cursor had to wait
+// for the whole chain. The work is the same; the thread is simply handed back between the pieces.
+const yieldToInput = () => new Promise((r) => {
+  if (window.scheduler && typeof scheduler.yield === 'function') scheduler.yield().then(r, r);
+  else requestAnimationFrame(() => setTimeout(r, 0));
+});
+
 async function boot() {
   await loadSite();
   prepareHome();
@@ -25,10 +33,15 @@ async function boot() {
 
   // sections below the fold: their own intros now play as each one scrolls into view
   initAboutSection();
+  await yieldToInput();
   const services = await initServicesSection(lenis);
+  await yieldToInput();
   const work = await initWorkSection();
+  await yieldToInput();
   await initContactSection();
+  await yieldToInput();
   await initHomeSections(); // reviews deck + brands marquee
+  await yieldToInput();
 
   ScrollTrigger.refresh();
   restoreDeepLink(lenis, { services, work });

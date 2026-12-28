@@ -7,6 +7,9 @@ import { initCursor, initMagnetic } from './cursor.js';
 import { splitWords } from './split.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// limitCallbacks keeps onEnter/onLeave from firing on every intermediate scroll position, and the
+// resize debounce stops a mobile address bar sliding away from forcing a full re-measure of the page.
+ScrollTrigger.config({ limitCallbacks: true, ignoreMobileResize: true });
 export { gsap, ScrollTrigger };
 
 export const root = document.documentElement;

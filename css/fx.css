@@ -414,6 +414,13 @@ ol.tl p{color:var(--mute);max-width:52ch}
   background:#f6f3ec;border-bottom:1px solid var(--line);cursor:pointer}
 .cc-shot img{width:100%;height:100%;object-fit:contain;object-position:center}
 /* a brand mark is not a document: it sits on the card ground, never in the viewer */
+/* Supporting artwork, not a document: it sits on the card like the certificate shots do, but it is
+   never clickable, never opens the viewer, and says what it is on its face. */
+.cc-art{position:relative;padding:0;background:var(--ink2);cursor:default}
+.cc-art img{width:100%;height:100%;object-fit:cover}
+.cc-tag{position:absolute;right:10px;bottom:10px;padding:5px 10px;border-radius:999px;
+ background:color-mix(in srgb,var(--ink) 78%,transparent);border:1px solid var(--line2);
+ font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);backdrop-filter:blur(3px)}
 .cc-logo{display:grid;place-items:center;aspect-ratio:auto;min-height:118px;padding:26px 24px;
   background:linear-gradient(160deg,var(--ink3),var(--ink2));cursor:default}
 .cc-logo img{width:auto;max-width:min(200px,78%);max-height:62px;object-fit:contain}
@@ -835,32 +842,55 @@ html:not(.js) .ab-sec .ch-h::before{transform:none}
    ===================================================================== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* CH.01 hero — every project on a drum you can spin */
-.wk-hero{position:relative;height:100vh;height:100svh;min-height:700px;overflow:clip}
-.wk-glow{bottom:-35%;opacity:.8}
-.reel-stage{position:absolute;inset:var(--nav-h) 0 0;z-index:1;perspective:1500px;perspective-origin:50% 30%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.reel-stage.grab{cursor:grabbing}
-.reel-cam{position:absolute;left:50%;top:30%;width:0;height:0;transform-style:preserve-3d}
-.reel{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
-.rp{--f:1;position:absolute;width:var(--w);height:calc(var(--w)*.75);left:calc(var(--w)/-2);top:calc(var(--w)*-.375);opacity:max(.14,var(--f));-webkit-user-drag:none}
-.rp-f{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:var(--ink3);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px var(--line2);transition:box-shadow .4s,transform .6s var(--ease)}
-.rp-f img,.rp-f .ph{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.rp-sh{position:absolute;inset:0;background:var(--ink);opacity:calc((1 - var(--f))*.7);pointer-events:none}
-.rp-cap{position:absolute;left:0;right:0;top:calc(100% + 14px);display:flex;gap:10px;align-items:baseline;font:500 13px/1.3 var(--f-b);color:var(--paper);opacity:clamp(0,calc((var(--f) - .82)*6),1);pointer-events:none}
-.rp-cap b{color:var(--gold);font-size:10px}
-.rp-cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rp:hover .rp-f{box-shadow:0 30px 70px -20px rgba(0,0,0,.9),inset 0 0 0 1px var(--gold),0 0 40px -10px color-mix(in srgb,var(--gold) 60%,transparent);transform:translateZ(30px)}
-.rp.dim .rp-f{filter:grayscale(1) brightness(.35)}
-.rp.dim .rp-cap{visibility:hidden}
-.reel-floor{position:absolute;left:50%;top:52%;width:min(120vw,1500px);height:30vh;translate:-50% 0;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 14%,transparent),transparent);filter:blur(20px);pointer-events:none}
-.wk-hero-in{position:absolute;z-index:3;left:calc(var(--pad) + 28px);right:calc(var(--pad) + 28px);bottom:max(110px,13vh);display:grid;grid-template-columns:auto minmax(0,430px);grid-template-areas:"ey ey" "h sub" "h meta";column-gap:clamp(30px,5vw,90px);row-gap:16px;align-items:end;justify-content:space-between;pointer-events:none}
+/* CH.07 Archive. The reel reads under the heading and the intro, and the vertical scroll walks it
+   sideways while the block is pinned. The track is finite: it ends, and the page goes on. */
+.wk-hero{position:relative;overflow:clip}
+.wk-stick{min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav-h) + clamp(16px,3vh,44px)) 0 clamp(16px,3vh,38px);overflow:clip}
+/* the block is a column now, so its footer sits under the reel instead of lying over it */
+.wk-stick .hero-foot{position:static;left:auto;right:auto;bottom:auto;margin:clamp(14px,2.2vh,26px) calc(var(--pad) + 28px) 0;flex-wrap:wrap;gap:14px 30px}
+.wk-hero-in{position:relative;z-index:3;margin:0 calc(var(--pad) + 28px);display:grid;grid-template-columns:auto minmax(0,430px);grid-template-areas:"ey ey" "h sub" "h meta";column-gap:clamp(30px,5vw,90px);row-gap:14px;align-items:end;justify-content:space-between}
 .wk-hero-in .ey{grid-area:ey}
-.wk-h1{grid-area:h;white-space:nowrap;font:900 clamp(84px,11.5vw,230px)/.8 var(--f-d);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 10px 60px rgba(0,0,0,.5)}
-.wk-sub{grid-area:sub;color:var(--mute);font-size:clamp(16px,1.1vw,18px);line-height:1.6}
+.wk-h1{grid-area:h;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;font:900 clamp(66px,8.6vw,164px)/.82 var(--f-d);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 10px 60px rgba(0,0,0,.5)}
+.wk-sub{grid-area:sub;color:var(--mute);font-size:clamp(15px,1.05vw,17.5px);line-height:1.6}
 .wk-meta{grid-area:meta;display:flex;align-items:center;gap:12px;color:var(--mute)}
 .wk-meta b{color:var(--gold);font-weight:500}
 .wk-meta i{width:24px;height:1px;background:var(--line2)}
+.reel-stage{position:relative;z-index:1;flex:1 1 auto;min-height:0;margin-top:clamp(24px,4.4vh,64px);display:flex;align-items:center;overflow:clip;touch-action:pan-y}
+.reel-cam{position:relative;width:100%}
+.reel{display:flex;align-items:center;gap:clamp(16px,2vw,34px);width:max-content;padding:0 calc(var(--pad) + 28px);will-change:transform}
+.rp{position:relative;flex:0 0 auto;width:clamp(218px,23vw,372px);display:block;opacity:.52;transition:opacity .45s var(--ease);-webkit-user-drag:none}
+.rp.front,.rp:hover{opacity:1}
+.rp-f{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--ink3);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px var(--line2);transition:box-shadow .4s,transform .6s var(--ease)}
+.rp-f img,.rp-f .ph{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rp-sh{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .45s}
+.rp-cap{position:relative;margin-top:14px;display:flex;gap:10px;align-items:baseline;font:500 13px/1.3 var(--f-b);color:var(--paper);pointer-events:none}
+.rp-cap b{color:var(--gold);font-size:10px}
+.rp-cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp:hover .rp-f{box-shadow:0 30px 70px -20px rgba(0,0,0,.9),inset 0 0 0 1px var(--gold),0 0 40px -10px color-mix(in srgb,var(--gold) 60%,transparent);transform:translateY(-6px)}
+.rp.dim{opacity:.3}
+.rp.dim .rp-f{filter:grayscale(1) brightness(.35)}
+.rp.dim .rp-cap{visibility:hidden}
+.reel-floor{position:absolute;left:50%;top:50%;width:min(120vw,1500px);height:30vh;translate:-50% -50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 12%,transparent),transparent);filter:blur(20px);pointer-events:none}
+/* Touch and reduced motion: ordinary horizontal scrolling, so vertical scrolling is never taken over. */
+@media (max-width:759px),(prefers-reduced-motion:reduce){
+ .wk-stick{min-height:0;padding-bottom:clamp(24px,5vh,54px)}
+ .reel-stage{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .reel-stage::-webkit-scrollbar{display:none}
+ .reel{width:max-content}
+ .rp{scroll-snap-align:center;opacity:1}
+}
+@media (max-width:759px){
+ .wk-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"ey" "h" "sub" "meta";align-items:start}
+ .wk-h1{white-space:normal;font-size:clamp(40px,11.4vw,74px)}
+ .wk-sub{font-size:15px}
+ .rp{width:min(74vw,320px)}
+ .wk-stick .hero-foot{font-size:11px;gap:10px 20px}
+ .wk-stick .hero-foot .clock,.wk-stick .hero-foot .cue{display:none}
+ /* a touch screen swipes the track, so point sideways rather than down */
+ .reel-hint::before{content:"⟷"}
+}
 .reel-hint{color:var(--paper)}
-.reel-hint::before{content:"⟷";margin-right:10px;color:var(--gold)}
+.reel-hint::before{content:"↓";margin-right:10px;color:var(--gold)}
 
 /* CH.02 index */
 .wk-ix{padding-top:clamp(80px,9vw,140px)}
@@ -874,7 +904,7 @@ html:not(.js) .ab-sec .ch-h::before{transform:none}
 .wk-gh{position:sticky;top:calc(var(--nav-h) + 30px);font:900 clamp(40px,4.2vw,78px)/.88 var(--f-d);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--paper) 70%,transparent)}
 .wk-gh::after{content:attr(data-n);display:block;margin-top:18px;font:500 11px/1 var(--f-m);letter-spacing:.1em;color:var(--gold);-webkit-text-stroke:0}
 .wk-list{perspective:1400px;border-bottom:1px solid var(--line)}
-.wr{border-top:1px solid var(--line);will-change:transform}
+.wr{border-top:1px solid var(--line)}
 .wr-a{position:relative;display:grid;grid-template-columns:48px 132px minmax(0,1fr) 170px 48px;grid-template-areas:"n th m c go";gap:clamp(14px,2vw,30px);align-items:center;padding:clamp(20px,2.4vw,34px) 0;transition:opacity .4s}
 html.wk-peek .wr-a{grid-template-columns:56px minmax(0,1fr) 190px 52px;grid-template-areas:"n m c go"}
 html.wk-peek .wr-th{display:none}
@@ -929,13 +959,12 @@ html.wk-peek .wr-th{display:none}
   .wk-sec{grid-template-columns:1fr;gap:20px}
   .wk-gh{position:static;display:flex;align-items:baseline;justify-content:space-between}
   .wk-gh::after{margin:0}
-  .wk-hero-in{grid-template-columns:1fr;grid-template-areas:"ey" "h" "sub" "meta";row-gap:14px}
+  .wk-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"ey" "h" "sub" "meta";row-gap:14px;align-items:start}
 }
 @media (max-width:760px){
-  .reel-cam{top:30%}
-  .wk-hero{min-height:640px}
-  .wk-hero-in{left:var(--pad);right:var(--pad);bottom:74px}
-  .wk-h1{font-size:clamp(76px,25vw,130px)}
+  .wk-hero-in{margin:0 var(--pad)}
+  .wk-stick .hero-foot{margin-left:var(--pad);margin-right:var(--pad)}
+  .reel{padding:0 var(--pad)}
   .wk-sub{font-size:15px}
   .hero-foot .reel-hint{display:inline}
   .hero-foot .clock{display:none}

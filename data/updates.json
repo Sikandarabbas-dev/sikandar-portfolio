@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-portfolio-update-2",
+  "id": "2026-12-portfolio-update-3",
   "label": "December 2026 — certificates, events, meetups and the NovaroX card",
   "summary": [
     "Adds four verified entries: a Google certificate, an Online Mini MBA, an NPO Pakistan session and the Founders Syndicate meetup.",
@@ -7,7 +7,9 @@
     "Groups the section into certifications, education, conferences, meetups, awards and experience.",
     "Puts the official NovaroX mark on the founder card and links it to novaroxdigital.com.",
     "Links the Alpha Solutions experience letter to the original PDF.",
-    "Nothing is deleted: entries are matched and updated in place, and anything not listed here is left alone."
+    "Nothing is deleted: entries are matched and updated in place, and anything not listed here is left alone.",
+    "Removes the last references to “AI Automation” from the story, the contact intro and three FAQ answers.",
+    "Adds supporting artwork to the three entries that have real details but no document of their own."
   ],
   "text": {
     "about_26": "Digital Marketing",
@@ -25,7 +27,9 @@
     "cert_intro": "Verified certificates, qualifications and professional recognition. Select any document to read it in full.",
     "work_4": "Graphic Designing",
     "work_9": "AI Business Solutions",
-    "work_2": "Selected projects across digital marketing, web development, graphic designing and AI business solutions. Open any project to read the full case study."
+    "work_2": "Selected projects across digital marketing, web development, graphic designing and AI business solutions. Open any project to read the full case study.",
+    "about_5": "In 2025, I took a major step in my entrepreneurial journey by founding NovaroX, my own digital agency. What started as a personal vision gradually grew into a team working with national and international brands. Today, we offer services ranging from Digital Marketing and Graphic Designing to Web Development, AI Business Solutions, and innovative digital solutions.",
+    "ctc_4": "Reach out for digital marketing, graphic designing, AI business solutions, web development, or any other digital project."
   },
   "textMeta": {
     "story_title": {
@@ -196,7 +200,8 @@
       "icon": "award",
       "t": "BS in Computer Science",
       "o": "Green International University, Lahore",
-      "y": "In progress"
+      "y": "In progress",
+      "art": "assets/certs/artwork/edu-bscs.webp"
     },
     {
       "uid": "cert-it-support",
@@ -281,7 +286,8 @@
       "icon": "chart",
       "t": "150+ projects completed",
       "o": "Professional experience",
-      "y": "Milestone"
+      "y": "Milestone",
+      "art": "assets/certs/artwork/rec-projects.webp"
     },
     {
       "uid": "rec-linkedin",
@@ -292,7 +298,8 @@
       "icon": "share",
       "t": "2,000+ LinkedIn followers",
       "o": "LinkedIn",
-      "y": "Milestone"
+      "y": "Milestone",
+      "art": "assets/certs/artwork/rec-linkedin.webp"
     },
     {
       "icon": "chart",
@@ -482,6 +489,26 @@
       ],
       "repo": "https://github.com/Sikandarabbas-dev/Neura-GenAI-Studio",
       "cover": "assets/projects/neurastudio-generative-ai.webp"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which services do you offer?",
+      "a": "Digital Marketing, Meta Ads, Social Media Marketing, Graphic Designing, UI/UX Designing, AI Business Solutions and Web Development, along with other digital solutions."
+    },
+    {
+      "q": "What is NovaroX?",
+      "a": "NovaroX is my digital marketing agency, which I founded in 2025. I built a team and expanded its services to include Digital Marketing, Graphic Designing, Web Development, AI Business Solutions and other digital solutions."
+    },
+    {
+      "q": "Can I see examples of your work?",
+      "a": "Yes. The Work section groups every project by category: Digital Marketing, Web Development, Graphic Designing and AI Business Solutions. Open any project to read the full case study."
+    }
+  ],
+  "achv": [
+    {
+      "t": "Data Science: Building Machine Learning Models",
+      "bd": "Issued by HarvardX (September 2026). Builds my understanding of machine learning, which underpins my AI business solutions work."
     }
   ]
 }

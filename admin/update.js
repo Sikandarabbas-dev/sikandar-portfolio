@@ -35,6 +35,15 @@
   function plan(C, projects) {
     var p = { text: [], services: { remove: [], add: [], rename: [] }, acards: { add: [], change: [], empty: 0 }, projects: { add: [], change: [] } };
     Object.keys(U.text || {}).forEach(function (k) { if (C.text[k] !== U.text[k]) p.text.push(k); });
+    p.faq = [];
+    (U.faq || []).forEach(function (u) {
+      var cur = (C.faq || []).filter(function (r) { return String(r.q).trim() === String(u.q).trim(); })[0];
+      if (cur && cur.a !== u.a) p.faq.push(u.q);
+    });
+    (U.achv || []).forEach(function (u) {
+      var cur = (C.achv || []).filter(function (r) { return String(r.t).trim() === String(u.t).trim(); })[0];
+      if (cur && cur.bd !== u.bd) p.faq.push(u.t);
+    });
 
     (U.services.remove || []).forEach(function (t) {
       if ((C.services || []).some(function (s) { return String(s.t).toLowerCase() === t.toLowerCase(); })) p.services.remove.push(t);
@@ -72,7 +81,7 @@
   }
 
   function same(cur, u) {
-    var ks = ['t', 'o', 'y', 'icon', 'img', 'url', 'urlLabel', 'logo', 'doc', 'kind', 'uid'];
+    var ks = ['t', 'o', 'y', 'icon', 'img', 'art', 'url', 'urlLabel', 'logo', 'doc', 'kind', 'uid'];
     for (var i = 0; i < ks.length; i++) if ((cur[ks[i]] || '') !== (u[ks[i]] || '')) return false;
     return true;
   }
@@ -89,7 +98,7 @@
     if (projects === undefined) { loadProjects(); return '<section class="card"><p>Loading projects…</p></section>'; }
 
     var p = plan(C, projects);
-    var total = p.text.length + p.services.remove.length + p.services.add.length + p.services.rename.length +
+    var total = p.faq.length + p.text.length + p.services.remove.length + p.services.add.length + p.services.rename.length +
       p.acards.add.length + p.acards.change.length + p.acards.empty +
       p.projects.add.length + p.projects.change.length;
 
@@ -113,7 +122,8 @@
       li(p.services.remove.map(function (t) { return 'Remove service — ' + t; })
         .concat(p.services.add.map(function (t) { return 'Add service — ' + t; }))
         .concat(p.services.rename.map(function (t) { return 'Rename service — ' + t; }))
-        .concat(p.text.map(function (k) { return 'Wording — ' + k + ' → “' + U.text[k] + '”'; }))) + '</section>' +
+        .concat(p.text.map(function (k) { return 'Wording — ' + k + ' → “' + U.text[k] + '”'; }))
+        .concat(p.faq.map(function (q) { return 'FAQ answer — “' + q + '”'; }))) + '</section>' +
 
       '<section class="card"><div class="wbtn">' +
       '<button data-ua="apply"' + (state === 'busy' ? ' disabled' : '') + '>' + (state === 'busy' ? 'Applying…' : (total === 0 ? 'Apply again anyway' : 'Apply this update')) + '</button>' +
@@ -132,6 +142,14 @@
     state = 'busy'; A.render();
 
     // ---- wording
+    (U.faq || []).forEach(function (u) {
+      var cur = (C.faq || []).filter(function (r) { return String(r.q).trim() === String(u.q).trim(); })[0];
+      if (cur) cur.a = u.a;
+    });
+    (U.achv || []).forEach(function (u) {
+      var cur = (C.achv || []).filter(function (r) { return String(r.t).trim() === String(u.t).trim(); })[0];
+      if (cur) cur.bd = u.bd;
+    });
     Object.keys(U.text || {}).forEach(function (k) {
       C.text[k] = U.text[k];
       if (!C.meta[k] && U.textMeta && U.textMeta[k]) C.meta[k] = { p: U.textMeta[k].p, l: U.textMeta[k].l };
@@ -161,7 +179,7 @@
     var cards = (C.acards || []).filter(function (c) { return c.t || c.o || c.y; });
     (U.acards || []).forEach(function (u) {
       var cur = findCard(cards, u);
-      var row = { uid: u.uid, t: u.t, o: u.o || '', y: u.y || '', icon: u.icon || 'award', img: u.img || '', url: u.url || '', urlLabel: u.urlLabel || '', logo: u.logo || '', doc: u.doc || '', kind: u.kind || 'certificate' };
+      var row = { uid: u.uid, t: u.t, o: u.o || '', y: u.y || '', icon: u.icon || 'award', img: u.img || '', art: u.art || '', url: u.url || '', urlLabel: u.urlLabel || '', logo: u.logo || '', doc: u.doc || '', kind: u.kind || 'certificate' };
       if (cur) { for (var k in row) cur[k] = row[k]; } else cards.push(row);
     });
     C.acards = cards;

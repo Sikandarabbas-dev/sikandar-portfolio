@@ -39,7 +39,7 @@
     "about_1": "From Learning to Leading",
     "about_3": "I'm a Digital Marketer and AI Solutions Engineer based in Lahore, Pakistan, currently pursuing a BS in Computer Science at Green International University. My journey began in 2023, when I decided to go beyond the classroom and start building practical skills, exploring new technologies, and turning my ideas into real-world projects.",
     "about_4": "I started with Graphic Design, which introduced me to the creative side of digital communication. As I explored Digital Marketing, I discovered how creativity, strategy, and technology could help businesses build their identity and grow online. Each new skill opened doors to new opportunities and strengthened my ambition to build something of my own.",
-    "about_5": "In 2025, I took a major step in my entrepreneurial journey by founding NovaroX, my own digital agency. What started as a personal vision gradually grew into a team working with national and international brands. Today, we offer services ranging from Digital Marketing and Graphic Design to Web Development, AI Automation, and innovative digital solutions.",
+    "about_5": "In 2025, I took a major step in my entrepreneurial journey by founding NovaroX, my own digital agency. What started as a personal vision gradually grew into a team working with national and international brands. Today, we offer services ranging from Digital Marketing and Graphic Designing to Web Development, AI Business Solutions, and innovative digital solutions.",
     "about_6": "Building an agency while pursuing my degree has taught me valuable lessons in entrepreneurship, leadership, teamwork, and problem-solving. It has also shaped my approach to business: staying curious, adapting to change, and using technology to create meaningful value for clients.",
     "about_7": "My mission",
     "about_8": "To help businesses and brands grow through creative design, effective digital marketing strategies, and practical technology-driven solutions that create meaningful value.",
@@ -88,7 +88,7 @@
     "ctc_1": "Available for new projects",
     "ctc_2": "Let’s work together",
     "ctc_3": "Got a project? [[Let’s talk.]]",
-    "ctc_4": "Reach out for digital marketing, graphic design, AI automation, web development, or any other digital project.",
+    "ctc_4": "Reach out for digital marketing, graphic designing, AI business solutions, web development, or any other digital project.",
     "ctc_5": "Email",
     "ctc_6": "WhatsApp",
     "ctc_7": "LinkedIn",
@@ -709,11 +709,11 @@
   "faq": [
     {
       "q": "Which services do you offer?",
-      "a": "Digital Marketing, Meta Ads, Social Media Marketing, Graphic Design, UI/UX Designing, AI Automation and Web Development, along with other digital solutions."
+      "a": "Digital Marketing, Meta Ads, Social Media Marketing, Graphic Designing, UI/UX Designing, AI Business Solutions and Web Development, along with other digital solutions."
     },
     {
       "q": "What is NovaroX?",
-      "a": "NovaroX is my digital marketing agency, which I founded in 2025. I built a team and expanded its services to include Digital Marketing, Graphic Design, Web Development, AI Automation and other digital solutions."
+      "a": "NovaroX is my digital marketing agency, which I founded in 2025. I built a team and expanded its services to include Digital Marketing, Graphic Designing, Web Development, AI Business Solutions and other digital solutions."
     },
     {
       "q": "Do you run Meta Ads?",
@@ -745,7 +745,7 @@
     },
     {
       "q": "Can I see examples of your work?",
-      "a": "Yes. Visit the Portfolio page to browse projects by category: Digital Marketing & Paid Ads, Graphic Design & Branding, and AI Automation & Web Development."
+      "a": "Yes. The Work section groups every project by category: Digital Marketing, Web Development, Graphic Designing and AI Business Solutions. Open any project to read the full case study."
     }
   ],
   "acards": [
@@ -760,7 +760,8 @@
       "kind": "education",
       "urlLabel": "",
       "logo": "",
-      "doc": ""
+      "doc": "",
+      "art": "assets/certs/artwork/edu-bscs.webp"
     },
     {
       "icon": "award",
@@ -825,7 +826,8 @@
       "kind": "recognition",
       "urlLabel": "",
       "logo": "",
-      "doc": ""
+      "doc": "",
+      "art": "assets/certs/artwork/rec-projects.webp"
     },
     {
       "icon": "share",
@@ -838,7 +840,8 @@
       "kind": "recognition",
       "urlLabel": "",
       "logo": "",
-      "doc": ""
+      "doc": "",
+      "art": "assets/certs/artwork/rec-linkedin.webp"
     },
     {
       "icon": "bot",
