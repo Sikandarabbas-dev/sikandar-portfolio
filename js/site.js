@@ -82,7 +82,7 @@ if(ac){
       var media=logo
         ? '<span class="cc-shot cc-logo"><img src="'+E(logo)+'" alt="'+E(c.o||c.t||'')+' logo" loading="lazy" decoding="async"></span>'
         : src
-        ? '<button class="cc-shot" type="button" data-cv="'+n+'" aria-label="View the '+E(label)+' document"><img src="'+E(src)+'" alt="'+E(label)+'" loading="lazy" decoding="async"><span class="cc-zoom mono" aria-hidden="true">View</span></button>'
+        ? '<button class="cc-shot" type="button" '+(c.doc?'data-doc="'+E(cimg(c.doc))+'" data-doct="'+E(label)+'"':'data-cv="'+n+'"')+' aria-label="View the '+E(label)+' document"><img src="'+E(src)+'" alt="'+E(label)+'" loading="lazy" decoding="async"><span class="cc-zoom mono" aria-hidden="true">View</span></button>'
         : art
         ? '<span class="cc-shot cc-art"><img src="'+E(art)+'" alt="Illustration for '+E(label)+'" loading="lazy" decoding="async"><span class="cc-tag mono">Illustration</span></span>'
         : '<span class="cc-shot cc-noimg" aria-hidden="true"><span class="ci2">'+svg(c.icon)+'</span></span>';
@@ -91,7 +91,7 @@ if(ac){
         '<h4>'+E(c.t)+'</h4>'+(c.o?'<p>'+E(c.o)+'</p>':'')+
         '<div class="cc-f">'+(c.y?'<b class="mono">'+E(c.y)+'</b>':'')+
         (c.url?'<a class="cc-v mono" href="'+E(c.url)+'" target="_blank" rel="noopener">'+E(c.urlLabel||'Verify')+' &#8599;</a>':'')+
-        (c.doc?'<button class="cc-v mono" type="button" data-doc="'+E(cimg(c.doc))+'" data-doct="'+E(label)+'">View document</button>':'')+'</div></div></article>';
+        (c.doc&&!src?'<button class="cc-v mono" type="button" data-doc="'+E(cimg(c.doc))+'" data-doct="'+E(label)+'">View document</button>':'')+'</div></div></article>';
     }).join('')+'</div></section>';
   }).join('');
   if(!groups.length)ac.innerHTML='<p class="wk-empty">Certifications will appear here soon.</p>';

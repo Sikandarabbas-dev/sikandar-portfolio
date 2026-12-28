@@ -10,7 +10,8 @@
     "Nothing is deleted: entries are matched and updated in place, and anything not listed here is left alone.",
     "Removes the last references to “AI Automation” from the story, the contact intro and three FAQ answers.",
     "Adds supporting artwork to the three entries that have real details but no document of their own.",
-    "Replaces the brand list in the “Which brands have you worked with?” answer with the six brands now shown as logos on the home page."
+    "Replaces the brand list in the “Which brands have you worked with?” answer with the six brands now shown as logos on the home page.",
+    "Replaces the Alpha Solutions experience letter with the AI Developer letter dated 1 December 2026, and brings that one card’s title, organisation and dates in line with it."
   ],
   "text": {
     "about_26": "Digital Marketing",
@@ -149,9 +150,9 @@
       ],
       "kind": "experience",
       "icon": "shield",
-      "t": "Experience Letter — Data Analyst",
-      "o": "Alpha Solutions, Lahore Cantt",
-      "y": "April 2025 – April 2026",
+      "t": "Experience Letter — Digital Marketer & Developer",
+      "o": "Alpha Solutions",
+      "y": "April 2025 – present",
       "img": "assets/certs/experience-letter-alpha-solutions.webp",
       "doc": "assets/docs/alpha-solutions-experience-letter.pdf"
     },
