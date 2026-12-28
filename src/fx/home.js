@@ -69,15 +69,35 @@ function initScroll() {
     .to('.hero .hero-meta, .hero .hero-foot, .hero .hud', { opacity: 0, y: -40, ease: 'none' }, 0)
     .to('.hero-photo', { yPercent: 8, scale: 0.92, opacity: 0, ease: 'none' }, 0);
 
-  // brands marquee: speed + skew react to scroll velocity
+  // Brands marquee. The row holds the logos twice over, so travelling exactly half the track
+  // puts the second copy where the first began and the wrap is invisible. Speed is set from the
+  // width rather than the number of logos, so it reads the same at every screen size, and the
+  // skew that used to follow scroll velocity is gone: it would have slanted the logos themselves.
   const mt = $('#brands');
   if (mt && mt.children.length) {
-    const loop = gsap.to(mt, { xPercent: -50, repeat: -1, duration: Math.max(18, mt.children.length * 2.2), ease: 'none' });
-    const skew = gsap.quickTo(mt, 'skewX', { duration: 0.5, ease: 'power3' });
-    ScrollTrigger.create({
-      trigger: '.marq', start: 'top bottom', end: 'bottom top',
-      onUpdate: (s) => { const v = s.getVelocity(); loop.timeScale(1 + Math.min(4, Math.abs(v) / 600)); skew(gsap.utils.clamp(-12, 12, v / -220)); },
-      onToggle: (s) => (s.isActive ? loop.play() : loop.pause())
-    });
+    const SPEED = 46; // pixels a second
+    let loop = null;
+    const build = () => {
+      const half = mt.scrollWidth / 2;
+      if (!half) return;
+      const was = loop && loop.progress();
+      loop && loop.kill();
+      gsap.set(mt, { x: 0 });
+      loop = gsap.to(mt, { xPercent: -50, repeat: -1, duration: half / SPEED, ease: 'none' });
+      if (was) loop.progress(was);
+    };
+    const start = () => {
+      build();
+      ScrollTrigger.create({
+        trigger: '.marq', start: 'top bottom', end: 'bottom top',
+        onToggle: (s) => loop && (s.isActive ? loop.play() : loop.pause())
+      });
+      let t;
+      addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); }, { passive: true });
+    };
+    // js/main.js lays the row out and says when it is done. Measuring before that, or before the
+    // logos have widths, gives a track of nothing and a marquee that never moves.
+    if (mt.dataset.ready) start();
+    else mt.addEventListener('marq:ready', start, { once: true });
   }
 }

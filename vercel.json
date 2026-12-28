@@ -35,5 +35,24 @@
       "destination": "/#contact",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/assets/docs/(.*)",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
   ]
 }

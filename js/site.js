@@ -12,7 +12,12 @@ $$('[data-img]').forEach(function(i){var k=i.dataset.img,v=S.images&&S.images[k]
 $$('.stats div').forEach(function(d,i){var s=S.stats&&S.stats[i];if(!s){d.hidden=true;return}var b=d.querySelector('b');b.dataset.to=s.to;b.dataset.d=s.d;d.querySelector('span').textContent=s.label});
 var g=$1('.grid[data-dyn]');
 if(g)g.innerHTML=S.featured.map(function(f,i){return'<a class="th t'+(i%6+1)+'" href="index.html#work"'+'>'+(f.img?'<img class="ph" src="'+E(f.img)+'" alt="">':'')+'<span>'+E(f.t)+'</span><i aria-hidden="true">↗</i></a>'}).join('');
-var br=$1('#brands');if(br)br.innerHTML=S.brands.map(function(b){return'<span>'+E(b)+'</span>'}).join('');
+var br=$1('#brands');
+if(br){var bl=(S.brandLogos||[]).filter(function(b){return b&&b.img});
+ // One pass of the row; js/main.js repeats it to fill the screen and then doubles it, which is
+ // what lets the marquee wrap without a visible seam.
+ br.innerHTML=bl.map(function(b){return'<span class="bz"><img src="'+E(cimg(b.img))+'" alt="'+E(b.n||'')+'" decoding="async"></span>'}).join('');
+ br.dataset.count=bl.length;}
 var sv=$1('.sv[data-dyn]:not(.aw)');
 if(sv)sv.innerHTML=S.services.map(function(s,i){return'<article class="rv" style="--d:'+(i%3)*.1+'s">'+svg(s.icon)+'<h4>'+E(s.t)+'</h4><p>'+E(s.d)+'</p>'+(s.price?'<b class="price">'+E(s.price)+'</b>':'')+'<a href="#contact">Discuss this service</a></article>'}).join('');
 function short(u){return(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
@@ -86,7 +91,7 @@ if(ac){
         '<h4>'+E(c.t)+'</h4>'+(c.o?'<p>'+E(c.o)+'</p>':'')+
         '<div class="cc-f">'+(c.y?'<b class="mono">'+E(c.y)+'</b>':'')+
         (c.url?'<a class="cc-v mono" href="'+E(c.url)+'" target="_blank" rel="noopener">'+E(c.urlLabel||'Verify')+' &#8599;</a>':'')+
-        (c.doc?'<a class="cc-v mono" href="'+E(cimg(c.doc))+'" target="_blank" rel="noopener">Original &#8599;</a>':'')+'</div></div></article>';
+        (c.doc?'<button class="cc-v mono" type="button" data-doc="'+E(cimg(c.doc))+'" data-doct="'+E(label)+'">View document</button>':'')+'</div></div></article>';
     }).join('')+'</div></section>';
   }).join('');
   if(!groups.length)ac.innerHTML='<p class="wk-empty">Certifications will appear here soon.</p>';
@@ -94,20 +99,37 @@ if(ac){
 
   // full-document viewer
   var shots=[].slice.call(ac.querySelectorAll('.cc-shot[data-cv]'));
-  if(shots.length){
+  if(shots.length||ac.querySelector('[data-doc]')){
     var v=document.createElement('div');
     v.className='cert-view';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Certificate');
-    v.innerHTML='<button class="cv-x" type="button" aria-label="Close">&#215;</button><button class="cv-p" type="button" aria-label="Previous">&#8249;</button><button class="cv-n" type="button" aria-label="Next">&#8250;</button><figure class="cv-fig"><img alt=""><figcaption></figcaption></figure>';
+    v.innerHTML='<button class="cv-x" type="button" aria-label="Close">&#215;</button><button class="cv-p" type="button" aria-label="Previous">&#8249;</button><button class="cv-n" type="button" aria-label="Next">&#8250;</button><figure class="cv-fig"><img alt=""><iframe class="cv-doc" title="Document" hidden></iframe><figcaption></figcaption></figure>';
     document.body.appendChild(v);
-    var vi=v.querySelector('img'),vc=v.querySelector('figcaption'),at=0,last=null;
+    var vi=v.querySelector('img'),vd=v.querySelector('.cv-doc'),vc=v.querySelector('figcaption'),at=0,last=null;
+    function show(){v.hidden=false;document.documentElement.classList.add('cv-open');v.querySelector('.cv-x').focus()}
     function open(i){
       at=(i+shots.length)%shots.length;
       var im=shots[at].querySelector('img');
+      vd.hidden=true;vd.removeAttribute('src');vi.hidden=false;
+      v.querySelector('.cv-p').hidden=shots.length<2;v.querySelector('.cv-n').hidden=shots.length<2;
       vi.src=im.src;vi.alt=im.alt;vc.textContent=im.alt;
-      v.hidden=false;document.documentElement.classList.add('cv-open');
-      v.querySelector('.cv-x').focus();
+      show();
     }
-    function close(){v.hidden=true;document.documentElement.classList.remove('cv-open');if(last)last.focus()}
+    // A document is read in place. #toolbar=0 asks the browser's built-in PDF viewer to leave out its
+    // download and print controls; it is a request to the viewer, not a guarantee, and the file is
+    // still being sent to the reader's machine in order to be shown at all.
+    function openDoc(src,label){
+      vi.hidden=true;vi.removeAttribute('src');
+      v.querySelector('.cv-p').hidden=true;v.querySelector('.cv-n').hidden=true;
+      vd.src=src+'#toolbar=0&navpanes=0&statusbar=0&view=FitH';vd.hidden=false;
+      vd.setAttribute('title',label||'Document');vc.textContent=label||'';
+      show();
+    }
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('[data-doc]');
+      if(!b)return;
+      e.preventDefault();last=b;openDoc(b.getAttribute('data-doc'),b.getAttribute('data-doct'));
+    });
+    function close(){v.hidden=true;vd.removeAttribute('src');document.documentElement.classList.remove('cv-open');if(last)last.focus()}
     shots.forEach(function(b,i){b.addEventListener('click',function(){last=b;open(i)})});
     v.querySelector('.cv-x').addEventListener('click',close);
     v.querySelector('.cv-p').addEventListener('click',function(){open(at-1)});
@@ -120,6 +142,7 @@ if(ac){
       else if(e.key==='ArrowRight')open(at+1);
     });
     if(shots.length<2){v.querySelector('.cv-p').hidden=true;v.querySelector('.cv-n').hidden=true}
+    v.setAttribute('aria-label','Certificate or document');
   }
 }
 $$('.fcg').forEach(function(fc){var showE=set.showEmpty!=='no';

@@ -1155,5 +1155,31 @@
       "bd": "",
       "ab": "no"
     }
+  ],
+  "brandLogos": [
+    {
+      "n": "Founders Syndicate",
+      "img": "assets/brands/founders-syndicate.png"
+    },
+    {
+      "n": "CoLabs",
+      "img": "assets/brands/colabs.png"
+    },
+    {
+      "n": "Alpha Solutions",
+      "img": "assets/brands/alpha-solutions.png"
+    },
+    {
+      "n": "HN",
+      "img": "assets/brands/hn.png"
+    },
+    {
+      "n": "Descon Technical Institute",
+      "img": "assets/brands/dti.png"
+    },
+    {
+      "n": "NovaroX",
+      "img": "assets/brands/novarox.png"
+    }
   ]
 }

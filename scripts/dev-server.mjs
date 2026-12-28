@@ -45,7 +45,7 @@ http.createServer(async (req, res) => {
         else if (u0.pathname === '/api/work' || u0.pathname === '/api/project') {
           const all = JSON.parse((await readFile(path.join(ROOT, 'api/_work-defaults.js'), 'utf8')).replace(/^module\.exports\s*=\s*/, '').replace(/;\s*$/, ''));
           const slug = u0.searchParams.get('slug');
-          const pub = all.filter((p) => p.status === 'published');
+          const pub = all.filter((p) => p.status === 'published' && (p.cover || p.url || p.repo));
           body = JSON.stringify(slug ? (pub.find((p) => p.slug === slug) || { error: 'Not found' })
             : pub.map((p) => ({ slug: p.slug, title: p.title, category: p.category, short: p.short, cover: p.cover, url: p.url || '', repo: p.repo || '' })));
         }

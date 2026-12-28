@@ -19,5 +19,19 @@ function auto(){clearInterval(tm);tm=setInterval(function(){go(i+1)},5500)}
 for(var k=0;k<n;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Testimonial '+(k+1));b.onclick=function(){go(k);auto()};dots.appendChild(b)})(k)}
 go(0);auto()}
 var mt=$('#brands');
-if(mt){var h=mt.innerHTML;while(mt.scrollWidth<window.innerWidth*1.2&&mt.children.length<60)mt.innerHTML+=h;mt.innerHTML+=mt.innerHTML}
+if(mt){
+ // One pass of the logos is the unit the marquee travels. Repeat it until it is wider than the
+ // screen, then lay down a second identical pass: the animation moves exactly half the track, so
+ // the second pass is already where the first started and the wrap cannot be seen.
+ var unit=mt.innerHTML;
+ var fit=function(){mt.innerHTML=unit;var g=0;
+  while(mt.scrollWidth<window.innerWidth*1.3&&g++<12)mt.innerHTML+=unit;
+  mt.innerHTML+=mt.innerHTML;
+  mt.dataset.ready='1';
+  mt.dispatchEvent(new CustomEvent('marq:ready',{bubbles:true}))};
+ var im=[].slice.call(mt.querySelectorAll('img')).filter(function(i){return !i.complete});
+ if(!im.length)fit();
+ else{var n=im.length,d=function(){if(!--n)fit()};
+  im.forEach(function(i){i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true})})}
+}
 })();

@@ -24,7 +24,11 @@ async function loadProjects() {
   const r = await fetch(base() + 'api/work', { cache: 'no-store' });
   if (!r.ok) throw new Error('api/work ' + r.status);
   const list = await r.json();
-  return (Array.isArray(list) ? list : []).filter((p) => p && p.slug && CN[p.category]);
+  // api/work already withholds projects that have nothing of their own to show. Repeating the test
+  // here means a response cached from before that change still cannot put an empty frame back.
+  return (Array.isArray(list) ? list : [])
+    .filter((p) => p && p.slug && CN[p.category])
+    .filter((p) => p.cover || p.url || p.repo);
 }
 
 export async function initWorkSection() {
@@ -75,7 +79,12 @@ function renderIndex(projects) {
     if (!projects) { ol.innerHTML = '<li class="wk-empty">Projects could not be loaded right now.</li>'; return; }
     const items = projects.filter((p) => p.category === c);
     const gh = sec && $('.wk-gh', sec); if (gh) gh.dataset.n = pad(items.length);
-    if (!items.length) { ol.innerHTML = '<li class="wk-empty">Projects coming soon.</li>'; return; }
+    // Nothing to show means nothing to show: the heading, the list and the tab all go, rather than
+    // leaving a "coming soon" line standing where work should be. They return with the first project.
+    if (sec) sec.dataset.empty = items.length ? '' : '1';
+    const tab = $(`#wtabs button[data-c="${c}"]`); if (tab) tab.hidden = !items.length;
+    if (!items.length) { ol.innerHTML = ''; if (sec) sec.hidden = true; return; }
+    if (sec) sec.hidden = false;
     ol.innerHTML = items.map((p) => {
       n++;
       return `<li class="wr" data-cat="${c}" data-i="${projects.indexOf(p)}">
@@ -111,7 +120,8 @@ function initTabs(rows, reel) {
   const tabs = $('#wtabs'), ind = $('.ind', tabs), all = $('#wkall');
   let cur = 'all', busy = null;
   const mv = (b) => { if (!b || !ind) return; ind.style.width = b.offsetWidth + 'px'; ind.style.height = b.offsetHeight + 'px'; ind.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; };
-  const show = (c) => $$('.wk-sec', all).forEach((s) => (s.hidden = !(c === 'all' || s.dataset.cat === c)));
+  // a category with no work stays hidden whichever tab is chosen, 'All work' included
+  const show = (c) => $('.wk-sec', all).forEach((s) => (s.hidden = s.dataset.empty === '1' || !(c === 'all' || s.dataset.cat === c)));
   const select = (c, instant) => {
     const b = $(`button[data-c="${c}"]`, tabs); if (!b || c === cur) return;
     $$('button', tabs).forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
